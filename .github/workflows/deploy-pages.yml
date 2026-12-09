@@ -1,10 +1,10 @@
-name: Deploy PMCS Rundown to GitHub Pages
+name: Deploy TP Rundowns to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - PMCS/1151/index.html
+      - 'site/**'
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -28,12 +28,10 @@ jobs:
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Prepare the student-facing page
-        run: install -D PMCS/1151/index.html _site/pmcs-emi/index.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: site
 
   deploy:
     needs: package
