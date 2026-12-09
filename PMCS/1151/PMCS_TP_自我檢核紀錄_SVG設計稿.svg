@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="title desc" xml:lang="zh-Hant">
+  <title id="title">PMCS 期末專題自我檢核紀錄設計稿</title>
+  <desc id="desc">A4 直式樣稿。以 G0 聯發科資料示範已完成 18 項的檢核紀錄。頁面列出組別、作品網址、匯出日期及八組檢核項目。</desc>
+  <defs>
+    <g id="checked" aria-hidden="true">
+      <rect x="0" y="0" width="15" height="15" fill="#0A0A0A"/>
+      <path d="M3.1 7.8l2.8 2.8 6.0-6.0" stroke="#FAFAFA" stroke-width="1.55" fill="none"/>
+    </g>
+  </defs>
+  <style>
+    text { fill:#0A0A0A; font-family:"Work Sans","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
+    .display { font-family:"Archivo Black","Arial Black","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; font-weight:900; }
+    .mono { font-family:"Space Mono",Consolas,"Courier New",monospace; }
+    .white { fill:#FAFAFA; }
+    .secondary { fill:#525252; }
+    .rule { stroke:#0A0A0A; stroke-width:1.6; fill:none; }
+    .light-rule { stroke:#D4D4D4; stroke-width:1; fill:none; }
+    .section-title { font-size:20px; font-weight:800; }
+    .item { font-size:14px; font-weight:500; }
+    .eyebrow { font-size:13px; font-weight:720; letter-spacing:1px; }
+  </style>
+  <rect width="840" height="1188" fill="#FAFAFA"/>
+  <rect x="30" y="28" width="780" height="1132" fill="none" stroke="#D4D4D4"/>
+  <rect x="30" y="28" width="780" height="54" fill="#0A0A0A"/>
+  <text x="52" y="62" class="white eyebrow">1151 PMCS-EMI</text>
+  <rect x="681" y="41" width="107" height="28" fill="#EF4444"/>
+  <text x="734.5" y="60" text-anchor="middle" font-size="14" font-weight="820">設計樣稿</text>
+
+  <text x="52" y="130" class="eyebrow secondary">期末專題 · TP FINAL</text>
+  <text x="52" y="193" class="display" font-size="57" letter-spacing="-1.4">自我檢核紀錄</text>
+  <text x="54" y="230" class="secondary" font-size="15">小組自行填報</text>
+  <path d="M52 250H788" stroke="#0A0A0A" stroke-width="3"/>
+
+  <rect x="52" y="268" width="736" height="151" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="2"/>
+  <path d="M534 268V419" class="rule"/>
+  <text x="70" y="294" class="eyebrow secondary">組別／焦點公司</text>
+  <text x="70" y="324" class="display" font-size="25">G0　聯發科</text>
+  <text x="70" y="354" class="eyebrow secondary">正式作品網址</text>
+  <a href="https://novoicefire.github.io/pmcs-agent/">
+    <text x="70" y="380" class="mono" font-size="15" style="text-decoration:underline">https://novoicefire.github.io/pmcs-agent/</text>
+  </a>
+  <text x="70" y="402" class="secondary" font-size="13">匯出時間　2026/12/16 21:30（台灣時間）</text>
+
+  <text x="553" y="294" class="eyebrow secondary">檢核完成</text>
+  <text x="553" y="351" class="display" font-size="55">18<tspan dx="8" font-size="28" font-weight="700" fill="#525252">/ 18</tspan></text>
+  <rect x="553" y="368" width="216" height="6" fill="#0A0A0A"/>
+  <text x="553" y="399" class="secondary" font-size="13">適用項目全數完成</text>
+
+  <text x="52" y="474" class="display" font-size="25">檢核明細</text>
+  <path d="M420 499V1050" class="light-rule"/>
+    <g transform="translate(52,500)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">交件</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">正式 GitHub Pages 網址可開啟</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">小組 PRD 已備妥</text></g>
+      <g transform="translate(0,98)"><use href="#checked"/><text x="25" y="13" class="item">Moodle 標題已核對</text></g>
+    </g>
+    <g transform="translate(52,640)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">內容與分析</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">介紹專案、使用者、教授與組員</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">列出焦點公司與 1–3 家同區隔對手</text></g>
+      <g transform="translate(0,98)"><use href="#checked"/><text x="25" y="13" class="item">公開資料比較標示來源、期間、單位與限制</text></g>
+      <g transform="translate(0,126)"><use href="#checked"/><text x="25" y="13" class="item">組員已核對 AI 產出、結論與附錄</text></g>
+    </g>
+    <g transform="translate(52,808)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">網站功能與頁尾</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">雙語、明暗、語音、互動與名詞解釋</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">選單、首頁跳轉與手機操作正常</text></g>
+      <g transform="translate(0,98)"><use href="#checked"/><text x="25" y="13" class="item">頁尾資訊與學習用途聲明完整</text></g>
+    </g>
+    <g transform="translate(444,500)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">語音導覽與媒體</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">英文和繁中的語音預設正確</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">已確認圖片與影片的適用情況</text></g>
+    </g>
+    <g transform="translate(444,612)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">靜態部署與資料日期</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">本機分析已產出靜態資料檔</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">正式網站已標示資料抓取或更新日</text></g>
+    </g>
+    <g transform="translate(444,724)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">團隊協作</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">作品已說明組員如何協作與整合</text></g>
+    </g>
+    <g transform="translate(444,808)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">學術誠信與版權</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">AI 使用、引用與版權來源可追溯</text></g>
+    </g>
+    <g transform="translate(444,892)">
+      <path d="M0 0H344" class="rule"/>
+      <text x="0" y="26" class="section-title">API 金鑰與公開範圍</text>
+      <g transform="translate(0,42)"><use href="#checked"/><text x="25" y="13" class="item">API 方案已確認｜只用免費 API</text></g>
+      <g transform="translate(0,70)"><use href="#checked"/><text x="25" y="13" class="item">已檢查公開儲存庫與前端</text></g>
+    </g>
+  <path d="M52 1073H788" class="rule"/>
+  <text x="52" y="1103" class="secondary" font-size="13">本頁欄位與勾選狀態供版面審閱，正式紀錄依匯出當下的檢核狀態產生。</text>
+  <text x="52" y="1133" class="eyebrow secondary">PMCS TP FINAL · TEAM SELF-CHECK</text>
+  <text x="788" y="1133" text-anchor="end" class="mono secondary" font-size="13">A4</text>
+</svg>
