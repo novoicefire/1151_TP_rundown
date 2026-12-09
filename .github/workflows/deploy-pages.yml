@@ -21,7 +21,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}pmcs-emi/
     steps:
       - name: Check out the project
         uses: actions/checkout@v6
@@ -30,7 +30,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Prepare the student-facing page
-        run: install -D PMCS/1151/index.html _site/index.html
+        run: install -D PMCS/1151/index.html _site/pmcs-emi/index.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@v4
         with:
