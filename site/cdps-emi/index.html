@@ -277,6 +277,10 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
   display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center;
   gap: 8px; margin-top: 32px; padding-block: 24px; border-top: 4px solid var(--black);
 }
+@media screen {
+  main:has(> #requirements:not([hidden])):has(+ .page-nav:not([hidden])) { padding-bottom: 0; }
+  main:has(> #requirements:not([hidden])) + .page-nav { margin-top: 0; border-top: 0; }
+}
 .page-nav a {
   display: inline-flex; align-items: center; justify-self: start; min-height: 44px;
   padding: 10px 24px; border: 2px solid var(--black);
@@ -405,13 +409,63 @@ body { background: var(--raised); }
 .store-symbol.center { background: var(--black); border-color: var(--black); border-radius: 0; }
 .store-legend { display: flex; gap: 4px 14px; flex-wrap: wrap; color: var(--secondary); font-size: 12px; margin-bottom: 8px; }
 .store-legend > span { display: inline-flex; gap: 6px; align-items: center; }
-#deployment .rule-copy > h4 { margin: 16px 0 6px; }
-#deployment .rule-copy > p, .agent-track-notes { margin-top: 14px; }
+#requirements #deployment { grid-template-columns: minmax(0,1fr); row-gap: 0; }
+#requirements #deployment > h3 { margin-bottom: 18px; }
+.deployment-guide { min-width: 0; }
+.deployment-lead { max-width: 72ch; }
+.deployment-modes {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  margin-block: 18px 24px; border-block: 2px solid var(--accent); background: var(--surface);
+}
+.deployment-modes > div { min-width: 0; padding: 16px 18px; }
+.deployment-modes > div + div { border-inline-start: 1px solid var(--medium); }
+.deployment-guide h4 { margin: 0; font-size: 17px; line-height: 1.35; }
+.deployment-modes h4 { color: var(--accent); }
+.deployment-modes p { margin-top: 6px; }
+.deployment-examples {
+  display: grid; gap: 8px; padding-inline-start: 14px; border-inline-start: 3px solid var(--accent);
+}
+.deployment-examples > p { max-width: 72ch; }
+.deployment-tracks { list-style: none; margin: 0; padding: 0; }
+.deployment-tracks > li { display: grid; grid-template-columns: minmax(0,11em) minmax(0,1fr); gap: 6px 14px; }
+.deployment-tracks > li + li { margin-top: 10px; }
+.deployment-verification { margin-top: 26px; }
+.deployment-verification ol {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0;
+  list-style: none; margin: 12px 0 0; padding: 0; border-block: 1px solid var(--medium);
+}
+.deployment-verification li { min-width: 0; padding: 14px; }
+.deployment-verification li + li { border-inline-start: 1px solid var(--medium); }
+.deployment-verification li > div { display: flex; align-items: baseline; gap: 8px; line-height: 1.4; }
+.deployment-step-number { color: var(--accent); font: 700 13px/1 var(--mono); }
+.deployment-verification li p { margin-top: 6px; font-size: 14px; color: var(--secondary); }
+.deployment-tools { min-width: 0; margin-top: 14px; }
+.deployment-tools > .margin-note:last-child { margin-bottom: 0; }
+#demo-agent { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 12px; padding: 12px; }
+#demo-agent > .agent-step:not(.agent-archive) { align-content: start; }
+#demo-agent > :is(p,.segment,.agent-archive) { grid-column: 1/-1; }
+#demo-agent :is(h4, .source-card p:last-child) { margin: 0; }
 .agent-step { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--medium); min-width: 0; }
 .agent-archive > summary { cursor: pointer; font-weight: 700; }
+.agent-archive > summary::marker { color: var(--accent); }
 .agent-archive-body { display: grid; gap: 8px; margin-top: 8px; }
 .agent-report-dates { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 2px 10px; margin: 8px 0; font-size: 13px; }
 .agent-report-dates dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .deployment-modes, .deployment-verification ol, #demo-agent { grid-template-columns: minmax(0,1fr); }
+  .deployment-modes > div { padding: 12px 14px; }
+  .deployment-modes > div + div, .deployment-verification li + li { border-inline-start: 0; border-block-start: 1px solid var(--medium); }
+  .deployment-tracks > li { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .deployment-verification li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 2px 8px; padding: 10px 0; }
+  .deployment-verification li > div { display: contents; }
+  .deployment-verification li p { grid-column: 2; margin-top: 0; }
+  .deployment-step-number { align-self: center; }
+  #demo-agent { padding: 8px; gap: 8px; }
+}
+@media print {
+  .deployment-modes, .deployment-examples, .deployment-verification ol { break-inside: avoid; }
+  .deployment-verification h4 { break-after: avoid; }
+}
 .storage-note { margin: 8px 0; font-size: 14px; }
 @media (max-width: 480px) {
   .interactive { gap: 8px; padding: 6px; }
@@ -652,24 +706,35 @@ body { background: var(--raised); }
 
 <section class="article" id="deployment" aria-labelledby="deployment-heading" data-source="D.e D.i">
 <h3 id="deployment-heading" tabindex="-1"><span lang="zh-Hant">正式部署與 AI Agent</span><span lang="en">Live deployment and the AI Agent</span></h3>
-<div class="rule-copy">
-<ul class="rule-list">
-<li><span lang="zh-Hant">作品須<strong>正式部署上線</strong>，可使用 GitHub Pages 或其他代管平台。請繳交評分者可開啟的正式網址。</span><span lang="en"><strong>Publish the project online</strong> using GitHub Pages or another hosting service. Submit a live URL that reviewers can open.</span></li>
-<li><span lang="zh-Hant">正式網站上的 <strong>AI Agent 須可運作</strong>。依資料來源與專題需求設定排程，並說明執行頻率。</span><span lang="en">The <strong>AI Agent must work on the deployed site</strong>. Choose a schedule that fits your data and project, and state how often it runs.</span></li>
-<li><span lang="zh-Hant">保存並顯示<strong>每次排程的報告</strong>，標明執行日期與涵蓋期間，新增報告時保留舊報告。使用者也須能自行執行 Agent 並看到回覆。這類回覆可在當下顯示，無須保存為共用報告。</span><span lang="en">Keep and display <strong>every scheduled report</strong> with its run date and reporting period. Preserve earlier reports as new ones are added. Users must also be able to run the Agent and see its response. Saving these responses as shared reports is optional.</span></li>
+<div class="deployment-guide">
+<p class="deployment-lead"><span lang="zh-Hant">作品須<strong>正式部署上線</strong>，可使用 GitHub Pages 或其他代管平台。請繳交評分者可開啟的正式網址，並確認<strong>AI Agent 能在正式網站運作。</strong></span><span lang="en"><strong>Publish the project online</strong> using GitHub Pages or another hosting service. Submit a live URL that reviewers can open and make sure the <strong>AI Agent works on the deployed site.</strong></span></p>
+<div class="deployment-modes">
+<div>
+<h4><span lang="zh-Hant">訪客即時分析</span><span lang="en">On-demand analysis</span></h4>
+<p><span lang="zh-Hant">訪客須能在正式網站<strong>自行觸發 Agent 並看到本次回覆</strong>。這類回覆可在當下顯示，無須存成共用報告。</span><span lang="en">Visitors must be able to <strong>run the Agent and see its response</strong> on the live site. Saving these responses as shared reports is optional.</span></p>
+</div>
+<div>
+<h4><span lang="zh-Hant">排程報告與歷史紀錄</span><span lang="en">Scheduled reports and history</span></h4>
+<p><span lang="zh-Hant">依資料來源與專題需求設定並說明執行頻率。保留<strong>每次排程的報告</strong>，標明<strong>執行日期</strong>與<strong>涵蓋期間</strong>。新報告不得覆蓋舊報告。</span><span lang="en">Choose and state a schedule that fits your data sources and project. Keep <strong>every scheduled report</strong> with its <strong>run date</strong> and <strong>reporting period</strong>. Preserve earlier reports as new ones are added.</span></p>
+</div>
+</div>
+<div class="deployment-examples">
+<h4><span lang="zh-Hant">各 Track 的分析範例</span><span lang="en">Analysis examples by track</span></h4>
+<ul class="deployment-tracks" role="list">
+<li><strong><span lang="zh-Hant">Track 1｜連鎖門市</span><span lang="en">Track 1 · Store chains</span></strong><span><span lang="zh-Hant">選一間門市或商圈，讓 Agent 用門市資料分析周邊競品分布或展店變化，說明對競爭的影響。</span><span lang="en">Choose a store or area. Use store data to analyze nearby rivals or store openings and explain what the findings mean for competition.</span></span></li>
+<li><strong><span lang="zh-Hant">Track 2｜平台策略</span><span lang="en">Track 2 · Platform strategy</span></strong><span><span lang="zh-Hant">選一個平台或期間，讓 Agent 整理業者的競爭行動和對手回應，並用新聞、公告或平台指標支持策略解讀。</span><span lang="en">Choose a platform or period. Analyze competitive moves and rival responses, using news, announcements or platform metrics to support the interpretation.</span></span></li>
 </ul>
-<ul class="rule-list agent-track-notes">
-<li><span lang="zh-Hant"><strong>Track 1｜連鎖門市</strong>。選一間門市或商圈，讓 Agent 用門市資料分析周邊競品分布或展店變化，說明對競爭的影響。</span><span lang="en"><strong>Track 1 · Store chains.</strong> Choose a store or area. Use store data to analyze nearby rivals or store openings and explain what the findings mean for competition.</span></li>
-<li><span lang="zh-Hant"><strong>Track 2｜平台策略</strong>。選一個平台或期間，讓 Agent 整理業者的競爭行動和對手回應，並用新聞、公告或平台指標支持策略解讀。</span><span lang="en"><strong>Track 2 · Platform strategy.</strong> Choose a platform or period. Analyze competitive moves and rival responses, using news, announcements or platform metrics to support the interpretation.</span></li>
-</ul>
+</div>
+<div class="deployment-verification">
 <h4><span lang="zh-Hant">在自己的正式網站驗收</span><span lang="en">Test your live project</span></h4>
-<ol class="rule-list">
-<li><span lang="zh-Hant"><strong>觸發 Agent。</strong> 用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en"><strong>Run the Agent.</strong> Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></li>
-<li><span lang="zh-Hant"><strong>查看本次回覆。</strong> 確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en"><strong>Read the response.</strong> Check that it uses your group’s data and answers the question you selected.</span></li>
-<li><span lang="zh-Hant"><strong>回查排程報告。</strong> 打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en"><strong>Review earlier scheduled reports.</strong> Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></li>
+<ol role="list">
+<li><div><span class="deployment-step-number" aria-hidden="true">01</span><strong><span lang="zh-Hant">觸發 Agent</span><span lang="en">Run the Agent</span></strong></div><p><span lang="zh-Hant">用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en">Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">02</span><strong><span lang="zh-Hant">查看本次回覆</span><span lang="en">Read the response</span></strong></div><p><span lang="zh-Hant">確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en">Check that it uses your group’s data and answers the question you selected.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">03</span><strong><span lang="zh-Hant">回查排程報告</span><span lang="en">Review scheduled reports</span></strong></div><p><span lang="zh-Hant">打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en">Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></p></li>
 </ol>
 </div>
-<div class="rule-tools">
+</div>
+<div class="deployment-tools">
 <details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">操作 Agent 驗收流程</span><span lang="en">Try the Agent verification flow</span></summary>
 <div class="interactive stage-main" id="demo-agent">
 <p class="small muted"><span lang="zh-Hant">這是用模擬資料做的每月報告示範。請選你們組別的 Track 練習。</span><span lang="en">This walkthrough uses simulated data with a monthly reporting schedule. Choose the track assigned to your group.</span></p>
@@ -687,9 +752,8 @@ body { background: var(--raised); }
 </div>
 <div class="agent-step">
 <h4><span lang="zh-Hant">2. 查看本次回覆</span><span lang="en">2. Read the response</span></h4>
-<div class="label-box">
+<div class="label-box" id="agent-response-box">
 <p id="agent-response" role="status"></p>
-
 </div>
 </div>
 <details class="agent-step agent-archive">
@@ -704,7 +768,6 @@ body { background: var(--raised); }
 <dt><span lang="zh-Hant">涵蓋期間</span><span lang="en">Reporting period</span></dt><dd id="agent-coverage"></dd>
 </dl>
 <p id="agent-report-text"></p>
-
 </div>
 </div>
 </details>
