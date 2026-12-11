@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDPS-EMI 期末專題競賽規則</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --black: #18223b; --white: #fcfdff; --red: #b91c1c; --accent: #344a86; --accent-active: #273968;
+  --surface: #f0f3fb; --raised: #e0e7f4; --medium: #bcc8df; --secondary: #4b5670; --tertiary: #bdcae6;
+  --success: #16a34a; --warning: #ca8a04;
+  --display: "Archivo Black", Impact, "Arial Black", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+  --body: "Work Sans", -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", Helvetica, sans-serif;
+  --mono: "Space Mono", "Courier New", Consolas, monospace;
+  --article-width: 1120px;
+  --gutter: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden], html[lang="zh-Hant"] [lang="en"], html[lang="en"] [lang="zh-Hant"] { display: none !important; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--black); background: var(--white); font: 400 16px/1.7 var(--body); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--black); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--white);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; font-synthesis-weight: none; }
+html[lang="en"] :is(h1, h2, h3) { font-weight: 400; }
+h1 { font-size: 56px; line-height: 1.05; letter-spacing: -.03em; }
+h2 { font-size: 38px; line-height: 1.1; letter-spacing: -.02em; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+::placeholder { color: var(--tertiary); opacity: 1; }
+p + p { margin-top: 8px; }
+code { font: 400 14px/1.6 var(--mono); overflow-wrap: anywhere; }
+.doc { min-height: 100vh; }
+.running-head .head-inner, main, .page-nav, .doc-footer {
+  margin-inline: auto; width: min(var(--article-width), calc(100% - var(--gutter) * 2));
+}
+.running-head { color: var(--white); background: var(--black); border-bottom: 4px solid var(--black); }
+.head-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding-block: 12px; }
+.masthead-brand { display: flex; flex-direction: column; gap: 2px; }
+.masthead-kicker { font: 700 11px/1.4 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--tertiary); }
+.course { font: 400 28px/1.05 var(--display); letter-spacing: -.01em; font-synthesis-weight: none; }
+.meta { color: var(--medium); font-size: 12px; font-weight: 600; }
+.lang {
+  min-width: 60px; min-height: 44px; border: 2px solid var(--white); padding: 8px 16px;
+  background: transparent; color: var(--white); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.lang:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.lang:active { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.lang:focus-visible { outline-color: var(--white); box-shadow: none; }
+.chapter-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--black); background: var(--white); }
+.chapter-nav a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 56px;
+  padding: 10px 20px; border-bottom: 4px solid transparent;
+  color: var(--black); text-decoration: none; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.chapter-nav a + a { border-inline-start: 2px solid var(--black); }
+.chapter-nav a:hover { background: var(--surface); color: var(--black); }
+.chapter-nav a[aria-current=page] { background: var(--black); color: var(--white); border-bottom-color: var(--accent); }
+.chapter-nav a[aria-current=page] .folio { color: var(--tertiary); }
+.disclosure-tools {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-inline: var(--gutter); border-bottom: 1px solid var(--raised); background: var(--white);
+}
+.disclosure-tools button {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: baseline;
+  justify-content: space-between; gap: 2px 12px; min-height: 44px; min-width: 0;
+  padding: 7px 12px; border: 0; background: transparent; color: var(--black);
+  text-align: start; font-size: 13px; font-weight: 700; line-height: 1.35;
+}
+.disclosure-tools button + button { border-inline-start: 1px solid var(--raised); }
+.disclosure-tools .disclosure-action { color: var(--secondary); font-size: 12px; font-weight: 500; }
+@media (hover: hover) {
+  .disclosure-tools button:hover { background: var(--surface); }
+}
+.folio { font: 700 12px/1.5 var(--mono); letter-spacing: .04em; }
+main { padding-block: 48px 40px; }
+#cover { padding: 8px 0 40px; margin-bottom: 48px; border-bottom: 6px solid var(--black); }
+.cover-kicker {
+  display: inline-block; margin-bottom: 18px; padding: 6px 14px;
+  background: var(--accent); color: var(--white);
+  font: 700 11px/1.4 var(--body); text-transform: uppercase; letter-spacing: .12em;
+}
+#cover h1 { font-size: clamp(46px, 8.2vw, 72px); line-height: 1.02; letter-spacing: -.03em; }
+.cover-meta {
+  margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--black);
+  color: var(--black); font-size: 14px; font-weight: 600;
+}
+.chapter-header {
+  display: flex; align-items: center; gap: 20px;
+  border-top: 6px solid var(--black); padding-top: 24px; margin-bottom: 36px;
+}
+#submission .chapter-header { border-top: 0; padding-top: 0; }
+.chapter-header .folio {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 400 48px/1 var(--display); font-synthesis-weight: none;
+  background: var(--black); color: var(--white); letter-spacing: -.03em;
+  padding: 12px 18px;
+}
+.submission-lead {
+  border: 2px solid var(--black); border-top: 6px solid var(--black);
+  background: var(--surface); margin-bottom: 48px;
+  padding: 28px 32px; font: 400 20px/1.65 var(--body);
+}
+.submission-lead strong { font-weight: 700; color: var(--black); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.submission-lead .muted { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--black); color: var(--secondary); }
+.submission-lead .muted strong { text-decoration: none; }
+.submission-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 32px; align-items: start; }
+.article h3 { margin-bottom: 12px; }
+.article p { max-width: 74ch; }
+#schedule, #moodle-title { min-width: 0; }
+#moodle-title { border: 2px solid var(--black); background: var(--white); padding: 24px; }
+.format { background: var(--black); color: var(--white); margin: 14px 0 12px; padding: 14px 16px; }
+.format code { color: var(--white); }
+.muted { color: var(--secondary); font-size: 14px; }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--black); }
+.timeline li {
+  display: grid; grid-template-columns: 112px 20px minmax(0, 1fr);
+  border-bottom: 1px solid var(--black);
+}
+.timeline li:last-child { border-bottom: 3px solid var(--black); }
+.timeline li:hover { background: var(--surface); }
+.timeline .date-col { padding: 16px 8px 16px 0; min-width: 0; }
+.timeline .big-date {
+  display: block; font: 400 28px/1 var(--display); font-synthesis-weight: none;
+  letter-spacing: -.03em; color: var(--black);
+}
+.timeline li:first-child .big-date { color: var(--red); }
+.timeline .range-end { display: block; margin-block-start: 8px; }
+.timeline .clock-range { display: inline-block; white-space: nowrap; }
+.timeline .sub-time {
+  display: block; margin-top: 6px;
+  font: 700 11px/1.4 var(--mono); color: var(--secondary); overflow-wrap: anywhere;
+}
+.timeline .axis { position: relative; display: flex; justify-content: center; }
+.timeline .axis::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 2px; background: var(--black);
+}
+.timeline li:first-child .axis::before { top: 22px; }
+.timeline li:last-child .axis::before { bottom: calc(100% - 28px); }
+.timeline .node {
+  position: relative; z-index: 1; margin-top: 20px; flex: none;
+  width: 12px; height: 12px; background: var(--black);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.timeline li:first-child .node { background: var(--red); width: 14px; height: 14px; }
+.timeline .event-col { padding: 16px 0 16px 12px; min-width: 0; }
+.timeline strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.timeline p { margin-top: 4px; color: var(--secondary); font-size: 14px; }
+.timeline .axis::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#requirements { counter-reset: rule; }
+#requirements .article {
+  counter-increment: rule;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 32px;
+  border-top: 2px solid var(--black); padding-block: 36px; align-items: start;
+}
+#requirements .article:first-of-type { padding-top: 28px; }
+#requirements .article:last-of-type { border-bottom: 4px solid var(--black); }
+#requirements .article > h3 { grid-column: 1/-1; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+#requirements .article > h3::before {
+  content: "0" counter(rule);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  background: var(--black); color: var(--white);
+  font: 700 14px/1 var(--mono); padding: 7px 10px;
+}
+#requirements .article:has(.rule-tools) .rule-copy { grid-column: 1; }
+.rule-copy { grid-column: 1/-1; min-width: 0; }
+.rule-tools { grid-column: 2; min-width: 0; padding-top: 2px; }
+.rule-list { padding-inline-start: 1.24em; margin: 0; }
+.rule-list li + li { margin-top: 10px; }
+blockquote {
+  margin: 24px 0 0; padding: 20px 24px; border-left: 6px solid var(--accent);
+  background: var(--surface); font: italic 400 20px/1.65 var(--body); color: var(--black);
+}
+.margin-note { border: 2px solid var(--black); background: var(--white); margin: 0 0 12px; }
+#moodle-title .margin-note { margin-top: 12px; }
+.margin-note summary {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 10px 16px; min-height: 44px; cursor: pointer; list-style: none;
+  background: var(--surface); color: var(--black); font-size: 14px; font-weight: 700;
+}
+.margin-note summary:hover { background: var(--raised); }
+.margin-note[open] > summary { background: var(--black); color: var(--white); }
+.margin-note[open] > summary .note-type { color: var(--tertiary); }
+.margin-note[data-complete] > summary { background: #fef2f2; color: var(--black); }
+.margin-note[data-complete="true"] > summary { background: #ecfdf5; }
+.completion-label {
+  margin-inline-start: auto; font-size: 12px; font-weight: 700;
+  color: #991b1b; white-space: nowrap;
+}
+.margin-note[data-complete="true"] .completion-label { color: #166534; }
+summary::-webkit-details-marker { display: none; }
+.margin-note summary::after {
+  content: ""; width: 8px; height: 8px; border-top: 2px solid; border-right: 2px solid;
+  transform: rotate(45deg); margin-inline-start: auto; margin-inline-end: 4px;
+}
+.margin-note[open] summary::after { transform: rotate(135deg); }
+.margin-note[data-complete] summary::after { flex: none; margin-inline-start: 3px; }
+.note-type { flex-basis: 100%; text-transform: uppercase; color: var(--secondary); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; }
+.note-body { padding: 8px; border-top: 1px solid var(--raised); font-size: 14px; overflow-wrap: anywhere; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist label { display: flex; cursor: pointer; gap: 10px; min-height: 44px; padding: 7px 0; }
+.checklist input {
+  appearance: none; display: grid; place-items: center; flex: none; margin: 3px 0 0;
+  width: 18px; height: 18px; cursor: pointer; background: var(--white); border: 2px solid var(--black); border-radius: 0;
+}
+.checklist input:hover { background: var(--surface); }
+.checklist input:checked { background: var(--black); border-color: var(--black); }
+.checklist input:checked::after {
+  content: ""; width: 9px; height: 5px; transform: rotate(-45deg);
+  border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
+}
+.checklist input:disabled { opacity: .35; cursor: not-allowed; }
+.review-bar {
+  position: sticky; z-index: 2; top: 0; padding-inline: var(--gutter);
+  background: var(--white); border-bottom: 2px solid var(--black);
+}
+.review-bar > summary {
+  display: grid; grid-template-columns: auto minmax(48px, 120px) auto 8px;
+  align-items: center; justify-content: start; gap: 12px; min-height: 44px;
+  padding: 4px 0; list-style: none; cursor: pointer;
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+}
+.review-bar > summary:hover { background: var(--surface); }
+.review-bar > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.5px solid; border-bottom: 1.5px solid;
+  transform: rotate(45deg) translateY(-2px);
+}
+.review-bar[open] > summary::after { transform: rotate(225deg) translateX(-2px); }
+.review-bar progress { width: 100%; height: 5px; appearance: none; border: 0; background: var(--raised); color: var(--black); }
+.review-bar progress::-webkit-progress-bar { background: var(--raised); }
+.review-bar progress::-webkit-progress-value { background: var(--black); }
+.review-bar progress::-moz-progress-bar { background: var(--black); }
+.review-count { color: var(--secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-panel { max-height: min(44vh, 320px); overflow: auto; border-top: 1px solid var(--raised); padding: 4px 0 8px; }
+.review-panel ul { list-style: none; margin: 0; padding: 0; }
+.review-panel a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px; text-decoration: none; }
+.review-panel a:hover { background: var(--surface); text-decoration: underline; }
+.review-panel a span:last-child { color: var(--secondary); font-size: 12px; white-space: nowrap; }
+.review-panel p { padding: 4px 8px; color: var(--secondary); font-size: 12px; }
+.review-export { border-bottom: 1px solid var(--raised); padding: 8px; }
+.review-export form { padding: 8px 0 0; }
+.review-export button, #export-return { width: fit-content; }
+#export-identity-notice { font-size: 12px; font-weight: 700; color: var(--red); }
+html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
+.grade-share { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); margin: 0 0 48px; border: 2px solid var(--black); }
+.grade-share > div { padding: 32px 28px; background: var(--white); color: var(--black); }
+.grade-share > div:first-child { background: var(--black); color: var(--white); }
+.grade-share > div + div { border-inline-start: 2px solid var(--black); }
+.grade-share strong { display: block; font: 400 72px/1 var(--display); letter-spacing: -.03em; font-synthesis-weight: none; margin-bottom: 12px; }
+.grade-share span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.rubric { list-style: none; margin: 20px 0 24px; padding: 0; }
+.rubric li {
+  display: grid; grid-template-columns: minmax(92px, .22fr) minmax(0, 1fr);
+  gap: 16px; align-items: baseline; padding: 20px 12px; border-top: 1px solid var(--black);
+}
+.rubric li:hover { background: var(--surface); }
+.rubric li:first-child { border-top: 4px solid var(--black); }
+.rubric li:last-child { border-bottom: 4px solid var(--black); }
+.rubric .weight { font: 400 32px/1 var(--display); letter-spacing: -.02em; font-synthesis-weight: none; }
+.rubric .criterion { font-size: 16px; font-weight: 700; }
+.rubric p { color: var(--secondary); margin-top: 4px; }
+.page-nav {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center;
+  gap: 8px; margin-top: 32px; padding-block: 24px; border-top: 4px solid var(--black);
+}
+.page-nav a {
+  display: inline-flex; align-items: center; justify-self: start; min-height: 44px;
+  padding: 10px 24px; border: 2px solid var(--black);
+  color: var(--black); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; font-weight: 700;
+}
+.page-nav a:hover { background: var(--black); color: var(--white); }
+.page-nav a:active { background: #262626; color: var(--white); }
+.page-nav .next { grid-column: 3; justify-self: end; text-align: end; color: var(--white); background: var(--black); }
+.page-nav .next:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.page-nav .next:active { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.page-nav .prev { grid-column: 1; }
+.page-nav p { grid-column: 2; color: var(--secondary); white-space: nowrap; font: 700 12px/1.5 var(--mono); }
+.doc-footer { padding: 8px 0 24px; border-top: 1px solid var(--raised); color: var(--secondary); font-size: 12px; }
+@media(max-width:860px) {
+  :root { --gutter: 24px; }
+  .submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
+  #requirements .article { column-gap: 24px; }
+}
+@media(max-width:700px) {
+  :root { --gutter: 16px; }
+  .head-inner { min-height: 56px; }
+  .chapter-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .chapter-nav a { min-height: 56px; padding: 8px 10px; gap: 2px; align-items: flex-start; justify-content: center; flex-direction: column; line-height: 1.25; font-size: 12px; }
+  .disclosure-tools button { flex-direction: column; align-items: flex-start; justify-content: center; padding-inline: 8px; }
+  main { padding: 32px 0; }
+  #cover { padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 30px; }
+  h3 { font-size: 22px; }
+  .cover-meta { margin-top: 14px; }
+  .chapter-header { margin-bottom: 24px; padding-top: 16px; gap: 14px; }
+  .chapter-header .folio { font-size: 32px; padding-inline-end: 14px; }
+  .submission-lead { margin-bottom: 32px; padding: 20px; font-size: 16px; }
+  .grade-share strong { font-size: 40px; }
+  .submission-grid, #requirements .article { grid-template-columns: minmax(0,1fr); gap: 16px 0; }
+  #requirements .article { padding-block: 24px; row-gap: 8px; }
+  #requirements .article h3 { margin-bottom: 0; }
+  .rule-tools { grid-column: 1; padding-top: 4px; }
+  .timeline li { grid-template-columns: 96px 18px minmax(0, 1fr); }
+  .timeline .big-date { font-size: 24px; }
+  .timeline .event-col { padding-inline-start: 8px; }
+  #moodle-title { margin-top: 8px; }
+  .page-nav a { padding: 6px 16px; font-size: 12px; }
+}
+@media print {
+  body { background: white; }
+  .running-head { color: black; background: white; }
+  .running-head .meta { color: #525252; }
+  .running-head .head-inner, main, .doc-footer { width: 100%; }
+  .lang, .chapter-nav, .disclosure-tools, .page-nav { display: none !important; }
+  .chapter[hidden], #cover[hidden] { display: block !important; }
+  .chapter:not(:first-of-type) { break-before: page; }
+  h2, h3 { break-after: avoid; }
+}
+/* The document has an A4 reading width and can flow through multiple A4 sheets. */
+@page { size: A4 portrait; margin: 14mm; }
+body { background: var(--raised); }
+.doc { width: min(100%, 210mm); margin-inline: auto; background: var(--white); border-inline: 2px solid var(--black); --gutter: 32px; }
+@media (max-width: 820px) { .doc { border-inline: 0; } }
+@media (max-width: 700px) { .doc { --gutter: 16px; } }
+.submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
+#requirements .article { column-gap: 24px; }
+#requirements .article:has([data-demo][open]) :is(.rule-copy,.rule-tools) { grid-column: 1/-1; }
+#requirements .article:has([data-demo][open]) .rule-tools { margin-top: 12px; }
+@media(max-width:700px) { .submission-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } }
+
+.interactive { display: grid; gap: 12px; padding: 8px; min-width: 0; }
+.interactive h4 { margin: 0; font: 800 16px/1.35 var(--body); }
+.interactive p { margin: 0; }
+.interactive label { display: grid; gap: 6px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--black); text-transform: uppercase; letter-spacing: .06em; }
+.interactive input, .interactive select, .interactive textarea {
+  min-width: 0; width: 100%; min-height: 44px; border: 2px solid var(--medium); border-radius: 0;
+  padding: 8px 14px; background: var(--white); color: var(--black); font: 400 14px/1.6 var(--body); text-transform: none; letter-spacing: 0;
+}
+.interactive textarea { resize: vertical; overflow-wrap: anywhere; font: 400 14px/1.6 var(--mono); }
+.interactive :is(input,select,textarea):focus { border-color: var(--black); }
+.interactive :is(input,select,textarea):disabled { background: var(--surface); opacity: .5; cursor: not-allowed; }
+.interactive [aria-invalid=true] { border-color: var(--red); }
+.interactive button {
+  min-height: 44px; border: 2px solid var(--black); border-radius: 0; padding: 10px 24px;
+  background: transparent; color: var(--black); font: 700 14px/1.35 var(--body);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.interactive button:hover:not(:disabled) { background: var(--black); color: var(--white); }
+.interactive button:active:not(:disabled) { background: #262626; color: var(--white); }
+.interactive .action { background: var(--black); color: var(--white); }
+.interactive .action:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.interactive .action:active:not(:disabled) { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.interactive .segment button {
+  padding: 6px 14px; border-color: var(--medium); color: var(--secondary); font-size: 12px; letter-spacing: .04em;
+}
+.interactive .segment button:hover:not(:disabled) {
+  border-color: var(--black); background: var(--surface); color: var(--black);
+}
+.interactive button[aria-pressed=true] { background: var(--black); border-color: var(--black); color: var(--white); }
+.interactive button[aria-pressed=true]:hover:not(:disabled) { background: var(--black); border-color: var(--black); color: var(--white); }
+.interactive button:disabled { opacity: .35; cursor: not-allowed; }
+.interactive .input-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.interactive .input-grid { grid-template-columns: minmax(72px,.55fr) minmax(0,1.45fr); }
+.interactive .copyline { display: grid; gap: 8px; }
+.interactive .status { color: var(--secondary); font-size: 12px; margin-top: 4px; }
+.interactive .status.error { color: var(--red); font-weight: 700; }
+.storage-note { font-weight: 700; }
+.interactive .small, .interactive .subtle { font-size: 14px; color: var(--secondary); }
+.interactive .segment { display: flex; flex-wrap: wrap; gap: 8px; }
+.interactive .label-box, .interactive .source-card { padding: 16px; border-inline-start: 2px solid var(--black); background: var(--surface); }
+.interactive .source-card p { margin: 8px 0; }
+.interactive .evidence-label { display: block; margin-bottom: 6px; color: var(--secondary); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+.track-demo-panel { display: grid; gap: 12px; min-width: 0; }
+.store-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 16px; align-items: center; }
+.store-map {
+  position: relative; width: min(100%, 260px); aspect-ratio: 1; margin-inline: auto;
+  background: var(--surface); border: 1px solid var(--medium); overflow: hidden;
+}
+.store-radius {
+  position: absolute; inset: 10%; border: 2px dashed var(--accent); border-radius: 50%;
+  background: var(--raised);
+}
+.store-center,.store-point { position: absolute; transform: translate(-50%,-50%); }
+.store-center { top: 50%; left: 50%; width: 9px; height: 9px; background: var(--black); }
+.store-point,.store-symbol { width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; }
+.store-point.same,.store-symbol.same { background: var(--accent); }
+.store-point.rival,.store-symbol.rival { background: var(--white); }
+.store-point[data-included="false"] { opacity: .45; }
+.store-symbol { display: inline-block; flex: none; }
+.store-symbol.center { background: var(--black); border-color: var(--black); border-radius: 0; }
+.store-legend { display: flex; gap: 4px 14px; flex-wrap: wrap; color: var(--secondary); font-size: 12px; margin-bottom: 8px; }
+.store-legend > span { display: inline-flex; gap: 6px; align-items: center; }
+.storage-note { margin: 8px 0; font-size: 14px; }
+@media (max-width: 480px) {
+  .interactive { gap: 8px; padding: 6px; }
+  .store-layout { grid-template-columns: minmax(0,1fr); gap: 8px; }
+}
+@media print {
+  body, .doc { background: #fff; }
+  .doc { width: 100%; border-inline: 0; }
+  main { padding-block: 0 12px; }
+  .interactive, .storage-note, .review-bar, [data-demo], .tool-note { display: none !important; }
+  .chapter-header { break-after: avoid; }
+  body { font-size: 11pt; line-height: 1.55; }
+  #requirements .article, .submission-grid { display: block; }
+  #requirements .article { padding-block: 9px; }
+  #requirements .rule-tools { margin-top: 6px; }
+  .check-note:not([open]) { display: none !important; }
+  .timeline li, .rubric li { break-inside: avoid; }
+  .submission-lead { background: transparent; }
+  #moodle-title { margin-top: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+<header class="running-head"><div class="head-inner">
+<div class="masthead-brand"><span class="masthead-kicker">NCNU · EDITORIAL BRIEF</span><span class="course">1151 CDPS-EMI</span></div>
+<button type="button" class="lang" id="language" hidden aria-label="Switch to English">EN</button>
+</div></header>
+<nav class="chapter-nav" aria-label="章節目錄">
+<a href="#submission" data-chapter="submission"><span class="folio">01</span><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></a>
+<a href="#requirements" data-chapter="requirements"><span class="folio">02</span><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></a>
+<a href="#grading" data-chapter="grading"><span class="folio">03</span><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></a>
+</nav>
+<div class="disclosure-tools" id="disclosure-tools" role="group" aria-label="展開或收合全站面板" hidden>
+<button type="button" id="toggle-self-checks" aria-expanded="false">
+  <span><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+<button type="button" id="toggle-worked-examples" aria-expanded="false">
+  <span><span lang="zh-Hant">示範</span><span lang="en">Worked examples</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+</div>
+<details id="review-progress" class="review-bar" hidden>
+<summary><span id="review-title"><span lang="zh-Hant">自我檢核進度</span><span lang="en">Checklist progress</span></span><progress id="review-meter" value="0" max="1" aria-labelledby="review-title"></progress><span class="review-count" id="review-count" role="status"></span></summary>
+<div class="review-panel">
+<div class="review-export interactive">
+<button type="button" class="action" id="review-export" aria-controls="review-export-form" aria-expanded="false"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
+<form class="interactive" id="review-export-form" novalidate hidden>
+<label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
+<button class="action" type="submit"><span lang="zh-Hant">下載英文 A4 SVG</span><span lang="en">Download English A4 SVG</span></button>
+<p id="review-export-status" class="status" role="status"></p>
+</form>
+</div>
+<p id="review-pending"><span lang="zh-Hant">還沒檢查完的段落</span><span lang="en">Sections with remaining checks</span></p>
+<ul id="review-links" aria-labelledby="review-pending"></ul>
+<p id="review-complete" hidden><span lang="zh-Hant">適用的項目都已檢查。</span><span lang="en">All applicable items have been checked.</span></p>
+</div>
+</details>
+<main id="main">
+<p class="storage-note" id="storage-note" role="status" hidden><span lang="zh-Hant">瀏覽器目前無法保存勾選，重新開啟後會清空。</span><span lang="en">This browser can’t save your checklist progress. Your selections will be lost if you close or reload this page.</span></p>
+<div id="cover">
+<p class="cover-kicker"><span lang="zh-Hant">115 學年度第 1 學期</span><span lang="en">ACADEMIC YEAR 115 · SEMESTER 1</span></p>
+<h1><span lang="zh-Hant">期末專題競賽規則</span><span lang="en">TP Final Competition Rules</span></h1>
+<p class="cover-meta"><span lang="zh-Hant">競合動態與平台策略 · 互動學習網頁競賽 · 指導教授 駱世民、梅筱珍 · 助教 Tina Lin、ET Wang</span><span lang="en">Co-opetitive Dynamics and Platform Strategy · Interactive Learning Webpage Competition · Prof. Shihmin Lo and Prof. Katie Mei · TAs Tina Lin and ET Wang</span></p>
+</div>
+<section class="chapter" id="submission" aria-labelledby="page-1"><header class="chapter-header"><span class="folio" aria-hidden="true">01</span><h2 id="page-1" tabindex="-1"><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></h2></header>
+
+<div class="submission-lead">
+<p><span lang="zh-Hant">每組於 <strong>12/14（一）23:59 前</strong>到 </span><span lang="en">Each group must post in the </span><a href="https://moodle.ncnu.edu.tw/mod/forum/view.php?id=106495"><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span></a><span lang="zh-Hant">繳交。</span><span lang="en"> by <strong>23:59 on Monday, Dec. 14</strong>.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上<strong>正式部署的作品網址</strong>。同一篇貼文必須附上<strong>小組 PRD（PRD.md）</strong>和<strong>英文自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出 SVG。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。</span><span lang="en">Paste your <strong>live project URL</strong> in the post. Attach both your <strong>final group PRD (PRD.md)</strong> and the <strong>English self-check record (SVG)</strong> to the same post. Export the SVG from the checklist progress panel at the top of this page. Embed the <strong>two-minute animated video</strong> in your project site and make sure it plays at the live URL.</span></p>
+</div>
+<div class="submission-grid">
+<section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="E A.a">
+<h3 id="schedule-heading" tabindex="-1"><span lang="zh-Hant">期末時程</span><span lang="en">Final project timeline</span></h3>
+
+<p class="muted"><span lang="zh-Hant">以下為 2026 年台灣時間。</span><span lang="en">All dates are in 2026. Times are shown in Taiwan time.</span></p>
+<ol class="timeline">
+<li>
+  <div class="date-col"><time datetime="2026-12-14T23:59:00+08:00"><span class="big-date">12/14</span><span class="sub-time"><span lang="zh-Hant">週一 23:59</span><span lang="en">MON 23:59</span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W15 繳交期末專題</span><span lang="en">W15 · Final Project Submission</span></strong></div>
+</li>
+<li>
+  <div class="date-col">
+    <time datetime="2026-12-16T09:00:00+08:00"><span class="big-date">12/16</span><span class="sub-time"><span lang="zh-Hant">週三 09:00</span><span lang="en">WED 09:00</span></span></time>
+    <time class="range-end" datetime="2026-12-18T23:59:00+08:00"><span class="big-date">–12/18</span><span class="sub-time"><span lang="zh-Hant">週五 23:59</span><span lang="en">FRI 23:59</span></span></time>
+  </div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">作品互評</span><span lang="en">Project peer grading</span></strong><p><span lang="zh-Hant">互評期間可以修改已送出的內容。</span><span lang="en">Responses can be revised during the grading window.</span></p><p><a href="#grading"><span lang="zh-Hant">查看互評評分標準</span><span lang="en">View peer grading criteria</span></a></p></div>
+</li>
+<li>
+  <div class="date-col"><time datetime="2026-12-21T15:30:00+08:00"><span class="big-date">12/21</span><span class="sub-time"><span lang="zh-Hant">週一 <span class="clock-range">15:30–16:20</span></span><span lang="en">MON <span class="clock-range">15:30–16:20</span></span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W16 頒獎典禮</span><span lang="en">W16 · Award Ceremony</span></strong></div>
+</li>
+<li>
+  <div class="date-col"><time datetime="2026-12-23T23:59:00+08:00"><span class="big-date">12/23</span><span class="sub-time"><span lang="zh-Hant">週三 23:59</span><span lang="en">WED 23:59</span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">期末組員互評截止</span><span lang="en">Deadline for teammate evaluations</span></strong></div>
+</li>
+</ol>
+</section>
+<section class="article" id="moodle-title" aria-labelledby="moodle-title-heading" data-source="B.a Moodle W15">
+<h3 id="moodle-title-heading" tabindex="-1"><span lang="zh-Hant">討論區貼文標題</span><span lang="en">Discussion forum post title</span></h3>
+
+<p class="format"><code>NCNU_1151_CDPS-EMI_GX_The Chosen Company Name</code></p>
+<p><span lang="zh-Hant">把 GX 換成你們的實際組別，並填入選定的公司名稱。</span><span lang="en">Replace GX with your actual group number and enter your chosen company name.</span></p>
+<details class="margin-note tool-note"><summary><span lang="zh-Hant">產生 Moodle 貼文標題</span><span lang="en">Generate a Moodle post title</span></summary><form class="submission-form interactive" id="title-form" aria-labelledby="moodle-title-heading">
+
+<div class="input-grid">
+<label class="field" for="group"><span lang="zh-Hant">組別</span><span lang="en">Group</span><input id="group" name="group" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1" aria-describedby="title-status" maxlength="16" disabled></label>
+<label class="field" for="company"><span lang="zh-Hant">公司名稱</span><span lang="en">Company name</span><input id="company" name="company" autocomplete="off" placeholder="例如：統一超商" aria-describedby="title-status" maxlength="120" disabled></label>
+</div>
+<div class="copyline"><label for="title-preview"><span lang="zh-Hant">Moodle 標題預覽</span><span lang="en">Moodle title preview</span><textarea id="title-preview" readonly aria-label="完整 Moodle 貼文標題" placeholder="填寫組別與公司名稱" rows="2"></textarea></label><button class="action" id="copy-title" type="button" disabled><span lang="zh-Hant">複製標題</span><span lang="en">Copy title</span></button></div>
+<p class="status" id="title-status" role="status"><span lang="zh-Hant">請填組別與公司名，產生可貼到 Moodle 的標題。</span><span lang="en">Enter your group number and company name to generate the title.</span></p>
+<p id="export-identity-notice" role="status" hidden><span lang="zh-Hant">請先在這裡填好組別和公司名稱，才能匯出自我檢核紀錄。</span><span lang="en">Enter your group number and company name here before exporting the self-check record.</span></p>
+<button id="export-return" type="button" hidden><span lang="zh-Hant">繼續匯出檢核紀錄</span><span lang="en">Continue to export</span></button>
+</form></details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist"><li><label><input type="checkbox" data-check="live-url" disabled><span><span lang="zh-Hant">正式作品網址可以開啟。</span><span lang="en">The live project URL opens.</span></span></label></li><li><label><input type="checkbox" data-check="prd-delivery" disabled><span><span lang="zh-Hant">小組已準備好最終 PRD.md，會和作品網址、SVG 一起繳交。</span><span lang="en">The final PRD.md is ready to submit with the live URL and SVG.</span></span></label></li><li><label><input type="checkbox" data-check="post-title" disabled><span><span lang="zh-Hant">貼文標題中的組別與公司名稱正確。</span><span lang="en">The group number and company name in the forum title are correct.</span></span></label></li></ul></div></details>
+</section>
+</div>
+
+</section>
+<section class="chapter" id="requirements" aria-labelledby="page-2"><header class="chapter-header"><span class="folio" aria-hidden="true">02</span><h2 id="page-2" tabindex="-1"><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></h2></header>
+
+<section class="article" id="content" aria-labelledby="content-heading" data-source="D.a Syllabus W4–W12">
+<h3 id="content-heading" tabindex="-1"><span lang="zh-Hant">內容與分析</span><span lang="en">Content and analysis</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">介紹全組成員，包含<strong>每位組員的個人 D-ID 第二版影片</strong>。提供完整的執行摘要，交代所選題目和主要發現。</span><span lang="en">Introduce every team member and include <strong>each member’s revised D-ID self-introduction video (Version 2)</strong>. Provide a comprehensive executive summary of the topic and key findings.</span></li>
+<li><span lang="zh-Hant">完成<strong>自己組別分配到的 Track</strong>。依該路線的要求選用 PARTS、價值網（Value Net）、AMC 與平台策略等架構。</span><span lang="en">Complete the analysis for <strong>your group’s assigned track</strong>. Use PARTS, the Value Net, AMC and platform strategy as required for that track.</span></li>
+<li><span lang="zh-Hant"><strong>Track 1｜連鎖門市</strong>。分析連鎖門市的競合動態。可參考開放門市資料、競品距離及展店時間，比較不同地區或品牌的競爭情況。</span><span lang="en"><strong>Track 1 · Store chains</strong>. Analyze co-opetitive dynamics among store chains. You can use open store data, distances to rivals and opening dates to compare areas or brands.</span></li>
+<li><span lang="zh-Hant"><strong>Track 2｜平台策略</strong>。分析選定平台及其主要對手。可從新聞整理競爭行動與回應，並用平台指標或網路效應支持觀察。</span><span lang="en"><strong>Track 2 · Platform strategy</strong>. Analyze the chosen platform and its main rivals. You can use news timelines, platform metrics and network effects to support your findings.</span></li>
+<li><span lang="zh-Hant">呈現商業洞察、兩分鐘動畫影片與結論。附錄須包含 AI 使用揭露、資料來源與學習歷程。歡迎延伸創意。</span><span lang="en">Include business insights, a two-minute animated video and a conclusion. Include AI-use disclosure, data sources and the learning journey in the appendices. Creative extensions are welcome.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">用門市圈選或事件時間軸呈現分析</span><span lang="en">Show your analysis with a store-radius map or an event timeline</span></summary>
+<div class="interactive stage-main" id="demo-tracks">
+<p class="small muted"><span lang="zh-Hant">切換路線，看看同樣是競爭問題，資料可以怎麼呈現。圖中的門市和平台事件都是示意。</span><span lang="en">Switch tracks to see two ways to present evidence about competition. The stores and platform events are fictional.</span></p>
+<div class="segment" role="group" aria-label="Track examples">
+<button type="button" data-track-example="stores" aria-controls="track-stores" aria-pressed="true"><span lang="zh-Hant">Track 1 連鎖門市</span><span lang="en">Track 1 Store chains</span></button>
+<button type="button" data-track-example="platforms" aria-controls="track-platforms" aria-pressed="false"><span lang="zh-Hant">Track 2 平台策略</span><span lang="en">Track 2 Platform strategy</span></button>
+</div>
+<div class="track-demo-panel" id="track-stores">
+<h4><span lang="zh-Hant">換一個半徑，附近有哪些店？</span><span lang="en">Which stores fall inside each radius?</span></h4>
+<p class="small"><span lang="zh-Hant">以都市範例的 50、100、500 公尺直線距離圈選，分開計算同品牌與競品門市。</span><span lang="en">Use straight-line radii of 50, 100 and 500 meters in this urban example. Count same-brand stores and rivals separately.</span></p>
+<div class="segment" role="group" aria-label="Store radius">
+<button type="button" data-radius="50" aria-controls="store-counts" aria-pressed="true"><span lang="zh-Hant">50 公尺</span><span lang="en">50 m</span></button>
+<button type="button" data-radius="100" aria-controls="store-counts" aria-pressed="false"><span lang="zh-Hant">100 公尺</span><span lang="en">100 m</span></button>
+<button type="button" data-radius="500" aria-controls="store-counts" aria-pressed="false"><span lang="zh-Hant">500 公尺</span><span lang="en">500 m</span></button>
+</div>
+<div class="store-layout">
+<div class="store-map" id="store-map" aria-hidden="true"><span class="store-radius"></span><span class="store-center"></span></div>
+<div class="label-box">
+<div class="store-legend">
+<span><i class="store-symbol center" aria-hidden="true"></i><span lang="zh-Hant">分析門市</span><span lang="en">Focal store</span></span>
+<span><i class="store-symbol same" aria-hidden="true"></i><span lang="zh-Hant">同品牌</span><span lang="en">Same brand</span></span>
+<span><i class="store-symbol rival" aria-hidden="true"></i><span lang="zh-Hant">競品</span><span lang="en">Rival brands</span></span>
+</div>
+<p id="store-counts" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<div class="track-demo-panel" id="track-platforms" hidden>
+<h4><span lang="zh-Hant">沿著事件時間軸看平台競爭</span><span lang="en">Read platform competition through an event timeline</span></h4>
+<p class="small"><span lang="zh-Hant">選一則事件，查看日期、業者與行動類型。若要判斷是競爭回應，再用來源核對業者是否有明確說明。</span><span lang="en">Pick an event to see its date, actor and action type. Check the source for evidence that a move was a response.</span></p>
+<div class="segment" role="group" aria-label="Platform event dates">
+<button type="button" data-platform-event="0" aria-controls="platform-event-card" aria-pressed="true"><span lang="zh-Hant">10/05</span><span lang="en">Oct. 5</span></button>
+<button type="button" data-platform-event="1" aria-controls="platform-event-card" aria-pressed="false"><span lang="zh-Hant">10/12</span><span lang="en">Oct. 12</span></button>
+<button type="button" data-platform-event="2" aria-controls="platform-event-card" aria-pressed="false"><span lang="zh-Hant">10/20</span><span lang="en">Oct. 20</span></button>
+</div>
+<div class="source-card" id="platform-event-card" aria-live="polite">
+<span class="evidence-label" id="platform-event-tag"></span>
+<h4 id="platform-event-title"></h4>
+<p id="platform-event-reading"></p>
+</div>
+</div>
+</div>
+</details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="member-intros" disabled><span><span lang="zh-Hant">作品已介紹全組成員，並能播放每位組員的個人 D-ID 第二版影片。</span><span lang="en">The site introduces every member and plays each member’s revised D-ID video.</span></span></label></li>
+<li><label><input type="checkbox" data-check="executive-summary" disabled><span><span lang="zh-Hant">作品有完整的執行摘要，交代題目與主要發現。</span><span lang="en">The site includes a comprehensive executive summary of the topic and key findings.</span></span></label></li>
+<li><label><input type="checkbox" data-check="assigned-track" disabled><span><span lang="zh-Hant">作品已完成本組分配到的 Track，並依該路線要求選用分析架構。</span><span lang="en">The site covers the assigned track and uses the frameworks required for it.</span></span></label></li>
+<li><label><input type="checkbox" data-check="track-evidence" disabled><span><span lang="zh-Hant">作品呈現所選路線的分析結果，並用資料支持商業洞察。</span><span lang="en">The analysis presents findings for the assigned track and supports its business insights with evidence.</span></span></label></li>
+<li><label><input type="checkbox" data-check="conclusion-appendix" disabled><span><span lang="zh-Hant">作品有結論，以及收錄 AI 使用揭露、資料來源與學習歷程的附錄。</span><span lang="en">The site includes a conclusion and appendices covering AI use, data sources and the learning journey.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+
+<section class="article" id="video" aria-labelledby="video-heading" data-source="C.a C.b">
+<h3 id="video-heading" tabindex="-1"><span lang="zh-Hant">兩分鐘動畫影片</span><span lang="en">Two-minute animated video</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">將兩分鐘動畫影片嵌入作品網站，確認可從正式部署網址播放。</span><span lang="en">Embed the two-minute animated video in the project site and check playback at the deployed URL.</span></li>
+<li><span lang="zh-Hant">總長度須在 <strong>1:55–2:05</strong>，含片頭及片尾。須有<strong>英文旁白與中英雙語字幕</strong>。</span><span lang="en">The total runtime must be <strong>1:55–2:05</strong>, including opening and closing credits. Include <strong>English narration with Chinese and English subtitles</strong>.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="video-playback" disabled><span><span lang="zh-Hant">已用正式網址成功播放嵌入的動畫影片。</span><span lang="en">The embedded animated video plays at the live URL.</span></span></label></li>
+<li><label><input type="checkbox" data-check="video-duration" disabled><span><span lang="zh-Hant">含片頭及片尾的總長度在 1:55–2:05。</span><span lang="en">The total runtime, including opening and closing credits, is 1:55–2:05.</span></span></label></li>
+<li><label><input type="checkbox" data-check="video-language" disabled><span><span lang="zh-Hant">影片有英文旁白和中英雙語字幕。</span><span lang="en">The video includes English narration and Chinese and English subtitles.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="features" aria-labelledby="features-heading" data-source="D.b D.g">
+<h3 id="features-heading" tabindex="-1"><span lang="zh-Hant">網站功能與頁尾</span><span lang="en">Website features and footer</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">須提供中英雙語切換、明暗模式、語音導覽、互動功能、專有名詞解釋、網頁選單與回首頁，以及響應式網頁設計（RWD）。其他語言可選配。</span><span lang="en">Provide Chinese/English switching, light and dark modes, an audio guide, interactivity, a glossary, a navigation menu and a link to the homepage, and responsive web design (RWD). Other languages are optional.</span></li>
+<li><span lang="zh-Hant">版面宜精練，善用視覺與互動呈現。全站內容須中英雙語。頁尾須依介面語言顯示兩位指導教授。中文為 <strong>駱世民、梅筱珍</strong>，英文為 <strong>Prof. Shihmin Lo and Prof. Katie Mei</strong>。</span><span lang="en">Keep the design concise and make effective use of visuals and interactivity. Provide the full site content in Chinese and English. Show both instructors in the footer in the current site language. Use <strong>Prof. Shihmin Lo and Prof. Katie Mei</strong> in English and <strong>駱世民、梅筱珍</strong> in Chinese.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="interface-features" disabled><span><span lang="zh-Hant">我能切換中英與明暗模式，找到語音導覽、互動及名詞解釋。</span><span lang="en">I can switch between Chinese and English, toggle light and dark modes, and find the audio guide, interactive features, and glossary.</span></span></label></li>
+<li><label><input type="checkbox" data-check="mobile-navigation" disabled><span><span lang="zh-Hant">選單可以使用，也能回到首頁。手機與桌機都能閱讀及操作。</span><span lang="en">The menu and homepage link work, and the site is readable and usable on phones and desktops.</span></span></label></li>
+<li><label><input type="checkbox" data-check="footer" disabled><span><span lang="zh-Hant">中英文介面的頁尾都依語言顯示兩位指導教授的姓名。</span><span lang="en">The footer shows both instructors’ names in the current language.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="audio" aria-labelledby="audio-heading" data-source="D.c D.d">
+<h3 id="audio-heading" tabindex="-1"><span lang="zh-Hant">語音導覽與媒體</span><span lang="en">Audio guide and media</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">語音導覽的預設語音為英文 <strong>British-Male</strong>、繁中 <strong>Taiwan-Yating</strong>。請確認網站上的圖片及影片都能正常顯示或播放，且連結可開啟。</span><span lang="en">Preset the audio guide to <strong>British-Male</strong> for English and <strong>Taiwan-Yating</strong> for Mandarin. Links for images and videos must work, and the media must display or play correctly.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="voice-presets" disabled><span><span lang="zh-Hant">英文和繁體中文的預設語音都符合要求。</span><span lang="en">Both default voice settings match the specified presets.</span></span></label></li>
+<li><label><input type="checkbox" data-check="media-errors" disabled><span><span lang="zh-Hant">網站上的圖片及影片連結可開啟，且顯示或播放正常。</span><span lang="en">The images and videos display or play correctly, and their links work.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+
+<section class="article" id="deployment" aria-labelledby="deployment-heading" data-source="D.e D.i">
+<h3 id="deployment-heading" tabindex="-1"><span lang="zh-Hant">正式部署與 AI Agent</span><span lang="en">Live deployment and the AI Agent</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">作品須<strong>正式部署上線</strong>，可使用 GitHub Pages 或其他代管平台。請繳交評分者可開啟的正式網址。</span><span lang="en"><strong>Publish the project online</strong> using GitHub Pages or another hosting service. Submit a live URL that reviewers can open.</span></li>
+<li><span lang="zh-Hant">正式網站上的 <strong>AI Agent 須可運作</strong>。依資料來源與專題需求設定排程，並說明執行頻率。</span><span lang="en">The <strong>AI Agent must work on the deployed site</strong>. Choose a schedule that fits your data and project, and state how often it runs.</span></li>
+<li><span lang="zh-Hant">保存並顯示<strong>每次排程的報告</strong>，標明執行日期與涵蓋期間，新增報告時保留舊報告。使用者也須能自行執行 Agent 並看到回覆。這類回覆可在當下顯示，無須保存為共用報告。</span><span lang="en">Keep and display <strong>every scheduled report</strong> with its run date and reporting period. Preserve earlier reports as new ones are added. Users must also be able to run the Agent and see its response. Saving these responses as shared reports is optional.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">排程報告與 Agent 問答</span><span lang="en">Scheduled reports and on-demand responses</span></summary>
+<div class="interactive stage-main" id="demo-agent">
+<h4><span lang="zh-Hant">門市競爭觀察（示意）</span><span lang="en">Store competition watch (example)</span></h4>
+<p class="small muted"><span lang="zh-Hant">這組示範用模擬門市資料做每月報告。切換月份可以查看舊報告，也可以用下方按鈕查目前選到的月份。</span><span lang="en">This demo uses simulated store data for monthly reports. Switch months to review the archive, then use the buttons to query the selected month.</span></p>
+<label class="control" for="agent-period"><span lang="zh-Hant">過往報告</span><span lang="en">Report archive</span><select id="agent-period"><option value="1">2026-11</option><option value="0">2026-10</option></select></label>
+<div class="source-card" aria-live="polite">
+<span class="evidence-label"><span lang="zh-Hant">排程報告</span><span lang="en">Scheduled report</span></span>
+<h4 id="agent-report-title"></h4>
+<p class="small" id="agent-report-time"></p>
+<p id="agent-report-text"></p>
+</div>
+<p class="demo-question"><span lang="zh-Hant">向 Agent 提問</span><span lang="en">Ask the Agent</span></p>
+<div class="segment" role="group" aria-label="Agent questions">
+<button type="button" data-agent-query="count" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">問競品店數</span><span lang="en">Ask about rival store counts</span></button>
+<button type="button" data-agent-query="change" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">問與上月差多少</span><span lang="en">Ask about the monthly change</span></button>
+</div>
+<div class="label-box" id="agent-response-box" hidden><p class="small"><span lang="zh-Hant">本次回覆</span><span lang="en">On-demand response</span></p><p id="agent-response" role="status"></p></div>
+</div>
+</details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">從正式網站可以自行執行 AI Agent，並查看回覆。</span><span lang="en">Users can run the AI Agent and view its response on the live site.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">可以查看每期排程報告。各份報告標明執行日期與涵蓋期間。</span><span lang="en">Every scheduled report remains accessible and shows its run date and reporting period.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+
+<section class="article" id="team" aria-labelledby="team-heading" data-source="D.f">
+<h3 id="team-heading" tabindex="-1"><span lang="zh-Hant">團隊協作</span><span lang="en">Team collaboration</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">全組共同負責作品的品質和一致性。請在網站上簡述組員協作與整合成果的實際過程。</span><span lang="en">All group members are responsible for the project’s quality and coherence. Briefly describe on the website how the team collaborated and integrated its work.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="collaboration" disabled><span><span lang="zh-Hant">我能找到一段說明，指出組員如何把各部分整合為同一份作品。</span><span lang="en">I can find a statement explaining how the group integrated its contributions into one project.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+
+<section class="article" id="sources" aria-labelledby="sources-heading" data-source="D.h Syllabus II.D">
+<h3 id="sources-heading" tabindex="-1"><span lang="zh-Hant">學術誠信與版權</span><span lang="en">Academic integrity and copyright</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">外部資料與 AI 生成內容須遵守學術誠信及教育合理使用原則。請說明哪些部分用了 AI、用到哪些工具，並註明引用出處與適用的著作權資訊。</span><span lang="en">Use external materials and AI-generated content in line with academic integrity and educational fair use. Disclose where you used AI and identify the tools. Cite each source and include copyright acknowledgments where applicable.</span></p>
+<p><span lang="zh-Hant">依課綱，使用資料時也要遵守網站的使用條款與 robots.txt。付費報告僅可摘要並引用出處。</span><span lang="en">Follow each source site’s terms of use and robots.txt, as described in the syllabus. Use paid reports only through summaries and citations.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">從門市資料或平台事件回查原始來源</span><span lang="en">Trace store or platform evidence to its source</span></summary>
+<div class="interactive stage-main" id="demo-evidence">
+<div class="segment" role="group" aria-label="Examples of source citations">
+<button type="button" data-evidence-example="0" aria-controls="evidence-card" aria-pressed="true"><span lang="zh-Hant">Track 1 門市登記資料</span><span lang="en">Track 1 Store registration data</span></button>
+<button type="button" data-evidence-example="1" aria-controls="evidence-card" aria-pressed="false"><span lang="zh-Hant">Track 2 平台事件</span><span lang="en">Track 2 Platform event</span></button>
+</div>
+<div class="source-card" id="evidence-card" aria-live="polite">
+<span class="evidence-label"><span lang="zh-Hant">來源可查到什麼</span><span lang="en">What the source shows</span></span>
+<h4 id="evidence-title"></h4>
+<p id="evidence-fact"></p>
+<a id="evidence-source" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<div class="label-box"><p id="evidence-use"></p></div>
+</div>
+</details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="citations-and-disclosure" disabled><span><span lang="zh-Hant">作品交代 AI 用在哪些部分，引用、資料及版權來源可追溯。</span><span lang="en">The site discloses where AI was used and gives traceable citations and copyright credits.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+
+<section class="article" id="security" aria-labelledby="security-heading" data-source="D.j Syllabus II.D">
+<h3 id="security-heading" tabindex="-1"><span lang="zh-Hant">API 金鑰與公開範圍</span><span lang="en">API keys and public material</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">作品若使用 API，請使用<strong>免費 API 金鑰</strong>。不熟悉計費管理的同學請勿綁定信用卡或使用付費 API。課綱所列的小組付費方案是取得 AI 平台 Agent 功能的訂閱。</span><span lang="en">If your project uses an API, use <strong>free API keys</strong>. If you are unfamiliar with billing, do not link a credit card or use paid APIs. The group’s paid plan in the syllabus is a subscription for access to the AI platform’s agent features.</span></p>
+<p><span lang="zh-Hant">部署前請檢查 Vibe Coding 產生的程式碼，確認已揭露 AI 使用，並確認前端程式碼與公開儲存庫都沒有放入 API 金鑰。</span><span lang="en">Before deployment, review code produced through Vibe Coding. Confirm that AI use is disclosed and that no API keys are included in front-end code or public repositories.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="free-keys" disabled><span><span lang="zh-Hant">若作品使用 API，已確認使用免費金鑰。</span><span lang="en">If the project uses APIs, I confirmed that the keys are free.</span></span></label></li>
+<li><label><input type="checkbox" data-check="public-files" disabled><span><span lang="zh-Hant">已核對 AI 使用揭露，也確認前端與公開儲存庫都沒有放入 API 金鑰。</span><span lang="en">I checked the AI-use disclosure and confirmed that no API keys are exposed in the front end or public repository.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+</section>
+
+<section class="chapter" id="grading" aria-labelledby="page-3"><header class="chapter-header"><span class="folio" aria-hidden="true">03</span><h2 id="page-3" tabindex="-1"><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></h2></header>
+
+<div class="grade-share" data-source="A.a A.b">
+<div><strong>50%</strong><span><span lang="zh-Hant">同學互評</span><span lang="en">Peer grading</span></span></div>
+<div><strong>50%</strong><span><span lang="zh-Hant">教授評分</span><span lang="en">Professor grading</span></span></div>
+</div>
+<p class="muted"><span lang="zh-Hant">駱世民與梅筱珍<strong>各占教授評分的 50%</strong>，合計占期末專題總分 50%。</span><span lang="en">Prof. Shihmin Lo and Prof. Katie Mei each account for <strong>50% of the instructor score</strong>. Together, they account for 50% of the TP Final score.</span></p>
+<p class="muted"><span lang="zh-Hant">依課綱，TP Final 與網頁競賽合計占學期總成績 <strong>18%</strong>。</span><span lang="en">The syllabus allocates <strong>18%</strong> of the course grade to the TP Final and Web Contest.</span></p>
+<h3><span lang="zh-Hant">同學互評的五項評分標準</span><span lang="en">Five peer grading criteria</span></h3>
+<p class="muted"><span lang="zh-Hant">互評時，可以參考各項標準下方的檢查重點。</span><span lang="en">The descriptions below suggest what to look for when reviewing a project.</span></p>
+<ul class="rubric">
+<li><strong class="weight">25%</strong><div><strong class="criterion"><span lang="zh-Hant">分析與 AI 運用</span><span lang="en">Analysis &amp; AI Utilization</span></strong><p><span lang="zh-Hant">看各組是否依自己的 Track 選用分析方法，並用 AI Agent 的排程、輸出與證據支持分析。</span><span lang="en">Look for methods that fit the assigned track and check how the AI Agent’s schedule, reports and evidence support the analysis.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">問題定義</span><span lang="en">Problem Definition</span></strong><p><span lang="zh-Hant">看研究問題、選定的公司或平台，以及分析範圍是否清楚。</span><span lang="en">Check whether the research question, chosen company or platform, and scope are clear.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">資料品質</span><span lang="en">Data Quality</span></strong><p><span lang="zh-Hant">看門市資料、新聞、財報或其他證據的來源、期間和資料定義是否可核對。</span><span lang="en">Look for traceable sources, time periods and data definitions in the evidence used for the track.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">商業洞察</span><span lang="en">Business Insight</span></strong><p><span lang="zh-Hant">看證據能否支持對競合動態或平台策略的解讀，以及結論是否回應研究問題。</span><span lang="en">Look for evidence supporting the interpretation of co-opetitive dynamics or platform strategy and a conclusion that addresses the research question.</span></p></div></li>
+<li><strong class="weight">15%</strong><div><strong class="criterion"><span lang="zh-Hant">網頁與影片呈現</span><span lang="en">Delivery with Webpage and video</span></strong><p><span lang="zh-Hant">看正式網站和嵌入影片能否正常使用，以及整體呈現是否清楚。</span><span lang="en">Check whether the live site and embedded video work and are clearly presented.</span></p></div></li>
+</ul>
+<p class="muted"><span lang="zh-Hant">填寫或修改作品互評回覆的時間，請查</span><span lang="en">For the peer grading window, including when you can edit a response, see </span><a href="#schedule"><span lang="zh-Hant">第一章的期末時程</span><span lang="en">the timeline in Chapter 1</span></a><span lang="zh-Hant">。</span><span lang="en">.</span></p>
+</section>
+</main>
+<nav class="page-nav" id="page-nav" aria-label="翻章節" hidden>
+<a class="prev" id="prev"></a><p id="page-counter"></p><a class="next" id="next"></a>
+</nav>
+<footer class="doc-footer"><span lang="zh-Hant">期末規則依 2026/12/09 教師修訂版，課程資訊依 2026/09/27 課綱。交件格式參照 W15 Moodle 討論區，並須附上英文 SVG。</span><span lang="en">The rules follow the teacher’s December 9, 2026 revision and the September 27, 2026 syllabus. Follow the W15 Moodle forum’s submission format and attach the English SVG.</span></footer>
+</div>
+<template id="review-svg-template">
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="en">
+  <title id="svg-title"></title>
+  <desc id="svg-desc"></desc>
+  <defs>
+    <g id="checked" aria-hidden="true">
+      <rect x="0" y="0" width="16" height="16" fill="#0A0A0A"/>
+      <path d="M3.2 8.2l3.1 3.1 6.5-6.5" stroke="#FAFAFA" stroke-width="2" fill="none"/>
+    </g>
+    <g id="unchecked" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="14" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+    </g>
+  </defs>
+  <style>
+    text { fill:#0A0A0A; font-family:"Work Sans","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .display { font-family:"Archivo Black",Impact,"Arial Black","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",sans-serif; font-weight:900; font-synthesis-weight:none; }
+    .mono { font-family:"Space Mono",Consolas,"Courier New",monospace; }
+    .white { fill:#FAFAFA; }
+    .secondary { fill:#525252; }
+    .muted-inv { fill:#D4D4D4; }
+    .rule { stroke:#0A0A0A; stroke-width:2; fill:none; }
+    .light-rule { stroke:#D4D4D4; stroke-width:1; fill:none; }
+    .section-title { font-size:20px; font-weight:700; }
+    .item { font-size:14px; font-weight:400; }
+    .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.32px; }
+  </style>
+  <rect width="840" height="1188" fill="#F2F5FC"/>
+  <rect x="30" y="28" width="780" height="1132" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="30" y="28" width="780" height="68" fill="#0A0A0A"/>
+  <text x="52" y="72" class="display white" font-size="28" letter-spacing="-0.4">1151 CDPS-EMI</text>
+  <rect x="656" y="44" width="132" height="36" fill="#344A86"/>
+  <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2"></text>
+
+  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">TERM PROJECT · TP FINAL</text>
+  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">Self-check Record</text>
+  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">Reported by the project group</text>
+  <path d="M52 250H788" stroke="#0A0A0A" stroke-width="6"/>
+
+  <rect id="svg-card" x="52" y="268" width="736" height="151" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+  <rect id="svg-card-right" x="534" y="268" width="254" height="151" fill="#0A0A0A"/>
+  <path id="svg-card-rule" d="M534 268V419" class="rule"/>
+  <text id="svg-identity-label" x="70" y="294" class="eyebrow secondary"></text>
+  <text id="svg-identity" x="70" y="326" class="display" font-size="26"></text>
+  <text id="svg-url-label" x="70" y="354" class="eyebrow secondary"></text>
+  <a id="svg-url-link">
+    <text id="svg-url" x="70" y="379" class="mono" font-size="14" style="text-decoration:underline"></text>
+  </a>
+  <text id="svg-timestamp" x="70" y="402" class="secondary" font-size="12"></text>
+
+  <text id="svg-total-label" x="554" y="294" class="eyebrow muted-inv"></text>
+  <text x="554" y="356" class="display white" font-size="68"><tspan id="svg-done"></tspan><tspan id="svg-total" dx="8" font-size="24" font-weight="700" fill="#A3A3A3"></tspan></text>
+  <rect x="554" y="370" width="214" height="8" fill="#525252"/><rect id="svg-bar" x="554" y="370" width="0" height="8" fill="#FAFAFA"/>
+  <text id="svg-status" x="554" y="402" class="muted-inv" font-size="12"></text>
+
+  <text id="svg-details" x="52" y="474" class="display" font-size="24">Checklist details</text>
+  <path id="svg-column-rule" d="M420 499V1050" class="rule"/>
+<g id="svg-left"></g><g id="svg-right"></g>
+  <path d="M52 1073H788" class="rule"/>
+  <text id="svg-footnote" x="52" y="1103" class="secondary" font-size="12"></text>
+  <text x="52" y="1133" class="eyebrow secondary">CDPS TP FINAL · TEAM SELF-CHECK</text>
+  <text x="788" y="1133" text-anchor="end" class="mono secondary" font-size="12">A4</text>
+</svg>
+</template>
+<script>
+"use strict";
+const ui = id => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const state = {lang:"zh",track:"stores",radius:50,event:0,evidence:0,report:1,agentQuery:"",copy:""};
+const storageKey = "cdps-1151-voicebox-checks-v1";
+const checkboxes = all("[data-check]");
+const checksById = new Map(checkboxes.map(input => [input.dataset.check,input]));
+const review = ui("review-progress");
+const reviewSections = all(".article:has([data-check])");
+const checkPanels = all(".check-note");
+const workedExamples = all("[data-demo]");
+
+for (const panel of checkPanels) {
+  const label = document.createElement("span");
+  label.className = "completion-label";
+  panel.querySelector("summary").append(label);
+}
+
+function renderPanelCompletion(panel,complete,label) {
+  panel.dataset.complete = String(complete);
+  panel.querySelector(".completion-label").textContent = label;
+}
+
+function collectReview(lang = document.documentElement.lang) {
+  return reviewSections.map(section => {
+    const items = all(".checklist input[data-check]:not(:disabled)",section)
+      .map(input => ({id:input.dataset.check,done:input.checked}));
+    return {
+      id:section.id,
+      title:section.querySelector("h3 [lang='" + lang + "']").textContent,
+      items
+    };
+  });
+}
+
+function reviewCounts(groups) {
+  const items = groups.flatMap(group => group.items);
+  return {total:items.length,remaining:items.filter(item => !item.done).length};
+}
+
+function renderReviewProgress() {
+  const english = document.documentElement.lang === "en";
+  const groups = collectReview();
+  const {total,remaining} = reviewCounts(groups);
+  const pending = [];
+  for (const group of groups) {
+    const unchecked = group.items.filter(item => !item.done).length;
+    const panel = ui(group.id).querySelector(".check-note");
+    const status = english ? (unchecked ? "Pending" : "Complete") : (unchecked ? "未完成" : "已完成");
+    renderPanelCompletion(panel,unchecked === 0,status);
+    if (!unchecked) continue;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    const label = document.createElement("span");
+    const count = document.createElement("span");
+    link.href = "#" + group.id;
+    label.textContent = group.title;
+    count.textContent = english ? unchecked + " left" : "剩 " + unchecked + " 項";
+    link.append(label,count);
+    item.append(link);
+    pending.push(item);
+  }
+  ui("review-links").replaceChildren(...pending);
+  ui("review-count").textContent = english ? (total - remaining) + " / " + total : "完成 " + (total - remaining) + " / " + total;
+  const meter = ui("review-meter");
+  meter.max = total || 1;
+  meter.value = total - remaining;
+  ui("review-pending").hidden = !remaining;
+  ui("review-complete").hidden = Boolean(remaining);
+  review.hidden = false;
+}
+
+ui("review-links").addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  ui(link.hash.slice(1)).querySelector(".check-note").open = true;
+  if (location.hash === link.hash) {
+    event.preventDefault();
+    renderChapter(true);
+  }
+  review.open = false;
+});
+
+function readChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter(id => checksById.has(id)) : []);
+  } catch (error) {
+    if (error instanceof SyntaxError) return new Set();
+    throw error;
+  }
+}
+
+function refreshChecks() {
+  try {
+    const saved = readChecks();
+    for (const [id,input] of checksById) input.checked = saved.has(id);
+    ui("storage-note").hidden = true;
+  } catch {
+    ui("storage-note").hidden = false;
+  }
+  renderReviewProgress();
+}
+
+for (const [id,input] of checksById) {
+  input.disabled = false;
+  input.addEventListener("change",() => {
+    try {
+      const saved = readChecks();
+      if (input.checked) saved.add(id);
+      else saved.delete(id);
+      localStorage.setItem(storageKey,JSON.stringify([...saved]));
+      ui("storage-note").hidden = true;
+    } catch {
+      ui("storage-note").hidden = false;
+    }
+    renderReviewProgress();
+  });
+}
+refreshChecks();
+window.addEventListener("storage", event => {
+  if (event.key === storageKey || event.key === null) refreshChecks();
+});
+
+const tr = (zh,en) => state.lang==="en" ? en : zh;
+const loc = pair => pair[state.lang==="en" ? 1 : 0];
+const setText = (node,value) => { node.textContent = value; };
+
+function groupIdentity() {
+  const groupValue = ui("group").value.trim();
+  const company = ui("company").value.trim();
+  const parsed = /^g?([0-9]+)$/i.exec(groupValue);
+  const digits = parsed && parsed[1].replace(/^0+/,"");
+  return {group:digits ? "G"+digits : "",company,invalid:Boolean(groupValue && !digits)};
+}
+
+function updateTitle() {
+  const {group,company,invalid} = groupIdentity();
+  const title = group && company ? "NCNU_1151_CDPS-EMI_"+group+"_"+company : "";
+  ui("title-preview").value = title;
+  ui("copy-title").disabled = !title;
+  ui("group").setAttribute("aria-invalid",String(invalid));
+  ui("title-status").classList.toggle("error",invalid);
+  const msg = invalid ? tr("請輸入組別，例如 1 或 G1。","Enter your group number, such as 1 or G1.")
+    : !title ? tr("請填組別與公司名，產生可貼到 Moodle 的標題。","Enter your group number and company name to generate the title.")
+    : state.copy==="success" ? tr("已複製，可貼到 Moodle。","Copied. You can paste it in Moodle.")
+    : state.copy==="manual" ? tr("已選取完整標題，可使用 Ctrl+C 或 ⌘C 複製。","The title is selected. Press Ctrl+C or ⌘C to copy.")
+    : tr("請確認預覽中的組別與公司名。","Double-check the group number and company name in the preview.");
+  setText(ui("title-status"),msg);
+}
+
+ui("title-form").addEventListener("submit",e=>e.preventDefault());
+for (const id of ["group","company"]) {
+  ui(id).disabled=false;
+  ui(id).addEventListener("input",()=>{state.copy="";updateTitle();});
+}
+ui("copy-title").addEventListener("click",async()=>{
+  const input=ui("title-preview");
+  if (!input.value) return;
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText!=="function") throw new Error();
+    await navigator.clipboard.writeText(input.value);
+    state.copy="success";
+  } catch {
+    input.focus();
+    input.select();
+    let copied=false;
+    try { copied=document.execCommand("copy"); } catch {}
+    state.copy=copied?"success":"manual";
+  }
+  updateTitle();
+});
+
+const storeMarkers = [
+  {brand:"same",x:26,y:-28},
+  {brand:"rival",x:-38,y:18},
+  {brand:"rival",x:74,y:58},
+  {brand:"same",x:-125,y:-114},
+  {brand:"rival",x:-282,y:142},
+  {brand:"rival",x:323,y:-191}
+].map(store => {
+  const marker = document.createElement("span");
+  marker.className = "store-point " + store.brand;
+  ui("store-map").append(marker);
+  return {...store,marker};
+});
+
+const platformEvents = [
+  {
+    tag:["10/05 · 平台 A · 促銷","Oct. 5 · Platform A · Promotion"],
+    title:["推出會員免運活動","Launches free delivery for members"],
+    note:["以公告日期記錄促銷，附上來源和優惠適用範圍。","Record the announcement date, link to the source, and note who is eligible."]
+  },
+  {
+    tag:["10/12 · 平台 B · 促銷","Oct. 12 · Platform B · Promotion"],
+    title:["調降免運門檻","Lowers its free-delivery threshold"],
+    note:["此事件比 A 的公告晚 7 天。要判斷是否為競爭回應，可再找業者說法或其他來源。","This happened seven days after A’s announcement. Look for a statement or other evidence that B was responding to A."]
+  },
+  {
+    tag:["10/20 · 平台 A · 新服務","Oct. 20 · Platform A · New service"],
+    title:["新增店家廣告版位","Adds an advertising option for merchants"],
+    note:["另記為新服務。可進一步查廣告的計價方式，以及影響的是消費者、店家或外送員。","Log this as a new service. Look up how it is priced and which side of the platform it affects."]
+  }
+];
+
+const evidenceExamples = [
+  {
+    title:["門市登記地址與設立日期","Registered addresses and establishment dates"],
+    fact:["政府資料開放平臺列有分公司地址、狀態，以及核准設立日期。","The government dataset lists branch addresses, registration status and approved establishment dates."],
+    use:["比較門市前，記下資料下載日，並用品牌門市頁抽查地址與營業狀況。分析開店時間時，也要說明採用的是核准設立日期或實際開幕日期。","Record when you downloaded the data and spot-check addresses and operating status against brand store locators. For opening timelines, state whether you used approval dates or actual opening dates."],
+    link:["https://data.gov.tw/dataset/32086","https://data.gov.tw/en/datasets/32086"],
+    label:["查看全國 5 大超商資料集 ↗","Open the convenience store dataset ↗"]
+  },
+  {
+    title:["Uber Eats 與 foodpanda 結合案","Uber Eats and foodpanda merger case"],
+    fact:["公平會於 2024/12/25 決議禁止這起結合。新聞稿說明公平會對外送平台競爭的評估。","On December 25, 2024, Taiwan’s Fair Trade Commission voted to prohibit the merger. Its release explains the competition concerns it identified."],
+    use:["把主管機關決定列在事件時間軸，標明日期、發布機關與來源。若要評估業者後續怎麼回應，再找對應的業者公告或新聞。","Log the regulator’s decision with the date, publisher and source. To assess how the companies later responded, look for their announcements or news coverage."],
+    link:["https://www.ftc.gov.tw/internet/enterprise/doc/docDetail.aspx?docid=17952&uid=126","https://www.ftc.gov.tw/upload/2025-yearbook-eng/files/basic-html/page36.html"],
+    label:["查看公平會新聞稿 ↗","Open the FTC’s English annual report ↗"]
+  }
+];
+
+const storeReports = [
+  {period:"2026-10",runDate:"2026-11-01",rivals:3,priorRivals:2},
+  {period:"2026-11",runDate:"2026-12-01",rivals:4,priorRivals:3}
+];
+
+function setExampleSelection(selector, key, current) {
+  for (const button of all(selector)) {
+    button.setAttribute("aria-pressed",String(button.dataset[key] === String(current)));
+  }
+}
+
+function renderStoreMap() {
+  const extent = state.radius * 1.25;
+  const counts = {same:0,rival:0};
+  for (const {brand,x,y,marker} of storeMarkers) {
+    const included = Math.hypot(x,y) <= state.radius;
+    if (included) counts[brand] += 1;
+    marker.hidden = Math.abs(x) > extent || Math.abs(y) > extent;
+    marker.style.left = (50 + x / extent * 50) + "%";
+    marker.style.top = (50 + y / extent * 50) + "%";
+    marker.dataset.included = String(included);
+  }
+  setText(ui("store-counts"),tr(
+    state.radius + " 公尺內（不含分析門市）有同品牌 " + counts.same + " 間、競品 " + counts.rival + " 間。",
+    "Within " + state.radius + " m there are " + counts.same + " same-brand stores and " + counts.rival + " rivals, excluding the focal store."
+  ));
+  setExampleSelection("[data-radius]","radius",state.radius);
+}
+
+function renderPlatformEvent() {
+  const event = platformEvents[state.event];
+  setText(ui("platform-event-tag"),loc(event.tag));
+  setText(ui("platform-event-title"),loc(event.title));
+  setText(ui("platform-event-reading"),loc(event.note));
+  setExampleSelection("[data-platform-event]","platformEvent",state.event);
+}
+
+function renderTrackExample() {
+  ui("track-stores").hidden = state.track !== "stores";
+  ui("track-platforms").hidden = state.track !== "platforms";
+  setExampleSelection("[data-track-example]","trackExample",state.track);
+  renderStoreMap();
+  renderPlatformEvent();
+}
+
+for (const button of all("[data-track-example]")) {
+  button.addEventListener("click",() => {
+    state.track = button.dataset.trackExample;
+    renderTrackExample();
+  });
+}
+for (const button of all("[data-radius]")) {
+  button.addEventListener("click",() => {
+    state.radius = Number(button.dataset.radius);
+    renderStoreMap();
+  });
+}
+for (const button of all("[data-platform-event]")) {
+  button.addEventListener("click",() => {
+    state.event = Number(button.dataset.platformEvent);
+    renderPlatformEvent();
+  });
+}
+
+function renderEvidenceExample() {
+  const example = evidenceExamples[state.evidence];
+  setText(ui("evidence-title"),loc(example.title));
+  setText(ui("evidence-fact"),loc(example.fact));
+  setText(ui("evidence-use"),loc(example.use));
+  const source = ui("evidence-source");
+  source.href = loc(example.link);
+  setText(source,loc(example.label));
+  setExampleSelection("[data-evidence-example]","evidenceExample",state.evidence);
+}
+
+for (const button of all("[data-evidence-example]")) {
+  button.addEventListener("click",() => {
+    state.evidence = Number(button.dataset.evidenceExample);
+    renderEvidenceExample();
+  });
+}
+
+function renderAgentReport() {
+  const {period,runDate,rivals,priorRivals} = storeReports[state.report];
+  setText(ui("agent-report-title"),tr(period + " 門市競爭報告",period + " store competition report"));
+  setText(ui("agent-report-time"),tr("示範執行日 " + runDate + " · 涵蓋期間 " + period,
+    "Example run " + runDate + " · Reporting period " + period));
+  setText(ui("agent-report-text"),tr("以分析門市為中心，500 公尺內有 " + rivals + " 間競品門市。",
+    "There are " + rivals + " rival stores within 500 meters of the focal store."));
+  const response = state.agentQuery === "change"
+    ? tr("上月 " + priorRivals + " 間，本月 " + rivals + " 間，增加 " + (rivals - priorRivals) + " 間。",
+      "Rival stores increased from " + priorRivals + " last month to " + rivals + " this month.")
+    : tr(period + " 的競品門市數為 " + rivals + " 間。",period + " has " + rivals + " rival stores.");
+  ui("agent-response-box").hidden = !state.agentQuery;
+  setText(ui("agent-response"),state.agentQuery ? response : "");
+  setExampleSelection("[data-agent-query]","agentQuery",state.agentQuery);
+}
+
+ui("agent-period").addEventListener("change",event => {
+  state.report = Number(event.target.value);
+  state.agentQuery = "";
+  renderAgentReport();
+});
+for (const button of all("[data-agent-query]")) {
+  button.addEventListener("click",() => {
+    state.agentQuery = button.dataset.agentQuery;
+    renderAgentReport();
+  });
+}
+
+function updateInteractiveLabels() {
+  state.lang = document.documentElement.lang === "en" ? "en" : "zh";
+  ui("disclosure-tools").setAttribute("aria-label",tr("展開或收合全站面板","Expand or collapse panels across the site"));
+  ui("company").placeholder = tr("例如：統一超商","e.g. President Chain Store");
+  ui("title-preview").placeholder = tr("填寫組別與公司名稱","Enter your group and company name");
+  ui("title-preview").setAttribute("aria-label",tr("完整 Moodle 貼文標題","Complete Moodle post title"));
+  updateTitle();
+  renderTrackExample();
+  renderEvidenceExample();
+  renderAgentReport();
+}
+
+for (const [button,panels] of [[ui("toggle-self-checks"),checkPanels],[ui("toggle-worked-examples"),workedExamples]]) {
+  const expand = button.querySelector("[data-expand]");
+  const collapse = button.querySelector("[data-collapse]");
+  const sync = () => {
+    const expanded = panels.every(panel => panel.open);
+    button.setAttribute("aria-expanded",String(expanded));
+    expand.hidden = expanded;
+    collapse.hidden = !expanded;
+  };
+  for (const [index,panel] of panels.entries()) {
+    panel.id ||= button.id + "-panel-" + (index + 1);
+    panel.addEventListener("toggle",sync);
+  }
+  button.setAttribute("aria-controls",panels.map(panel => panel.id).join(" "));
+  button.addEventListener("click",() => {
+    const open = !panels.every(panel => panel.open);
+    for (const panel of panels) panel.open = open;
+    sync();
+  });
+  sync();
+}
+
+const pages = [...document.querySelectorAll(".chapter")];
+const navLinks = [...document.querySelectorAll("[data-chapter]")];
+const language = document.getElementById("language");
+const cover = document.getElementById("cover");
+const nav = document.getElementById("page-nav");
+
+function updatePageLink(id, index, previous) {
+  const link = document.getElementById(id);
+  const page = pages[index];
+  link.hidden = !page;
+  if (!page) return;
+  const label = navLinks[index].querySelector("[lang='" + document.documentElement.lang + "']").textContent;
+  link.href = "#" + page.id;
+  link.textContent = previous ? "← " + label : label + " →";
+}
+
+const exportForm = ui("review-export-form");
+const exportStatus = ui("review-export-status");
+let exportFocus = null;
+
+function openReviewExport() {
+  const {group,company} = groupIdentity();
+  if (!group || !company) {
+    review.open = false;
+    ui("moodle-title").querySelector(".tool-note").open = true;
+    ui("export-identity-notice").hidden = false;
+    ui("export-return").hidden = false;
+    exportFocus = ui(group ? "company" : "group");
+    if (location.hash === "#moodle-title") renderChapter(true);
+    else location.hash = "moodle-title";
+    return;
+  }
+  ui("export-identity-notice").hidden = true;
+  ui("export-return").hidden = true;
+  review.open = true;
+  exportForm.hidden = false;
+  ui("review-export").setAttribute("aria-expanded","true");
+  ui("review-url").focus();
+}
+
+const svgChecklist = {
+  "live-url":"Live project URL opens",
+  "prd-delivery":"Final PRD.md is ready to submit",
+  "post-title":"Moodle post title checked",
+  "member-intros":"Team introductions and revised D-ID videos",
+  "executive-summary":"Comprehensive executive summary",
+  "assigned-track":"Required analysis for the assigned track",
+  "track-evidence":"Evidence supports the business insights",
+  "conclusion-appendix":"Conclusion and required appendices",
+  "video-playback":"Animated video plays at the live URL",
+  "video-duration":"Runtime including credits is 1:55–2:05",
+  "video-language":"English narration with Chinese and English subtitles",
+  "interface-features":"Languages, themes, audio, interaction and glossary",
+  "mobile-navigation":"Menu, home navigation and mobile site work",
+  "footer":"Both instructors named in the site language",
+  "voice-presets":"English and Mandarin voice presets are correct",
+  "media-errors":"Images and videos work",
+  "agent-live":"Users can run the AI Agent and see a response",
+  "agent-schedule":"Agent run frequency is documented",
+  "agent-archive":"Archived reports show run dates and periods",
+  "collaboration":"Team collaboration and integration explained",
+  "citations-and-disclosure":"AI use, citations and copyright are traceable",
+  "free-keys":"Free API keys verified where applicable",
+  "public-files":"AI disclosure and API key exposure checked"
+};
+
+function svgCheckLabel(item) {
+  return svgChecklist[item.id];
+}
+
+function buildReviewSvg(identity,url,groups,now) {
+  const svg = ui("review-svg-template").content.firstElementChild.cloneNode(true);
+  const byId = id => svg.querySelector("#" + id);
+  const ns = "http://www.w3.org/2000/svg";
+  const cleanText = value => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,"");
+  function make(tag,attrs,text) {
+    const node = document.createElementNS(ns,tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if (text !== undefined) node.textContent = cleanText(text);
+    return node;
+  }
+  const context = document.createElement("canvas").getContext("2d");
+  function wrap(text,width,font,maxLines=Infinity) {
+    context.font = font;
+    const lines = [];
+    let line = "";
+    for (const char of cleanText(text)) {
+      if (line && context.measureText(line+char).width > width) {
+        lines.push(line);
+        line = "";
+      }
+      if (line || char !== " ") line += char;
+    }
+    if (line) lines.push(line);
+    if (lines.length <= maxLines) return lines;
+    const last = lines[maxLines-1];
+    lines[maxLines-1] = last.slice(0,-2) + "…";
+    return lines.slice(0,maxLines);
+  }
+  const sans = '"Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", sans-serif';
+  const font = size => size + "px " + sans;
+  const addLines = (target,lines,x,y,leading) => {
+    for (const [i,line] of lines.entries()) target.append(make("tspan",{x,y:y+i*leading},line));
+  };
+  const {total,remaining} = reviewCounts(groups);
+  const done = total - remaining;
+  const displayedUrl = url.href;
+  const identityLine = identity.group + "　" + identity.company;
+  const identityRows = wrap(identityLine,442,"900 "+font(25),4);
+  const urlRows = wrap(displayedUrl,442,'15px Consolas, monospace',3);
+  const identityExtra = Math.max(0,identityRows.length-1)*25;
+  const extra = identityExtra + Math.max(0,urlRows.length-1)*19;
+  const dateText = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Taipei",year:"numeric",month:"short",day:"numeric",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+  }).format(now);
+  const labels = {
+    "svg-title":"CDPS TP Final Self-check Record",
+    "svg-desc":identityLine + " | " + displayedUrl + " | " + done + " / " + total,
+    "svg-tag":"SELF-CHECK",
+    "svg-kicker":"TERM PROJECT · TP FINAL",
+    "svg-headline":"Self-check Record",
+    "svg-byline":"Reported by the project group",
+    "svg-identity-label":"GROUP / COMPANY NAME",
+    "svg-url-label":"LIVE PROJECT URL",
+    "svg-timestamp":"Exported " + dateText + " (Taiwan time)",
+    "svg-total-label":"CHECKS COMPLETE",
+    "svg-total":"/ " + total,
+    "svg-done":String(done),
+    "svg-status":remaining ? remaining + " remaining" : "All applicable items checked",
+    "svg-details":"Checklist details",
+    "svg-footnote":"This records the group’s self-check selections at the time of export."
+  };
+  for (const [id,value] of Object.entries(labels)) byId(id).textContent = cleanText(value);
+  byId("svg-card").setAttribute("height",151+extra);
+  byId("svg-card-right").setAttribute("height",151+extra);
+  byId("svg-card-rule").setAttribute("d","M534 268V"+(419+extra));
+  addLines(byId("svg-identity"),identityRows,70,324,25);
+  byId("svg-url-label").setAttribute("y",354+identityExtra);
+  byId("svg-url-link").setAttribute("href",displayedUrl);
+  addLines(byId("svg-url"),urlRows,70,379+identityExtra,19);
+  byId("svg-timestamp").setAttribute("y",402+extra);
+  byId("svg-bar").setAttribute("width",total ? 214*done/total : 0);
+  byId("svg-details").setAttribute("y",474+extra);
+  byId("svg-column-rule").setAttribute("d","M420 "+(499+extra)+"V1050");
+
+  const columns = [groups.slice(0,4),groups.slice(4)];
+  for (const [column,colGroups] of columns.entries()) {
+    const prepared = colGroups.map(group => ({
+      title:group.id === "moodle-title" ? "Submission" : group.title,
+      entries:group.items.map(item => ({...item,lines:wrap(svgCheckLabel(item),315,font(14))}))
+    }));
+    const space = prepared.reduce((sum,group) => sum+56+
+      group.entries.reduce((height,item) => height+28+Math.max(0,item.lines.length-1)*15,0),0);
+    const scale = Math.min(1, (1050 - 500 - extra)/Math.max(1,space));
+    const holder = byId(column ? "svg-right" : "svg-left");
+    holder.setAttribute("transform","translate("+(column ? 444 : 52)+","+(500+extra)+") scale(1,"+scale+")");
+    let y=0;
+    let groupIndex = column ? columns[0].length : 0;
+    for (const group of prepared) {
+      groupIndex += 1;
+      const section=make("g",{transform:"translate(0,"+y+")"});
+      section.append(
+        make("path",{d:"M0 0H344",stroke:"#0A0A0A","stroke-width":"3",fill:"none"}),
+        make("rect",{x:0,y:8,width:28,height:22,fill:"#0A0A0A"}),
+        make("text",{x:14,y:23,"text-anchor":"middle",class:"mono white","font-size":"12","font-weight":"700"},String(groupIndex).padStart(2,"0")),
+        make("text",{x:36,y:25,class:"section-title"},group.title)
+      );
+      let rowY=42;
+      for (const item of group.entries) {
+        const row=make("g",{transform:"translate(0,"+rowY+")"});
+        const text=make("text",{class:"item"});
+        addLines(text,item.lines,25,13,15);
+        row.append(make("use",{href:item.done?"#checked":"#unchecked"}),text);
+        section.append(row);
+        rowY+=28+Math.max(0,item.lines.length-1)*15;
+      }
+      holder.append(section);
+      y+=rowY+14;
+    }
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+}
+
+ui("review-export").addEventListener("click",openReviewExport);
+ui("export-return").addEventListener("click",openReviewExport);
+ui("review-url").addEventListener("input",() => {
+  ui("review-url").removeAttribute("aria-invalid");
+  exportStatus.textContent = "";
+});
+exportForm.addEventListener("submit",event => {
+  event.preventDefault();
+  const identity = groupIdentity();
+  if (!identity.group || !identity.company) {
+    openReviewExport();
+    return;
+  }
+  const field = ui("review-url");
+  let projectUrl;
+  try { projectUrl = new URL(field.value.trim()); } catch {}
+  if (!projectUrl || !["http:","https:"].includes(projectUrl.protocol) || projectUrl.username || projectUrl.password) {
+    field.setAttribute("aria-invalid","true");
+    exportStatus.textContent = tr("請輸入完整的作品網址，例如 https://小組.github.io/專題/。","Enter the full project URL, including https://.");
+    field.focus();
+    return;
+  }
+  const content = buildReviewSvg(identity,projectUrl,collectReview("en"),new Date());
+  const objectUrl = URL.createObjectURL(new Blob([content],{type:"image/svg+xml;charset=utf-8"}));
+  const download = document.createElement("a");
+  download.href = objectUrl;
+  download.download = "NCNU_1151_CDPS-EMI_"+identity.group+"_Self-check.svg";
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
+  exportStatus.textContent = tr("已產生英文 SVG。請與小組 PRD.md 一起附在繳交正式作品網址的同一篇 Moodle 貼文。","English SVG generated. Attach it with your final PRD.md to the same Moodle post as your live project URL.");
+});
+
+function renderChapter(moveFocus = false) {
+  const target = document.getElementById(location.hash.slice(1));
+  const current = target?.closest(".chapter") || pages[0];
+  const index = pages.indexOf(current);
+  for (const page of pages) page.hidden = page !== current;
+  for (const link of navLinks) {
+    if (link.dataset.chapter === current.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  cover.hidden = index !== 0;
+  document.getElementById("page-counter").textContent = (index + 1) + " / " + pages.length;
+  updatePageLink("prev", index - 1, true);
+  updatePageLink("next", index + 1, false);
+  const destination = (target && target !== current ? target : current).querySelector("h2, h3");
+  const requestedField = target?.id === "moodle-title" ? exportFocus : null;
+  exportFocus = null;
+  if (moveFocus) (requestedField || destination)?.focus({preventScroll:true});
+  if (moveFocus || (target && target !== current)) {
+    requestAnimationFrame(() => {
+      if (target && target !== current) target.scrollIntoView({block:"start"});
+      else window.scrollTo(0, 0);
+    });
+  }
+}
+
+language.addEventListener("click", () => {
+  const english = document.documentElement.lang !== "en";
+  document.documentElement.lang = english ? "en" : "zh-Hant";
+  language.textContent = english ? "繁中" : "EN";
+  language.setAttribute("aria-label", english ? "切換成繁體中文" : "Switch to English");
+  document.querySelector(".chapter-nav").setAttribute("aria-label", english ? "Chapters" : "章節目錄");
+  nav.setAttribute("aria-label", english ? "Previous and next chapters" : "翻章節");
+  updateInteractiveLabels();
+  renderReviewProgress();
+  renderChapter();
+});
+window.addEventListener("hashchange", () => renderChapter(true));
+updateInteractiveLabels();
+language.hidden = false;
+nav.hidden = false;
+ui("disclosure-tools").hidden = false;
+renderChapter();
+</script>
+</body>
+</html>
