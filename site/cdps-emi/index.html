@@ -10,8 +10,9 @@
 <style>
 :root {
   color-scheme: light;
-  --black: #18223b; --white: #fcfdff; --red: #b91c1c; --accent: #344a86; --accent-active: #273968;
-  --surface: #f0f3fb; --raised: #e0e7f4; --medium: #bcc8df; --secondary: #4b5670; --tertiary: #bdcae6;
+  --black: #0a0a0a; --white: #fafafa; --red: #b91c1c; --accent: #805600; --accent-active: #644300;
+  --surface: #f5f5f5; --raised: #e5e5e5; --medium: #d4d4d4; --secondary: #525252; --tertiary: #a3a3a3;
+  --page-background: #f7e6aa;
   --success: #16a34a; --warning: #ca8a04;
   --display: "Archivo Black", Impact, "Arial Black", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
   --body: "Work Sans", -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", Helvetica, sans-serif;
@@ -137,7 +138,7 @@ main { padding-block: 48px 40px; }
   display: block; font: 400 28px/1 var(--display); font-synthesis-weight: none;
   letter-spacing: -.03em; color: var(--black);
 }
-.timeline li:first-child .big-date { color: var(--red); }
+.timeline li:first-child .big-date { color: var(--accent); }
 .timeline .range-end { display: block; margin-block-start: 8px; }
 .timeline .clock-range { display: inline-block; white-space: nowrap; }
 .timeline .sub-time {
@@ -156,7 +157,7 @@ main { padding-block: 48px 40px; }
   width: 12px; height: 12px; background: var(--black);
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.timeline li:first-child .node { background: var(--red); width: 14px; height: 14px; }
+.timeline li:first-child .node { background: var(--accent); width: 14px; height: 14px; }
 .timeline .event-col { padding: 16px 0 16px 12px; min-width: 0; }
 .timeline strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
 .timeline p { margin-top: 4px; color: var(--secondary); font-size: 14px; }
@@ -337,7 +338,7 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
 }
 /* The document has an A4 reading width and can flow through multiple A4 sheets. */
 @page { size: A4 portrait; margin: 14mm; }
-body { background: var(--raised); }
+body { background: var(--page-background); }
 .doc { width: min(100%, 210mm); margin-inline: auto; background: var(--white); border-inline: 2px solid var(--black); --gutter: 32px; }
 @media (max-width: 820px) { .doc { border-inline: 0; } }
 @media (max-width: 700px) { .doc { --gutter: 16px; } }
@@ -396,13 +397,13 @@ body { background: var(--raised); }
   background: var(--surface); border: 1px solid var(--medium); overflow: hidden;
 }
 .store-radius {
-  position: absolute; inset: 10%; border: 2px dashed var(--accent); border-radius: 50%;
+  position: absolute; inset: 10%; border: 2px dashed var(--secondary); border-radius: 50%;
   background: var(--raised);
 }
 .store-center,.store-point { position: absolute; transform: translate(-50%,-50%); }
 .store-center { top: 50%; left: 50%; width: 9px; height: 9px; background: var(--black); }
-.store-point,.store-symbol { width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; }
-.store-point.same,.store-symbol.same { background: var(--accent); }
+.store-point,.store-symbol { width: 9px; height: 9px; border: 2px solid var(--black); border-radius: 50%; }
+.store-point.same,.store-symbol.same { background: var(--black); }
 .store-point.rival,.store-symbol.rival { background: var(--white); }
 .store-point[data-included="false"] { opacity: .45; }
 .store-symbol { display: inline-block; flex: none; }
@@ -415,15 +416,14 @@ body { background: var(--raised); }
 .deployment-lead { max-width: 72ch; }
 .deployment-modes {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
-  margin-block: 18px 24px; border-block: 2px solid var(--accent); background: var(--surface);
+  margin-block: 18px 24px; border-block: 2px solid var(--black); background: var(--surface);
 }
 .deployment-modes > div { min-width: 0; padding: 16px 18px; }
 .deployment-modes > div + div { border-inline-start: 1px solid var(--medium); }
 .deployment-guide h4 { margin: 0; font-size: 17px; line-height: 1.35; }
-.deployment-modes h4 { color: var(--accent); }
 .deployment-modes p { margin-top: 6px; }
 .deployment-examples {
-  display: grid; gap: 8px; padding-inline-start: 14px; border-inline-start: 3px solid var(--accent);
+  display: grid; gap: 8px; padding-inline-start: 14px; border-inline-start: 3px solid var(--black);
 }
 .deployment-examples > p { max-width: 72ch; }
 .deployment-tracks { list-style: none; margin: 0; padding: 0; }
@@ -437,7 +437,7 @@ body { background: var(--raised); }
 .deployment-verification li { min-width: 0; padding: 14px; }
 .deployment-verification li + li { border-inline-start: 1px solid var(--medium); }
 .deployment-verification li > div { display: flex; align-items: baseline; gap: 8px; line-height: 1.4; }
-.deployment-step-number { color: var(--accent); font: 700 13px/1 var(--mono); }
+.deployment-step-number { color: var(--secondary); font: 700 13px/1 var(--mono); }
 .deployment-verification li p { margin-top: 6px; font-size: 14px; color: var(--secondary); }
 .deployment-tools { min-width: 0; margin-top: 14px; }
 .deployment-tools > .margin-note:last-child { margin-bottom: 0; }
@@ -447,7 +447,6 @@ body { background: var(--raised); }
 #demo-agent :is(h4, .source-card p:last-child) { margin: 0; }
 .agent-step { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--medium); min-width: 0; }
 .agent-archive > summary { cursor: pointer; font-weight: 700; }
-.agent-archive > summary::marker { color: var(--accent); }
 .agent-archive-body { display: grid; gap: 8px; margin-top: 8px; }
 .agent-report-dates { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 2px 10px; margin: 8px 0; font-size: 13px; }
 .agent-report-dates dd { margin: 0; overflow-wrap: anywhere; }
@@ -887,11 +886,11 @@ body { background: var(--raised); }
     .item { font-size:14px; font-weight:400; }
     .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.32px; }
   </style>
-  <rect width="840" height="1188" fill="#F2F5FC"/>
+  <rect width="840" height="1188" fill="#FAFAFA"/>
   <rect x="30" y="28" width="780" height="1132" fill="none" stroke="#0A0A0A" stroke-width="2"/>
   <rect x="30" y="28" width="780" height="68" fill="#0A0A0A"/>
   <text x="52" y="72" class="display white" font-size="28" letter-spacing="-0.4">1151 CDPS-EMI</text>
-  <rect x="656" y="44" width="132" height="36" fill="#344A86"/>
+  <rect x="656" y="44" width="132" height="36" fill="#805600"/>
   <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2"></text>
 
   <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">TERM PROJECT · TP FINAL</text>
