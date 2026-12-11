@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNA-EMI 期末專題競賽規則</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --black: #14251e; --white: #fcfdfb; --red: #b91c1c; --accent: #176247; --accent-active: #104c37;
+  --surface: #eef6ef; --raised: #dcebe0; --medium: #bccfc1; --secondary: #485b51; --tertiary: #b7cabd;
+  --success: #16a34a; --warning: #ca8a04;
+  --display: "Archivo Black", Impact, "Arial Black", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+  --body: "Work Sans", -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei UI", "PingFang TC", Helvetica, sans-serif;
+  --mono: "Space Mono", "Courier New", Consolas, monospace;
+  --article-width: 1120px;
+  --gutter: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden], html[lang="zh-Hant"] [lang="en"], html[lang="en"] [lang="zh-Hant"] { display: none !important; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--black); background: var(--white); font: 400 16px/1.7 var(--body); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--black); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--white);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; font-synthesis-weight: none; }
+html[lang="en"] :is(h1, h2, h3) { font-weight: 400; }
+h1 { font-size: 56px; line-height: 1.05; letter-spacing: -.03em; }
+h2 { font-size: 38px; line-height: 1.1; letter-spacing: -.02em; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+::placeholder { color: var(--tertiary); opacity: 1; }
+p + p { margin-top: 8px; }
+code { font: 400 14px/1.6 var(--mono); overflow-wrap: anywhere; }
+.doc { min-height: 100vh; }
+.running-head .head-inner, main, .page-nav, .doc-footer {
+  margin-inline: auto; width: min(var(--article-width), calc(100% - var(--gutter) * 2));
+}
+.running-head { color: var(--white); background: var(--black); border-bottom: 4px solid var(--black); }
+.head-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding-block: 12px; }
+.masthead-brand { display: flex; flex-direction: column; gap: 2px; }
+.masthead-kicker { font: 700 11px/1.4 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--tertiary); }
+.course { font: 400 28px/1.05 var(--display); letter-spacing: -.01em; font-synthesis-weight: none; }
+.meta { color: var(--medium); font-size: 12px; font-weight: 600; }
+.lang {
+  min-width: 60px; min-height: 44px; border: 2px solid var(--white); padding: 8px 16px;
+  background: transparent; color: var(--white); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.lang:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.lang:active { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.lang:focus-visible { outline-color: var(--white); box-shadow: none; }
+.chapter-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--black); background: var(--white); }
+.chapter-nav a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 56px;
+  padding: 10px 20px; border-bottom: 4px solid transparent;
+  color: var(--black); text-decoration: none; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.chapter-nav a + a { border-inline-start: 2px solid var(--black); }
+.chapter-nav a:hover { background: var(--surface); color: var(--black); }
+.chapter-nav a[aria-current=page] { background: var(--black); color: var(--white); border-bottom-color: var(--accent); }
+.chapter-nav a[aria-current=page] .folio { color: var(--tertiary); }
+.disclosure-tools {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-inline: var(--gutter); border-bottom: 1px solid var(--raised); background: var(--white);
+}
+.disclosure-tools button {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: baseline;
+  justify-content: space-between; gap: 2px 12px; min-height: 44px; min-width: 0;
+  padding: 7px 12px; border: 0; background: transparent; color: var(--black);
+  text-align: start; font-size: 13px; font-weight: 700; line-height: 1.35;
+}
+.disclosure-tools button + button { border-inline-start: 1px solid var(--raised); }
+.disclosure-tools .disclosure-action { color: var(--secondary); font-size: 12px; font-weight: 500; }
+@media (hover: hover) {
+  .disclosure-tools button:hover { background: var(--surface); }
+}
+.folio { font: 700 12px/1.5 var(--mono); letter-spacing: .04em; }
+main { padding-block: 48px 40px; }
+#cover { padding: 8px 0 40px; margin-bottom: 48px; border-bottom: 6px solid var(--black); }
+.cover-kicker {
+  display: inline-block; margin-bottom: 18px; padding: 6px 14px;
+  background: var(--accent); color: var(--white);
+  font: 700 11px/1.4 var(--body); text-transform: uppercase; letter-spacing: .12em;
+}
+#cover h1 { font-size: clamp(46px, 8.2vw, 72px); line-height: 1.02; letter-spacing: -.03em; }
+.cover-meta {
+  margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--black);
+  color: var(--black); font-size: 14px; font-weight: 600;
+}
+.chapter-header {
+  display: flex; align-items: center; gap: 20px;
+  border-top: 6px solid var(--black); padding-top: 24px; margin-bottom: 36px;
+}
+#submission .chapter-header { border-top: 0; padding-top: 0; }
+.chapter-header .folio {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 400 48px/1 var(--display); font-synthesis-weight: none;
+  background: var(--black); color: var(--white); letter-spacing: -.03em;
+  padding: 12px 18px;
+}
+.submission-lead {
+  border: 2px solid var(--black); border-top: 6px solid var(--black);
+  background: var(--surface); margin-bottom: 48px;
+  padding: 28px 32px; font: 400 20px/1.65 var(--body);
+}
+.submission-lead strong { font-weight: 700; color: var(--black); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.submission-lead .muted { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--black); color: var(--secondary); }
+.submission-lead .muted strong { text-decoration: none; }
+.submission-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 32px; align-items: start; }
+.article h3 { margin-bottom: 12px; }
+.article p { max-width: 74ch; }
+#schedule, #moodle-title { min-width: 0; }
+#moodle-title { border: 2px solid var(--black); background: var(--white); padding: 24px; }
+.format { background: var(--black); color: var(--white); margin: 14px 0 12px; padding: 14px 16px; }
+.format code { color: var(--white); }
+.muted { color: var(--secondary); font-size: 14px; }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--black); }
+.timeline li {
+  display: grid; grid-template-columns: 112px 20px minmax(0, 1fr);
+  border-bottom: 1px solid var(--black);
+}
+.timeline li:last-child { border-bottom: 3px solid var(--black); }
+.timeline li:hover { background: var(--surface); }
+.timeline .date-col { padding: 16px 8px 16px 0; min-width: 0; }
+.timeline .big-date {
+  display: block; font: 400 28px/1 var(--display); font-synthesis-weight: none;
+  letter-spacing: -.03em; color: var(--black);
+}
+.timeline li:first-child .big-date { color: var(--accent); }
+.timeline .range-end { display: block; margin-block-start: 8px; }
+.timeline .clock-range { display: inline-block; white-space: nowrap; }
+.timeline .sub-time {
+  display: block; margin-top: 6px;
+  font: 700 11px/1.4 var(--mono); color: var(--secondary); overflow-wrap: anywhere;
+}
+.timeline .axis { position: relative; display: flex; justify-content: center; }
+.timeline .axis::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 2px; background: var(--black);
+}
+.timeline li:first-child .axis::before { top: 22px; }
+.timeline li:last-child .axis::before { bottom: calc(100% - 28px); }
+.timeline .node {
+  position: relative; z-index: 1; margin-top: 20px; flex: none;
+  width: 12px; height: 12px; background: var(--black);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.timeline li:first-child .node { background: var(--accent); width: 14px; height: 14px; }
+.timeline .event-col { padding: 16px 0 16px 12px; min-width: 0; }
+.timeline strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.timeline p { margin-top: 4px; color: var(--secondary); font-size: 14px; }
+.timeline .axis::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#requirements { counter-reset: rule; }
+#requirements .article {
+  counter-increment: rule;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 32px;
+  border-top: 2px solid var(--black); padding-block: 36px; align-items: start;
+}
+#requirements .article:first-of-type { padding-top: 28px; }
+#requirements .article:last-of-type { border-bottom: 4px solid var(--black); }
+#requirements .article > h3 { grid-column: 1/-1; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+#requirements .article > h3::before {
+  content: "0" counter(rule);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  background: var(--black); color: var(--white);
+  font: 700 14px/1 var(--mono); padding: 7px 10px;
+}
+#requirements .article:has(.rule-tools) .rule-copy { grid-column: 1; }
+.rule-copy { grid-column: 1/-1; min-width: 0; }
+.rule-tools { grid-column: 2; min-width: 0; padding-top: 2px; }
+.rule-list { padding-inline-start: 1.24em; margin: 0; }
+.rule-list li + li { margin-top: 10px; }
+blockquote {
+  margin: 24px 0 0; padding: 20px 24px; border-left: 6px solid var(--accent);
+  background: var(--surface); font: italic 400 20px/1.65 var(--body); color: var(--black);
+}
+.margin-note { border: 2px solid var(--black); background: var(--white); margin: 0 0 12px; }
+#moodle-title .margin-note { margin-top: 12px; }
+.margin-note summary {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 10px 16px; min-height: 44px; cursor: pointer; list-style: none;
+  background: var(--surface); color: var(--black); font-size: 14px; font-weight: 700;
+}
+.margin-note summary:hover { background: var(--raised); }
+.margin-note[open] > summary { background: var(--black); color: var(--white); }
+.margin-note[open] > summary .note-type { color: var(--tertiary); }
+.margin-note[data-complete] > summary { background: #fef2f2; color: var(--black); }
+.margin-note[data-complete="true"] > summary { background: #ecfdf5; }
+.completion-label {
+  margin-inline-start: auto; font-size: 12px; font-weight: 700;
+  color: #991b1b; white-space: nowrap;
+}
+.margin-note[data-complete="true"] .completion-label { color: #166534; }
+summary::-webkit-details-marker { display: none; }
+.margin-note summary::after {
+  content: ""; width: 8px; height: 8px; border-top: 2px solid; border-right: 2px solid;
+  transform: rotate(45deg); margin-inline-start: auto; margin-inline-end: 4px;
+}
+.margin-note[open] summary::after { transform: rotate(135deg); }
+.margin-note[data-complete] summary::after { flex: none; margin-inline-start: 3px; }
+.note-type { flex-basis: 100%; text-transform: uppercase; color: var(--secondary); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; }
+.note-body { padding: 8px; border-top: 1px solid var(--raised); font-size: 14px; overflow-wrap: anywhere; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist label { display: flex; cursor: pointer; gap: 10px; min-height: 44px; padding: 7px 0; }
+.checklist input {
+  appearance: none; display: grid; place-items: center; flex: none; margin: 3px 0 0;
+  width: 18px; height: 18px; cursor: pointer; background: var(--white); border: 2px solid var(--black); border-radius: 0;
+}
+.checklist input:hover { background: var(--surface); }
+.checklist input:checked { background: var(--black); border-color: var(--black); }
+.checklist input:checked::after {
+  content: ""; width: 9px; height: 5px; transform: rotate(-45deg);
+  border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
+}
+.checklist input:disabled { opacity: .35; cursor: not-allowed; }
+.review-bar {
+  position: sticky; z-index: 2; top: 0; padding-inline: var(--gutter);
+  background: var(--white); border-bottom: 2px solid var(--black);
+}
+.review-bar > summary {
+  display: grid; grid-template-columns: auto minmax(48px, 120px) auto 8px;
+  align-items: center; justify-content: start; gap: 12px; min-height: 44px;
+  padding: 4px 0; list-style: none; cursor: pointer;
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+}
+.review-bar > summary:hover { background: var(--surface); }
+.review-bar > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.5px solid; border-bottom: 1.5px solid;
+  transform: rotate(45deg) translateY(-2px);
+}
+.review-bar[open] > summary::after { transform: rotate(225deg) translateX(-2px); }
+.review-bar progress { width: 100%; height: 5px; appearance: none; border: 0; background: var(--raised); color: var(--black); }
+.review-bar progress::-webkit-progress-bar { background: var(--raised); }
+.review-bar progress::-webkit-progress-value { background: var(--black); }
+.review-bar progress::-moz-progress-bar { background: var(--black); }
+.review-count { color: var(--secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-panel { max-height: min(44vh, 320px); overflow: auto; border-top: 1px solid var(--raised); padding: 4px 0 8px; }
+.review-panel ul { list-style: none; margin: 0; padding: 0; }
+.review-panel a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px; text-decoration: none; }
+.review-panel a:hover { background: var(--surface); text-decoration: underline; }
+.review-panel a span:last-child { color: var(--secondary); font-size: 12px; white-space: nowrap; }
+.review-panel p { padding: 4px 8px; color: var(--secondary); font-size: 12px; }
+.review-export { border-bottom: 1px solid var(--raised); padding: 8px; }
+.review-export form { padding: 8px 0 0; }
+.review-export button, #export-return { width: fit-content; }
+#export-identity-notice { font-size: 12px; font-weight: 700; color: var(--red); }
+html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
+.grade-share { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); margin: 0 0 48px; border: 2px solid var(--black); }
+.grade-share > div { padding: 32px 28px; background: var(--white); color: var(--black); }
+.grade-share > div:first-child { background: var(--black); color: var(--white); }
+.grade-share > div + div { border-inline-start: 2px solid var(--black); }
+.grade-share strong { display: block; font: 400 72px/1 var(--display); letter-spacing: -.03em; font-synthesis-weight: none; margin-bottom: 12px; }
+.grade-share span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.rubric { list-style: none; margin: 20px 0 24px; padding: 0; }
+.rubric li {
+  display: grid; grid-template-columns: minmax(92px, .22fr) minmax(0, 1fr);
+  gap: 16px; align-items: baseline; padding: 20px 12px; border-top: 1px solid var(--black);
+}
+.rubric li:hover { background: var(--surface); }
+.rubric li:first-child { border-top: 4px solid var(--black); }
+.rubric li:last-child { border-bottom: 4px solid var(--black); }
+.rubric .weight { font: 400 32px/1 var(--display); letter-spacing: -.02em; font-synthesis-weight: none; }
+.rubric .criterion { font-size: 16px; font-weight: 700; }
+.rubric p { color: var(--secondary); margin-top: 4px; }
+.page-nav {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center;
+  gap: 8px; margin-top: 32px; padding-block: 24px; border-top: 4px solid var(--black);
+}
+.page-nav a {
+  display: inline-flex; align-items: center; justify-self: start; min-height: 44px;
+  padding: 10px 24px; border: 2px solid var(--black);
+  color: var(--black); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; font-weight: 700;
+}
+.page-nav a:hover { background: var(--black); color: var(--white); }
+.page-nav a:active { background: #262626; color: var(--white); }
+.page-nav .next { grid-column: 3; justify-self: end; text-align: end; color: var(--white); background: var(--black); }
+.page-nav .next:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.page-nav .next:active { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.page-nav .prev { grid-column: 1; }
+.page-nav p { grid-column: 2; color: var(--secondary); white-space: nowrap; font: 700 12px/1.5 var(--mono); }
+.doc-footer { padding: 8px 0 24px; border-top: 1px solid var(--raised); color: var(--secondary); font-size: 12px; }
+@media(max-width:860px) {
+  :root { --gutter: 24px; }
+  .submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
+  #requirements .article { column-gap: 24px; }
+}
+@media(max-width:700px) {
+  :root { --gutter: 16px; }
+  .head-inner { min-height: 56px; }
+  .chapter-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .chapter-nav a { min-height: 56px; padding: 8px 10px; gap: 2px; align-items: flex-start; justify-content: center; flex-direction: column; line-height: 1.25; font-size: 12px; }
+  .disclosure-tools button { flex-direction: column; align-items: flex-start; justify-content: center; padding-inline: 8px; }
+  main { padding: 32px 0; }
+  #cover { padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 30px; }
+  h3 { font-size: 22px; }
+  .cover-meta { margin-top: 14px; }
+  .chapter-header { margin-bottom: 24px; padding-top: 16px; gap: 14px; }
+  .chapter-header .folio { font-size: 32px; padding-inline-end: 14px; }
+  .submission-lead { margin-bottom: 32px; padding: 20px; font-size: 16px; }
+  .grade-share strong { font-size: 40px; }
+  .submission-grid, #requirements .article { grid-template-columns: minmax(0,1fr); gap: 16px 0; }
+  #requirements .article { padding-block: 24px; row-gap: 8px; }
+  #requirements .article h3 { margin-bottom: 0; }
+  .rule-tools { grid-column: 1; padding-top: 4px; }
+  .timeline li { grid-template-columns: 96px 18px minmax(0, 1fr); }
+  .timeline .big-date { font-size: 24px; }
+  .timeline .event-col { padding-inline-start: 8px; }
+  #moodle-title { margin-top: 8px; }
+  .page-nav a { padding: 6px 16px; font-size: 12px; }
+}
+@media print {
+  body { background: white; }
+  .running-head { color: black; background: white; }
+  .running-head .meta { color: #525252; }
+  .running-head .head-inner, main, .doc-footer { width: 100%; }
+  .lang, .chapter-nav, .disclosure-tools, .page-nav { display: none !important; }
+  .chapter[hidden], #cover[hidden] { display: block !important; }
+  .chapter:not(:first-of-type) { break-before: page; }
+  h2, h3 { break-after: avoid; }
+}
+/* The document has an A4 reading width and can flow through multiple A4 sheets. */
+@page { size: A4 portrait; margin: 14mm; }
+body { background: var(--raised); }
+.doc { width: min(100%, 210mm); margin-inline: auto; background: var(--white); border-inline: 2px solid var(--black); --gutter: 32px; }
+@media (max-width: 820px) { .doc { border-inline: 0; } }
+@media (max-width: 700px) { .doc { --gutter: 16px; } }
+.submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
+#requirements .article { column-gap: 24px; }
+#requirements .article:has([data-demo][open]) :is(.rule-copy,.rule-tools) { grid-column: 1/-1; }
+#requirements .article:has([data-demo][open]) .rule-tools { margin-top: 12px; }
+@media(max-width:700px) { .submission-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } }
+
+.interactive { display: grid; gap: 12px; padding: 8px; min-width: 0; }
+.interactive h4 { margin: 0; font: 800 16px/1.35 var(--body); }
+.interactive p { margin: 0; }
+.interactive label { display: grid; gap: 6px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--black); text-transform: uppercase; letter-spacing: .06em; }
+.interactive input, .interactive select, .interactive textarea {
+  min-width: 0; width: 100%; min-height: 44px; border: 2px solid var(--medium); border-radius: 0;
+  padding: 8px 14px; background: var(--white); color: var(--black); font: 400 14px/1.6 var(--body); text-transform: none; letter-spacing: 0;
+}
+.interactive textarea { resize: vertical; overflow-wrap: anywhere; font: 400 14px/1.6 var(--mono); }
+.interactive :is(input,select,textarea):focus { border-color: var(--black); }
+.interactive :is(input,select,textarea):disabled { background: var(--surface); opacity: .5; cursor: not-allowed; }
+.interactive [aria-invalid=true] { border-color: var(--red); }
+.interactive button {
+  min-height: 44px; border: 2px solid var(--black); border-radius: 0; padding: 10px 24px;
+  background: transparent; color: var(--black); font: 700 14px/1.35 var(--body);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.interactive button:hover:not(:disabled) { background: var(--black); color: var(--white); }
+.interactive button:active:not(:disabled) { background: #262626; color: var(--white); }
+.interactive .action { background: var(--black); color: var(--white); }
+.interactive .action:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.interactive .action:active:not(:disabled) { background: var(--accent-active); border-color: var(--accent-active); color: var(--white); }
+.interactive .segment button, .interactive .step-list button {
+  padding: 6px 14px; border-color: var(--medium); color: var(--secondary); font-size: 12px; letter-spacing: .04em;
+}
+.interactive .segment button:hover:not(:disabled) {
+  border-color: var(--black); background: var(--surface); color: var(--black);
+}
+.interactive button[aria-pressed=true] { background: var(--black); border-color: var(--black); color: var(--white); }
+.interactive button[aria-pressed=true]:hover:not(:disabled) { background: var(--black); border-color: var(--black); color: var(--white); }
+.interactive button:disabled { opacity: .35; cursor: not-allowed; }
+.interactive .controls, .interactive .input-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.interactive .input-grid { grid-template-columns: minmax(72px,.55fr) minmax(0,1.45fr); }
+.interactive .copyline { display: grid; gap: 8px; }
+.interactive .status { color: var(--secondary); font-size: 12px; margin-top: 4px; }
+.interactive .status.error { color: var(--red); font-weight: 700; }
+.storage-note { font-weight: 700; }
+.interactive .small, .interactive .subtle { font-size: 14px; color: var(--secondary); }
+.interactive .segment { display: flex; flex-wrap: wrap; gap: 8px; }
+.interactive .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; }
+.interactive .legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.interactive .key { width: 16px; height: 3px; display: inline-block; background: var(--accent); }
+.interactive .key.alt { background: #6b7280; }
+.interactive .chart { display: block; width: 100%; min-width: 0; height: 215px; }
+.interactive .label-box, .interactive .source-card { padding: 16px; border-inline-start: 2px solid var(--black); background: var(--surface); }
+.interactive .source-card p { margin: 8px 0; }
+.interactive .evidence-label { display: block; margin-bottom: 6px; color: var(--secondary); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+.interactive .sources { display: grid; grid-template-columns: minmax(0, 9em) minmax(0,1fr); gap: 8px 12px; margin: 8px 0; font-size: 14px; }
+.interactive .sources dt { font-weight: 700; }
+.interactive .sources dd { margin: 0; overflow-wrap: anywhere; }
+.interactive .table-wrap { max-width: 100%; overflow-x: auto; }
+.interactive table { width: 100%; border-collapse: collapse; text-align: start; font-size: 14px; }
+.interactive td, .interactive th { text-align: start; border-block-end: 1px solid var(--raised); padding: 6px 5px; }
+.interactive .fold { border: 1px solid var(--medium); padding: 0 8px 4px; }
+.storage-note { margin: 8px 0; font-size: 14px; }
+@media (max-width: 480px) {
+  .interactive { gap: 8px; padding: 6px; }
+  .interactive .chart { height: 185px; }
+  .interactive .sources { grid-template-columns: 1fr; }
+}
+@media print {
+  body, .doc { background: #fff; }
+  .doc { width: 100%; border-inline: 0; }
+  main { padding-block: 0 12px; }
+  .interactive, .storage-note, .review-bar, [data-demo], .tool-note { display: none !important; }
+  .chapter-header { break-after: avoid; }
+  body { font-size: 11pt; line-height: 1.55; }
+  #requirements .article, .submission-grid { display: block; }
+  #requirements .article { padding-block: 9px; }
+  #requirements .rule-tools { margin-top: 6px; }
+  .check-note:not([open]) { display: none !important; }
+  .timeline li, .rubric li { break-inside: avoid; }
+  .submission-lead { background: transparent; }
+  #moodle-title { margin-top: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+<header class="running-head"><div class="head-inner">
+<div class="masthead-brand"><span class="masthead-kicker">NCNU · EDITORIAL BRIEF</span><span class="course">1151 BNA-EMI</span></div>
+<button type="button" class="lang" id="language" hidden aria-label="Switch to English">EN</button>
+</div></header>
+<nav class="chapter-nav" aria-label="章節目錄">
+<a href="#submission" data-chapter="submission"><span class="folio">01</span><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></a>
+<a href="#requirements" data-chapter="requirements"><span class="folio">02</span><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></a>
+<a href="#grading" data-chapter="grading"><span class="folio">03</span><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></a>
+</nav>
+<div class="disclosure-tools" id="disclosure-tools" role="group" aria-label="展開或收合全站面板" hidden>
+<button type="button" id="toggle-self-checks" aria-expanded="false">
+  <span><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+<button type="button" id="toggle-worked-examples" aria-expanded="false">
+  <span><span lang="zh-Hant">示範</span><span lang="en">Worked examples</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+</div>
+<details id="review-progress" class="review-bar" hidden>
+<summary><span id="review-title"><span lang="zh-Hant">自我檢核進度</span><span lang="en">Checklist progress</span></span><progress id="review-meter" value="0" max="1" aria-labelledby="review-title"></progress><span class="review-count" id="review-count" role="status"></span></summary>
+<div class="review-panel">
+<div class="review-export interactive">
+<button type="button" class="action" id="review-export" aria-controls="review-export-form" aria-expanded="false"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
+<form class="interactive" id="review-export-form" novalidate hidden>
+<label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
+<button class="action" type="submit"><span lang="zh-Hant">下載 A4 SVG</span><span lang="en">Download A4 SVG</span></button>
+<p id="review-export-status" class="status" role="status"></p>
+</form>
+</div>
+<p id="review-pending"><span lang="zh-Hant">還沒檢查完的段落</span><span lang="en">Sections with remaining checks</span></p>
+<ul id="review-links" aria-labelledby="review-pending"></ul>
+<p id="review-complete" hidden><span lang="zh-Hant">適用的項目都已檢查。</span><span lang="en">All applicable items have been checked.</span></p>
+</div>
+</details>
+<main id="main">
+<p class="storage-note" id="storage-note" role="status" hidden><span lang="zh-Hant">瀏覽器目前無法保存勾選，重新開啟後會清空。</span><span lang="en">This browser can’t save your checklist progress. Your selections will be lost if you close or reload this page.</span></p>
+<div id="cover">
+<p class="cover-kicker"><span lang="zh-Hant">115 學年度第 1 學期</span><span lang="en">ACADEMIC YEAR 115 · SEMESTER 1</span></p>
+<h1><span lang="zh-Hant">期末專題競賽規則</span><span lang="en">TP Final Competition Rules</span></h1>
+<p class="cover-meta"><span lang="zh-Hant">商業時事分析 · 互動學習網頁競賽 · 指導教授 駱世民 · 助教 Alex Yang、Tina Lin</span><span lang="en">Business News and Analysis · Interactive Learning Webpage Competition · Prof. Shihmin Lo · TAs Alex Yang and Tina Lin</span></p>
+</div>
+<section class="chapter" id="submission" aria-labelledby="page-1"><header class="chapter-header"><span class="folio" aria-hidden="true">01</span><h2 id="page-1" tabindex="-1"><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></h2></header>
+
+<div class="submission-lead">
+<p><span lang="zh-Hant">每組派一位代表，在 <strong>12/16（三）23:59 前</strong>到 </span><span lang="en">One representative from each group must create one post in the </span><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span><span lang="zh-Hant">發一篇貼文。</span><span lang="en"> by <strong>23:59 on Wednesday, Dec. 16</strong>.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。如需留存小組的自我檢核紀錄，可從頁首的「自我檢核進度」匯出 SVG。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Embed the <strong>two-minute animated video</strong> in your project website and make sure it plays at the live URL. To keep a copy of your group’s self-check record, export the SVG from the checklist progress panel at the top of this page.</span></p>
+</div>
+<div class="submission-grid">
+<section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="E A.a">
+<h3 id="schedule-heading" tabindex="-1"><span lang="zh-Hant">期末時程</span><span lang="en">Final project timeline</span></h3>
+
+<p class="muted"><span lang="zh-Hant">以下為 2026 年台灣時間。</span><span lang="en">All dates are in 2026. Times are shown in Taiwan time.</span></p>
+<ol class="timeline">
+<li>
+  <div class="date-col"><time datetime="2026-12-16T23:59:00+08:00"><span class="big-date">12/16</span><span class="sub-time"><span lang="zh-Hant">週三 23:59</span><span lang="en">WED 23:59</span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W15 繳交期末專題</span><span lang="en">W15 · Final Project Submission</span></strong></div>
+</li>
+<li>
+  <div class="date-col">
+    <time datetime="2026-12-18T09:00:00+08:00"><span class="big-date">12/18</span><span class="sub-time"><span lang="zh-Hant">週五 09:00</span><span lang="en">FRI 09:00</span></span></time>
+    <time class="range-end" datetime="2026-12-20T23:59:00+08:00"><span class="big-date">–12/20</span><span class="sub-time"><span lang="zh-Hant">週日 23:59</span><span lang="en">SUN 23:59</span></span></time>
+  </div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">作品互評</span><span lang="en">Project peer grading</span></strong><p><span lang="zh-Hant">互評期間可以修改已送出的內容。</span><span lang="en">Responses can be revised during the grading window.</span></p><p><a href="#grading"><span lang="zh-Hant">查看互評評分標準</span><span lang="en">View peer grading criteria</span></a></p></div>
+</li>
+<li>
+  <div class="date-col"><time datetime="2026-12-23T10:10:00+08:00"><span class="big-date">12/23</span><span class="sub-time"><span lang="zh-Hant">週三 <span class="clock-range">10:10–11:00</span></span><span lang="en">WED <span class="clock-range">10:10–11:00</span></span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W16 頒獎典禮</span><span lang="en">W16 · Award Ceremony</span></strong></div>
+</li>
+<li>
+  <div class="date-col"><time datetime="2026-12-25T23:59:00+08:00"><span class="big-date">12/25</span><span class="sub-time"><span lang="zh-Hant">週五 23:59</span><span lang="en">FRI 23:59</span></span></time></div>
+  <div class="axis" aria-hidden="true"><span class="node"></span></div>
+  <div class="event-col"><strong><span lang="zh-Hant">期末組員互評截止</span><span lang="en">Deadline for teammate evaluations</span></strong></div>
+</li>
+</ol>
+</section>
+<section class="article" id="moodle-title" aria-labelledby="moodle-title-heading" data-source="B.a">
+<h3 id="moodle-title-heading" tabindex="-1"><span lang="zh-Hant">討論區貼文標題</span><span lang="en">Discussion forum post title</span></h3>
+
+<p class="format"><code>NCNU_1151_BNA-EMI_GX_The Chosen Company Name</code></p>
+<p><span lang="zh-Hant">把 GX 換成你們的實際組別，並填入選定的公司名稱。</span><span lang="en">Replace GX with your actual group number and enter your chosen company name.</span></p>
+<details class="margin-note tool-note"><summary><span lang="zh-Hant">產生 Moodle 貼文標題</span><span lang="en">Generate a Moodle post title</span></summary><form class="submission-form interactive" id="title-form" aria-labelledby="moodle-title-heading">
+
+<div class="input-grid">
+<label class="field" for="group"><span lang="zh-Hant">組別</span><span lang="en">Group</span><input id="group" name="group" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1" aria-describedby="title-status" maxlength="16" disabled></label>
+<label class="field" for="company"><span lang="zh-Hant">公司名稱</span><span lang="en">Company name</span><input id="company" name="company" autocomplete="off" placeholder="例如：聯發科" aria-describedby="title-status" maxlength="120" disabled></label>
+</div>
+<div class="copyline"><label for="title-preview"><span lang="zh-Hant">Moodle 標題預覽</span><span lang="en">Moodle title preview</span><textarea id="title-preview" readonly aria-label="完整 Moodle 貼文標題" placeholder="填寫組別與公司名稱" rows="2"></textarea></label><button class="action" id="copy-title" type="button" disabled><span lang="zh-Hant">複製標題</span><span lang="en">Copy title</span></button></div>
+<p class="status" id="title-status" role="status"><span lang="zh-Hant">請填組別與公司名，產生可貼到 Moodle 的標題。</span><span lang="en">Enter your group number and company name to generate the title.</span></p>
+<p id="export-identity-notice" role="status" hidden><span lang="zh-Hant">請先在這裡填好組別和公司名稱，才能匯出自我檢核紀錄。</span><span lang="en">Enter your group number and company name here before exporting the self-check record.</span></p>
+<button id="export-return" type="button" hidden><span lang="zh-Hant">繼續匯出檢核紀錄</span><span lang="en">Continue to export</span></button>
+</form></details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist"><li><label><input type="checkbox" data-check="live-url" disabled><span><span lang="zh-Hant">正式 GitHub Pages 網址可以開啟。</span><span lang="en">The live GitHub Pages URL opens.</span></span></label></li><li><label><input type="checkbox" data-check="post-title" disabled><span><span lang="zh-Hant">貼文標題中的組別與公司名稱正確。</span><span lang="en">The group number and company name in the forum title are correct.</span></span></label></li></ul></div></details>
+</section>
+</div>
+
+</section>
+<section class="chapter" id="requirements" aria-labelledby="page-2"><header class="chapter-header"><span class="folio" aria-hidden="true">02</span><h2 id="page-2" tabindex="-1"><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></h2></header>
+<section class="article" id="content" aria-labelledby="content-heading" data-source="D.a">
+<h3 id="content-heading" tabindex="-1"><span lang="zh-Hant">內容與分析</span><span lang="en">Content and analysis</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">介紹全組成員，納入每位成員以 SPA 製作的一分鐘 AI 虛擬人物自我介紹影片。提供完整的執行摘要，交代所選公司與主要發現。</span><span lang="en">Introduce all team members, including each member’s one-minute SPA self-introduction video with an AI-generated avatar. Provide a comprehensive executive summary that introduces the selected company and summarizes your key findings.</span></li>
+<li><span lang="zh-Hant">呈現所選公司的商業模式圖（BMC）、TP-DA 的新聞分析與季度趨勢，以及 TP-BI 的財務 KPI、收益流（RS，也就是收入來源）與成本結構（CS）。</span><span lang="en">Present the chosen company’s Business Model Canvas (BMC), TP-DA news analysis and quarterly trends, and TP-BI financial KPIs, revenue streams (RS) and cost structure (CS).</span></li>
+<li><span lang="zh-Hant">整理商業洞察、兩分鐘動畫影片與結論。附錄須包含 AI 使用揭露、資料來源與學習歷程。歡迎延伸創意。</span><span lang="en">Include business insights, the two-minute animated video and a conclusion. Include AI-use disclosure, data sources and the learning journey in the appendices. Creative extensions are welcome.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">財務圖表的期間、單位與來源</span><span lang="en">Periods, units and sources in a financial chart</span></summary>
+<div class="interactive stage-main" id="demo-finance">
+<h4><span lang="zh-Hant">台積電 2330｜2024–2025</span><span lang="en">TSMC 2330 · 2024–2025</span></h4>
+<div class="controls">
+<label class="control" for="metric"><span lang="zh-Hant">指標</span><span lang="en">Metric</span><select id="metric"></select></label>
+<label class="control" for="quarter"><span lang="zh-Hant">選取季度</span><span lang="en">Quarter</span><select id="quarter"></select></label>
+</div>
+<p class="demo-question"><span lang="zh-Hant">這張圖要回答什麼？</span><span lang="en">What question should the chart answer?</span></p>
+<div class="segment"><button type="button" id="mode-line" aria-pressed="true"><span lang="zh-Hant">這幾季怎麼變？</span><span lang="en">How did it change?</span></button><button type="button" id="mode-bars" aria-pressed="false"><span lang="zh-Hant">與去年同季差多少？</span><span lang="en">How does it compare with the same quarter last year?</span></button></div>
+<div class="legend"><span><i class="key" aria-hidden="true"></i>2025</span><span><i class="key alt" aria-hidden="true"></i>2024</span><span id="unit-label"></span></div>
+<canvas class="chart" id="finance-chart" aria-hidden="true"></canvas>
+<div class="label-box"><p id="finance-reading"></p><p class="small" id="finance-selected" aria-live="polite"></p></div>
+<details class="fold" id="finance-source"><summary class="disclosure"><span lang="zh-Hant">查看資料來源、報表說明與數據表</span><span lang="en">Sources, reporting basis and data table</span></summary>
+<div id="finance-provenance"></div>
+<div class="table-wrap"><table class="data-table" id="finance-table"></table></div>
+</details>
+<p class="small muted"><span lang="zh-Hant">在 TP-DA 找一則可引用的新聞，再用 TP-BI 的季度 KPI 追問這個觀察是否延續。</span><span lang="en">Start with a source from TP-DA, then use quarterly KPIs from TP-BI to see whether the pattern continues.</span></p>
+</div></details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="member-intros" disabled><span><span lang="zh-Hant">已介紹全組成員，並能播放每位成員的一分鐘 AI 虛擬人物自我介紹影片。</span><span lang="en">The site introduces all members and plays each one-minute AI-avatar self-introduction.</span></span></label></li>
+<li><label><input type="checkbox" data-check="summary-bmc" disabled><span><span lang="zh-Hant">作品有完整的執行摘要及所選公司的 BMC。</span><span lang="en">The site includes a comprehensive executive summary and the chosen company’s BMC.</span></span></label></li>
+<li><label><input type="checkbox" data-check="tp-da" disabled><span><span lang="zh-Hant">作品有 TP-DA 新聞分析與季度趨勢。</span><span lang="en">The site includes TP-DA news analysis and quarterly trends.</span></span></label></li>
+<li><label><input type="checkbox" data-check="tp-bi" disabled><span><span lang="zh-Hant">作品有 TP-BI 財務 KPI、收益流（收入來源）與成本結構。</span><span lang="en">The site includes TP-BI financial KPIs, revenue streams and cost structure.</span></span></label></li>
+<li><label><input type="checkbox" data-check="insights-conclusion" disabled><span><span lang="zh-Hant">作品有商業洞察、結論，以及收錄 AI 使用、資料來源和學習歷程的附錄。</span><span lang="en">The site includes business insights, a conclusion and appendices covering AI use, data sources and the learning journey.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="video" aria-labelledby="video-heading" data-source="C.a C.b">
+<h3 id="video-heading" tabindex="-1"><span lang="zh-Hant">兩分鐘動畫影片</span><span lang="en">Two-minute animated video</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">將兩分鐘動畫影片嵌入作品網站，確認可從正式部署網址播放。</span><span lang="en">Embed the two-minute animated video in the project site and check playback at the deployed URL.</span></li>
+<li><span lang="zh-Hant">總長度須在 <strong>1:55–2:05</strong>，含片頭及片尾。須有英文旁白，以及中文和英文字幕。</span><span lang="en">The total runtime must be <strong>1:55–2:05</strong>, including opening and closing credits. Include English narration and both Chinese and English subtitles.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="video-playback" disabled><span><span lang="zh-Hant">已用正式網址成功播放嵌入的動畫影片。</span><span lang="en">The embedded animated video plays at the live URL.</span></span></label></li>
+<li><label><input type="checkbox" data-check="video-duration" disabled><span><span lang="zh-Hant">含片頭及片尾的總長度在 1:55–2:05。</span><span lang="en">The total runtime, including opening and closing credits, is 1:55–2:05.</span></span></label></li>
+<li><label><input type="checkbox" data-check="video-language" disabled><span><span lang="zh-Hant">影片有英文旁白和中英雙語字幕。</span><span lang="en">The video includes English narration and Chinese and English subtitles.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="features" aria-labelledby="features-heading" data-source="D.b D.g">
+<h3 id="features-heading" tabindex="-1"><span lang="zh-Hant">網站功能與頁尾</span><span lang="en">Website features and footer</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">須提供中英雙語切換、明暗模式、語音導覽、互動功能、專有名詞解釋、網頁選單與回首頁，以及響應式網頁設計（RWD）。其他語言可選配。</span><span lang="en">Provide Chinese/English switching, light and dark modes, an audio guide, interactivity, a glossary, a navigation menu and a link to the homepage, and responsive web design (RWD). Other languages are optional.</span></li>
+<li><span lang="zh-Hant">版面宜精練，善用視覺與互動呈現。全站內容須中英雙語。頁尾依語言顯示指導教授姓名，中文為駱世民，英文為 Prof. Shihmin Lo。</span><span lang="en">Keep the design concise and make effective use of visuals and interactivity. Provide the full site content in Chinese and English. Show the instructor as 駱世民 in Chinese or Prof. Shihmin Lo in English in the footer.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="interface-features" disabled><span><span lang="zh-Hant">我能切換中英與明暗模式，找到語音導覽、互動及名詞解釋。</span><span lang="en">I can switch between Chinese and English, toggle light and dark modes, and find the audio guide, interactive features, and glossary.</span></span></label></li>
+<li><label><input type="checkbox" data-check="mobile-navigation" disabled><span><span lang="zh-Hant">選單可以使用，也能回到首頁。手機與桌機都能閱讀及操作。</span><span lang="en">The menu and homepage link work, and the site is readable and usable on phones and desktops.</span></span></label></li>
+<li><label><input type="checkbox" data-check="footer" disabled><span><span lang="zh-Hant">中英文介面的頁尾各顯示正確的指導教授姓名。</span><span lang="en">The footer shows the instructor’s name in the active language.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="audio" aria-labelledby="audio-heading" data-source="D.c D.d">
+<h3 id="audio-heading" tabindex="-1"><span lang="zh-Hant">語音導覽與媒體</span><span lang="en">Audio guide and media</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">語音導覽的預設語音為英文 <strong>British-Male</strong>、繁中 <strong>Taiwan-Yating</strong>。請確認網站上的圖片及影片都能正常顯示或播放，且連結可開啟。</span><span lang="en">Preset the audio guide to <strong>British-Male</strong> for English and <strong>Taiwan-Yating</strong> for Mandarin. Links for images and videos must work, and the media must display or play correctly.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="voice-presets" disabled><span><span lang="zh-Hant">英文和繁體中文的預設語音都符合要求。</span><span lang="en">Both default voice settings match the specified presets.</span></span></label></li>
+<li><label><input type="checkbox" data-check="media-errors" disabled><span><span lang="zh-Hant">網站上的圖片及影片連結可開啟，且顯示或播放正常。</span><span lang="en">The images and videos display or play correctly, and their links work.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="deployment" aria-labelledby="deployment-heading" data-source="D.e D.i">
+<h3 id="deployment-heading" tabindex="-1"><span lang="zh-Hant">正式部署與 AI Agent</span><span lang="en">Live deployment and the AI Agent</span></h3>
+<div class="rule-copy">
+<ul class="rule-list">
+<li><span lang="zh-Hant">作品須在 GitHub Pages 正式上線，請繳交可開啟的正式網址。AI Agent 也須在正式網址上運作，讓使用者自行觸發並看到回應。</span><span lang="en">Publish the project on GitHub Pages and submit its live URL. The AI Agent must also work on the deployed site so users can trigger it and see a response.</span></li>
+<li><span lang="zh-Hant">依資料來源及專題需求說明排程頻率。保存並顯示每次排程產生的報告，標明執行日期與涵蓋期間。新報告不得覆蓋舊報告。</span><span lang="en">State how often your AI Agent runs. Choose a schedule that fits your data sources and project. Keep and display every scheduled report with its run date and reporting period. Preserve earlier reports when new reports are generated.</span></li>
+<li><span lang="zh-Hant">使用者自行執行 Agent 時，應顯示本次回覆。這類回覆無須保存為共用報告。</span><span lang="en">Show the response when a user triggers the Agent. Saving these on-demand interactions as shared reports is optional.</span></li>
+</ul>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">排程報告與 Agent 問答</span><span lang="en">Scheduled reports and on-demand responses</span></summary>
+<div class="interactive stage-main" id="demo-agent">
+<h4><span lang="zh-Hant">台積電季報觀察｜Agent 示意</span><span lang="en">TSMC quarterly watch · Agent example</span></h4>
+<p class="small muted"><span lang="zh-Hant">示範排程為每季財報公告後執行。下方以公開財報資料呈現預先準備的報告與回應。</span><span lang="en">This demo illustrates a schedule that runs after each quarterly earnings release. It uses prepared reports and responses based on published financial results.</span></p>
+<label class="control" for="agent-period"><span lang="zh-Hant">過往報告</span><span lang="en">Report archive</span><select id="agent-period"></select></label>
+<div class="source-card">
+  <span class="evidence-label"><span lang="zh-Hant">排程報告</span><span lang="en">Scheduled report</span></span>
+  <h4 id="agent-report-title"></h4>
+  <p class="small" id="agent-report-time"></p>
+  <p id="agent-report-text"></p>
+  <a id="agent-report-source" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<p class="demo-question"><span lang="zh-Hant">向 Agent 提問</span><span lang="en">Ask the Agent</span></p>
+<div class="segment">
+  <button type="button" data-agent-query="revenue"><span lang="zh-Hant">問營收變化</span><span lang="en">Ask about revenue</span></button>
+  <button type="button" data-agent-query="margin"><span lang="zh-Hant">問毛利率</span><span lang="en">Ask about margin</span></button>
+</div>
+<div class="label-box" id="agent-response-box" hidden><p class="small"><span lang="zh-Hant">本次回覆</span><span lang="en">On-demand response</span></p><p id="agent-response" role="status"></p></div>
+<p class="small muted"><span lang="zh-Hant">切換期間可以查看之前的報告。向 Agent 提問後，回覆會顯示在下方，過往報告仍可分開查閱。</span><span lang="en">Switch periods to revisit earlier reports. On-demand answers appear separately from the report archive.</span></p>
+</div></details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">從正式 GitHub Pages 網址可以觸發 AI Agent，並看到它的回應。</span><span lang="en">Users can trigger the AI Agent and see its response from the live GitHub Pages site.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">可以查看每期排程報告，並標明執行日期與涵蓋期間。</span><span lang="en">Every scheduled report remains accessible and shows its run date and reporting period.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="team" aria-labelledby="team-heading" data-source="D.f">
+<h3 id="team-heading" tabindex="-1"><span lang="zh-Hant">團隊協作</span><span lang="en">Team collaboration</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">全組共同負責作品的品質和一致性。請在網站上簡述組員協作與整合成果的實際過程。</span><span lang="en">All group members are responsible for the project’s quality and coherence. Briefly describe on the website how the team collaborated and integrated its work.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="collaboration" disabled><span><span lang="zh-Hant">我能找到一段說明，指出組員如何把各部分整合為同一份作品。</span><span lang="en">I can find a statement explaining how the group integrated its contributions into one project.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="sources" aria-labelledby="sources-heading" data-source="D.h">
+<h3 id="sources-heading" tabindex="-1"><span lang="zh-Hant">學術誠信與版權</span><span lang="en">Academic integrity and copyright</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">遵循學術誠信與合理使用原則。揭露 AI 工具用於哪些部分，例如撰文、資料處理或網頁生成，並註明使用的工具、引用和版權來源。</span><span lang="en">Follow academic integrity and educational fair use. Disclose where AI tools were used, such as writing, data processing or webpage generation, and identify the tools you used. Cite your sources and give credit to copyright holders where applicable.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">用年報查證 BMC 分析</span><span lang="en">Verify BMC analysis with an annual report</span></summary>
+<div class="interactive stage-main bmc-section" id="demo-bmc">
+<h4><span lang="zh-Hant">台積電的商業模式證據</span><span lang="en">TSMC business model evidence</span></h4>
+<div class="segment" id="bmc-tabs"></div>
+<div class="source-card"><span class="evidence-label"><span lang="zh-Hant">文件與觀察</span><span lang="en">Evidence and observation</span></span><h4 id="bmc-title"></h4><p id="bmc-text"></p><a id="bmc-source" target="_blank" rel="noopener noreferrer"></a></div>
+<div class="label-box"><p><span lang="zh-Hant">說明資料對應 BMC 的哪一格，再連到原始文件，讓讀者可以核對你們的觀察。</span><span lang="en">Identify the BMC block supported by the source, then link to the original document so readers can verify the observation.</span></p></div>
+</div></details>
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="citations-and-disclosure" disabled><span><span lang="zh-Hant">作品交代 AI 用在哪些部分，引用、資料及版權來源可追溯。</span><span lang="en">The work discloses where AI was used, and citations, sources and copyright credits can be traced.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+<section class="article" id="security" aria-labelledby="security-heading" data-source="D.j">
+<h3 id="security-heading" tabindex="-1"><span lang="zh-Hant">API 金鑰與公開範圍</span><span lang="en">API keys and public material</span></h3>
+<div class="rule-copy">
+<p><span lang="zh-Hant">請使用免費 API 金鑰。不熟悉計費管理者請勿綁定信用卡或使用付費 API。部署前檢查 Vibe Coding 產生的程式碼，確認已揭露 AI 使用，且前端與公開儲存庫未暴露 API 金鑰。</span><span lang="en">Use free API keys. If you are unfamiliar with billing, avoid linking a credit card or using paid APIs. Before deploying, review generated code for AI-use disclosure and check that API keys are absent from front-end code and public repositories.</span></p>
+</div>
+<div class="rule-tools">
+<details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
+<li><label><input type="checkbox" data-check="free-keys" disabled><span><span lang="zh-Hant">已核對專案使用的 API，並確認使用免費金鑰。</span><span lang="en">I reviewed the APIs used in the project and verified that their keys are free.</span></span></label></li>
+<li><label><input type="checkbox" data-check="public-files" disabled><span><span lang="zh-Hant">已檢查 AI 使用揭露，並確認前端與公開儲存庫沒有暴露 API 金鑰。</span><span lang="en">I reviewed the AI-use disclosure and checked that no API keys are exposed in the front end or public repository.</span></span></label></li>
+</ul></div></details>
+</div>
+</section>
+</section>
+<section class="chapter" id="grading" aria-labelledby="page-3"><header class="chapter-header"><span class="folio" aria-hidden="true">03</span><h2 id="page-3" tabindex="-1"><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></h2></header>
+
+<div class="grade-share" data-source="A.a A.b">
+<div><strong>50%</strong><span><span lang="zh-Hant">同學互評</span><span lang="en">Peer grading</span></span></div>
+<div><strong>50%</strong><span><span lang="zh-Hant">教授評分 · 駱世民教授</span><span lang="en">Professor grading · Prof. Shihmin Lo</span></span></div>
+</div>
+<p class="muted"><span lang="zh-Hant">依課綱，TP Final 與網頁競賽合計占學期總成績 18%。</span><span lang="en">The syllabus allocates 18% of the course grade to the TP Final and Web Contest.</span></p>
+<h3><span lang="zh-Hant">同學互評的五項評分標準</span><span lang="en">Five peer grading criteria</span></h3>
+<p class="muted"><span lang="zh-Hant">互評時，可以參考各項標準下方的檢查重點。</span><span lang="en">The descriptions below suggest what to look for when reviewing a project.</span></p>
+<ul class="rubric">
+<li><strong class="weight">25%</strong><div><strong class="criterion"><span lang="zh-Hant">分析與 AI 運用</span><span lang="en">Analysis &amp; AI Utilization</span></strong><p><span lang="zh-Hant">看 BMC、TP-DA、TP-BI 的分析是否有方法，以及 AI Agent 的排程和輸出怎麼支援分析。</span><span lang="en">Look for a clear approach to BMC, TP-DA and TP-BI, and see how the AI Agent’s schedule and reports support the analysis.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">問題定義</span><span lang="en">Problem Definition</span></strong><p><span lang="zh-Hant">看選定公司、問題和分析範圍是否清楚。</span><span lang="en">Check whether the chosen company, research question and scope are clear.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">資料品質</span><span lang="en">Data Quality</span></strong><p><span lang="zh-Hant">看新聞及財務資料的來源、期間和數據定義是否可核對。</span><span lang="en">Look for traceable news and financial sources, reporting periods and definitions.</span></p></div></li>
+<li><strong class="weight">20%</strong><div><strong class="criterion"><span lang="zh-Hant">商業洞察</span><span lang="en">Business Insight</span></strong><p><span lang="zh-Hant">看證據如何支持對商業模式、趨勢或營運影響的解讀。</span><span lang="en">Look for evidence behind interpretations of the business model, trends or operating implications.</span></p></div></li>
+<li><strong class="weight">15%</strong><div><strong class="criterion"><span lang="zh-Hant">網頁與影片呈現</span><span lang="en">Delivery with Webpage and video</span></strong><p><span lang="zh-Hant">看正式網站和嵌入影片能否正常使用，以及整體呈現是否清楚。</span><span lang="en">Check whether the live site and embedded video work and are clearly presented.</span></p></div></li>
+</ul>
+<p class="muted"><span lang="zh-Hant">填寫或修改作品互評回覆的時間，請查</span><span lang="en">For the peer grading window, including when you can edit a response, see </span><a href="#schedule"><span lang="zh-Hant">第一章的期末時程</span><span lang="en">the timeline in Chapter 1</span></a><span lang="zh-Hant">。</span><span lang="en">.</span></p>
+</section>
+</main>
+<nav class="page-nav" id="page-nav" aria-label="翻章節" hidden>
+<a class="prev" id="prev"></a><p id="page-counter"></p><a class="next" id="next"></a>
+</nav>
+<footer class="doc-footer"><span lang="zh-Hant">期末規則依 2026/12/08 版 BNA-EMI 競賽文件，課程資訊依 2026/09/27 版課綱。</span><span lang="en">Final project rules follow the December 8, 2026 BNA-EMI competition brief. Course information follows the September 27, 2026 syllabus.</span></footer>
+</div>
+<template id="review-svg-template">
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="zh-Hant">
+  <title id="svg-title"></title>
+  <desc id="svg-desc"></desc>
+  <defs>
+    <g id="checked" aria-hidden="true">
+      <rect x="0" y="0" width="16" height="16" fill="#0A0A0A"/>
+      <path d="M3.2 8.2l3.1 3.1 6.5-6.5" stroke="#FAFAFA" stroke-width="2" fill="none"/>
+    </g>
+    <g id="unchecked" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="14" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+    </g>
+  </defs>
+  <style>
+    text { fill:#0A0A0A; font-family:"Work Sans","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",sans-serif; }
+    .display { font-family:"Archivo Black",Impact,"Arial Black","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",sans-serif; font-weight:900; font-synthesis-weight:none; }
+    .mono { font-family:"Space Mono",Consolas,"Courier New",monospace; }
+    .white { fill:#FAFAFA; }
+    .secondary { fill:#525252; }
+    .muted-inv { fill:#D4D4D4; }
+    .rule { stroke:#0A0A0A; stroke-width:2; fill:none; }
+    .light-rule { stroke:#D4D4D4; stroke-width:1; fill:none; }
+    .section-title { font-size:20px; font-weight:700; }
+    .item { font-size:14px; font-weight:400; }
+    .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.32px; }
+  </style>
+  <rect width="840" height="1188" fill="#F5FAF6"/>
+  <rect x="30" y="28" width="780" height="1132" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="30" y="28" width="780" height="68" fill="#0A0A0A"/>
+  <text x="52" y="72" class="display white" font-size="28" letter-spacing="-0.4">1151 BNA-EMI</text>
+  <rect x="656" y="44" width="132" height="36" fill="#176247"/>
+  <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2"></text>
+
+  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">期末專題 · TP FINAL</text>
+  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">自我檢核紀錄</text>
+  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">小組自行填報</text>
+  <path d="M52 250H788" stroke="#0A0A0A" stroke-width="6"/>
+
+  <rect id="svg-card" x="52" y="268" width="736" height="151" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+  <rect id="svg-card-right" x="534" y="268" width="254" height="151" fill="#0A0A0A"/>
+  <path id="svg-card-rule" d="M534 268V419" class="rule"/>
+  <text id="svg-identity-label" x="70" y="294" class="eyebrow secondary"></text>
+  <text id="svg-identity" x="70" y="326" class="display" font-size="26"></text>
+  <text id="svg-url-label" x="70" y="354" class="eyebrow secondary"></text>
+  <a id="svg-url-link">
+    <text id="svg-url" x="70" y="379" class="mono" font-size="14" style="text-decoration:underline"></text>
+  </a>
+  <text id="svg-timestamp" x="70" y="402" class="secondary" font-size="12"></text>
+
+  <text id="svg-total-label" x="554" y="294" class="eyebrow muted-inv"></text>
+  <text x="554" y="356" class="display white" font-size="68"><tspan id="svg-done"></tspan><tspan id="svg-total" dx="8" font-size="24" font-weight="700" fill="#A3A3A3"></tspan></text>
+  <rect x="554" y="370" width="214" height="8" fill="#525252"/><rect id="svg-bar" x="554" y="370" width="0" height="8" fill="#FAFAFA"/>
+  <text id="svg-status" x="554" y="402" class="muted-inv" font-size="12"></text>
+
+  <text id="svg-details" x="52" y="474" class="display" font-size="24">檢核明細</text>
+  <path id="svg-column-rule" d="M420 499V1050" class="rule"/>
+<g id="svg-left"></g><g id="svg-right"></g>
+  <path d="M52 1073H788" class="rule"/>
+  <text id="svg-footnote" x="52" y="1103" class="secondary" font-size="12"></text>
+  <text x="52" y="1133" class="eyebrow secondary">BNA TP FINAL · TEAM SELF-CHECK</text>
+  <text x="788" y="1133" text-anchor="end" class="mono secondary" font-size="12">A4</text>
+</svg>
+</template>
+<script>
+"use strict";
+const ui = id => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const state = {lang:"zh",metric:"revenue",quarter:3,mode:"line",bmc:0,agentQuarter:3,agentQuery:"",copy:""};
+const storageKey = "bna-1151-voicebox-checks-v1";
+const checkboxes = all("[data-check]");
+const checksById = new Map(checkboxes.map(input => [input.dataset.check,input]));
+const review = ui("review-progress");
+const reviewSections = all(".article:has([data-check])");
+const checkPanels = all(".check-note");
+const workedExamples = all("[data-demo]");
+
+for (const panel of checkPanels) {
+  const label = document.createElement("span");
+  label.className = "completion-label";
+  panel.querySelector("summary").append(label);
+}
+
+function renderPanelCompletion(panel,complete,label) {
+  panel.dataset.complete = String(complete);
+  panel.querySelector(".completion-label").textContent = label;
+}
+
+function collectReview() {
+  const lang = document.documentElement.lang;
+  return reviewSections.map(section => {
+    const items = all(".checklist input[data-check]:not(:disabled)",section)
+      .map(input => ({id:input.dataset.check,done:input.checked}));
+    return {
+      id:section.id,
+      title:section.querySelector("h3 [lang='" + lang + "']").textContent,
+      items
+    };
+  });
+}
+
+function reviewCounts(groups) {
+  const items = groups.flatMap(group => group.items);
+  return {total:items.length,remaining:items.filter(item => !item.done).length};
+}
+
+function renderReviewProgress() {
+  const english = document.documentElement.lang === "en";
+  const groups = collectReview();
+  const {total,remaining} = reviewCounts(groups);
+  const pending = [];
+  for (const group of groups) {
+    const unchecked = group.items.filter(item => !item.done).length;
+    const panel = ui(group.id).querySelector(".check-note");
+    const status = english ? (unchecked ? "Pending" : "Complete") : (unchecked ? "未完成" : "已完成");
+    renderPanelCompletion(panel,unchecked === 0,status);
+    if (!unchecked) continue;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    const label = document.createElement("span");
+    const count = document.createElement("span");
+    link.href = "#" + group.id;
+    label.textContent = group.title;
+    count.textContent = english ? unchecked + " left" : "剩 " + unchecked + " 項";
+    link.append(label,count);
+    item.append(link);
+    pending.push(item);
+  }
+  ui("review-links").replaceChildren(...pending);
+  ui("review-count").textContent = english ? (total - remaining) + " / " + total : "完成 " + (total - remaining) + " / " + total;
+  const meter = ui("review-meter");
+  meter.max = total || 1;
+  meter.value = total - remaining;
+  ui("review-pending").hidden = !remaining;
+  ui("review-complete").hidden = Boolean(remaining);
+  review.hidden = false;
+}
+
+ui("review-links").addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  ui(link.hash.slice(1)).querySelector(".check-note").open = true;
+  if (location.hash === link.hash) {
+    event.preventDefault();
+    renderChapter(true);
+  }
+  review.open = false;
+});
+
+function readChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter(id => checksById.has(id)) : []);
+  } catch (error) {
+    if (error instanceof SyntaxError) return new Set();
+    throw error;
+  }
+}
+
+function refreshChecks() {
+  try {
+    const saved = readChecks();
+    for (const [id,input] of checksById) input.checked = saved.has(id);
+    ui("storage-note").hidden = true;
+  } catch {
+    ui("storage-note").hidden = false;
+  }
+  renderReviewProgress();
+}
+
+for (const [id,input] of checksById) {
+  input.disabled = false;
+  input.addEventListener("change",() => {
+    try {
+      const saved = readChecks();
+      if (input.checked) saved.add(id);
+      else saved.delete(id);
+      localStorage.setItem(storageKey,JSON.stringify([...saved]));
+      ui("storage-note").hidden = true;
+    } catch {
+      ui("storage-note").hidden = false;
+    }
+    renderReviewProgress();
+  });
+}
+refreshChecks();
+window.addEventListener("storage", event => {
+  if (event.key === storageKey || event.key === null) refreshChecks();
+});
+
+const evidence = {
+  quarters: [
+    {label:"Q1",close:"03-31",runDate:"2025-04-17",source:"https://www.sec.gov/Archives/edgar/data/1046179/000104617925000035/a1q25e_withguidancexfinal.htm"},
+    {label:"Q2",close:"06-30",runDate:"2025-07-17",source:"https://www.sec.gov/Archives/edgar/data/1046179/000104617925000082/a2q25e_withguidancexfinal.htm"},
+    {label:"Q3",close:"09-30",runDate:"2025-10-16",source:"https://www.sec.gov/Archives/edgar/data/1046179/000104617925000116/a3q25e_withguidancexfinal.htm"},
+    {label:"Q4",close:"12-31",runDate:"2026-01-15",source:"https://www.sec.gov/Archives/edgar/data/1046179/000104617926000008/a4q25e_withguidancexfinal.htm"}
+  ],
+  series: [
+    {label:"2025",color:"#176247",revenue:[839254,933792,989918,1046090],gross_margin:[58.8,58.6,59.5,62.3]},
+    {label:"2024",color:"#6b7280",revenue:[592644,673510,759692,868461],gross_margin:[53.1,53.2,57.8,59.0]}
+  ],
+  bmc: [
+    {title:["價值主張","Value propositions"],source:"https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",sourceLabel:["2025 Form 20-F · 公司業務","2025 Form 20-F · Business overview"],text:["年報指出，台積電專注於製造客戶設計的產品。這支持純晶圓代工的價值主張：客戶可專注晶片設計，製造由專業代工夥伴支援。","The annual report describes TSMC’s focus on manufacturing products for customers. For the BMC, this supports a pure-play foundry value proposition that lets customers focus on design."]},
+    {title:["收益流（收入來源）","Revenue streams"],source:"https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",sourceLabel:["2025 Form 20-F · 營運結果","2025 Form 20-F · Operating results"],text:["2025 年，3 奈米技術占晶圓營收的 24%。在 BMC 可用這項資料說明晶圓代工營收的製程組成。","In 2025, 3 nm technology accounted for 24% of wafer revenue. In a BMC, this figure can show the process mix within foundry revenue."]},
+    {title:["成本結構","Cost structure"],source:"https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",sourceLabel:["2025 Form 20-F · 財務結果與研發","2025 Form 20-F · Financial results and R&D"],text:["年報分列營業成本與研發支出。BMC 可分別記錄生產所需的營業成本，以及維持製程研發的支出。","The annual report presents cost of revenue and R&D separately. A BMC can distinguish the cost of making products from spending to develop future technologies."]}
+  ]
+};
+
+const metrics = {
+  revenue:{name:["季營收","Quarterly revenue"],unit:["新台幣百萬元","NT$ million"],scale:1},
+  gross_margin:{name:["毛利率","Gross margin"],unit:["%","%"],scale:1}
+};
+
+const tr = (zh,en) => state.lang==="en" ? en : zh;
+const loc = pair => pair[state.lang==="en" ? 1 : 0];
+const seriesName = series => series.label;
+const setText = (node,value) => { node.textContent = value; };
+const readMetric = (company, q=state.quarter) => company[state.metric][q];
+function number(value, digits=2) {
+  return Number.isFinite(value)
+    ? new Intl.NumberFormat(state.lang==="en" ? "en-US" : "zh-TW",{maximumFractionDigits:digits}).format(value)
+    : tr("資料不足","Insufficient data");
+}
+function figure(value) {
+  if (!Number.isFinite(value)) return tr("資料不足","Insufficient data");
+  return number(value / metrics[state.metric].scale) + (state.metric==="revenue" ? " " + loc(metrics.revenue.unit) : "%");
+}
+
+function groupIdentity() {
+  const groupValue = ui("group").value.trim();
+  const company = ui("company").value.trim();
+  const parsed = /^g?([0-9]+)$/i.exec(groupValue);
+  const digits = parsed && parsed[1].replace(/^0+/,"");
+  return {group:digits ? "G"+digits : "",company,invalid:Boolean(groupValue && !digits)};
+}
+
+function updateTitle() {
+  const {group,company,invalid} = groupIdentity();
+  const title = group && company ? "NCNU_1151_BNA-EMI_"+group+"_"+company : "";
+  ui("title-preview").value = title;
+  ui("copy-title").disabled = !title;
+  ui("group").setAttribute("aria-invalid",String(invalid));
+  ui("title-status").classList.toggle("error",invalid);
+  const msg = invalid ? tr("請輸入組別，例如 1 或 G1。","Enter your group number, such as 1 or G1.")
+    : !title ? tr("請填組別與公司名，產生可貼到 Moodle 的標題。","Enter your group number and company name to generate the title.")
+    : state.copy==="success" ? tr("已複製，可貼到 Moodle。","Copied. You can paste it in Moodle.")
+    : state.copy==="manual" ? tr("已選取完整標題，可使用 Ctrl+C 或 ⌘C 複製。","The title is selected. Press Ctrl+C or ⌘C to copy.")
+    : tr("請確認預覽中的組別與公司名。","Double-check the group number and company name in the preview.");
+  setText(ui("title-status"),msg);
+}
+
+ui("title-form").addEventListener("submit",e=>e.preventDefault());
+for (const id of ["group","company"]) {
+  ui(id).disabled=false;
+  ui(id).addEventListener("input",()=>{state.copy="";updateTitle();});
+}
+ui("copy-title").addEventListener("click",async()=>{
+  const input=ui("title-preview");
+  if (!input.value) return;
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText!=="function") throw new Error();
+    await navigator.clipboard.writeText(input.value);
+    state.copy="success";
+  } catch {
+    input.focus();
+    input.select();
+    let copied=false;
+    try { copied=document.execCommand("copy"); } catch {}
+    state.copy=copied?"success":"manual";
+  }
+  updateTitle();
+});
+
+function element(tag,text) {
+  const node = document.createElement(tag);
+  if (text!==undefined) setText(node,text);
+  return node;
+}
+function link(url,label) {
+  const a=element("a",label);
+  a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+  return a;
+}
+
+function updateOptions() {
+  const metric=ui("metric");
+  metric.replaceChildren();
+  for (const [key,value] of Object.entries(metrics)) {
+    metric.add(new Option(loc(value.name),key));
+  }
+  metric.value=state.metric;
+  const quarter=ui("quarter");
+  quarter.replaceChildren();
+  for (const [i,{label}] of evidence.quarters.entries()) quarter.add(new Option(label,String(i)));
+  quarter.value=String(state.quarter);
+}
+
+function renderFinance() {
+  const unit=loc(metrics[state.metric].unit);
+  setText(ui("unit-label"),unit);
+  setText(ui("finance-reading"),state.mode==="line"
+    ? tr("折線保留前後季度的關係，適合找趨勢與轉折。","A line chart keeps quarters in sequence so you can spot trends and turning points.")
+    : tr("長條從零開始，可比較台積電同一季的兩年數值。","Bars start at zero for a same-quarter comparison across the two years."));
+  const detail = evidence.series.map(series => seriesName(series)+" "+figure(readMetric(series))).join(" · ");
+  setText(ui("finance-selected"),evidence.quarters[state.quarter].label+" · "+detail);
+
+  const dl=element("dl"); dl.className="sources";
+  const item=(label,value)=>{
+    dl.append(element("dt",label));
+    const dd=element("dd");
+    if (value instanceof Node) dd.append(value);
+    else setText(dd,value);
+    dl.append(dd);
+  };
+  const period = evidence.quarters[state.quarter];
+  item(tr("資料對象與期間","Company and reporting periods"),"TSMC 2330 · "+period.label+" · 2025-"+period.close+" / 2024-"+period.close);
+  item(tr("原始資料","Source"),link(period.source,tr("台積電 2025 "+period.label+" 法說新聞稿（SEC 申報附件）","TSMC 2025 "+period.label+" earnings release (SEC filing)")));
+  item(tr("報表範圍","Reporting basis"),tr("同一公司單季合併數字，對照去年同季。","Consolidated quarterly results for the same company and quarter in both years."));
+  item(tr("計算方式","Calculation"),state.metric==="revenue"
+    ? tr("營收依新聞稿列示的新台幣百萬元。","Revenue is reported in NT$ million in the earnings release.")
+    : tr("毛利率為毛利除以營收，四捨五入至小數第一位。","Gross margin is gross profit divided by revenue, rounded to one decimal place."));
+  item(tr("解讀提示","Interpretation"),tr("單季 KPI 顯示變化幅度，因果解釋需回到 TP-DA 新聞或其他證據。","Quarterly KPIs show the size of a change. Use TP-DA news sources or other evidence to explain possible causes."));
+  ui("finance-provenance").replaceChildren(dl);
+
+  const table=ui("finance-table");
+  const head=element("thead"); const row=element("tr");
+  for (const text of [tr("季度","Quarter"),...evidence.series.map(seriesName)]) {
+    const th=element("th",text); th.scope="col"; row.append(th);
+  }
+  head.append(row);
+  const body=element("tbody");
+  evidence.quarters.forEach(({label:name},q)=>{
+    const line=element("tr");
+    const th=element("th",name); th.scope="row"; line.append(th);
+    for (const c of evidence.series) line.append(element("td",figure(readMetric(c,q))));
+    body.append(line);
+  });
+  table.replaceChildren(head,body);
+  ui("mode-line").setAttribute("aria-pressed",String(state.mode==="line"));
+  ui("mode-bars").setAttribute("aria-pressed",String(state.mode==="bars"));
+  requestAnimationFrame(drawChart);
+}
+
+const chartPadding = {left:65,right:14,top:16,bottom:28};
+
+function drawChart() {
+  const canvas=ui("finance-chart");
+  const rect=canvas.getBoundingClientRect();
+  const w=Math.round(rect.width), h=Math.round(rect.height);
+  if (w<150 || !h) return;
+  const ratio=Math.min(devicePixelRatio || 1,3);
+  canvas.width=Math.round(w*ratio);
+  canvas.height=Math.round(h*ratio);
+  const ctx=canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(ratio,ratio);
+  const pad=chartPadding;
+  const innerW=w-pad.left-pad.right, innerH=h-pad.top-pad.bottom;
+  const m=metrics[state.metric];
+  const numbers=evidence.series.flatMap(c=>state.mode==="line" ? c[state.metric] : [readMetric(c)]).filter(Number.isFinite).map(v=>v/m.scale);
+  const step=state.metric==="revenue" ? 250000 : (state.mode==="line" ? 5 : 10);
+  const low=state.metric==="gross_margin" && state.mode==="line" ? Math.floor((Math.min(...numbers)-1)/step)*step : 0;
+  const high=Math.max(step,Math.ceil((Math.max(...numbers)+step*.06)/step)*step);
+  const ticks=Math.round((high-low)/step);
+  const px=q=>pad.left+innerW*(q+.35)/(evidence.quarters.length-.3);
+  const py=v=>pad.top+innerH*(1-(v-low)/(high-low));
+  const base=pad.top+innerH;
+  ctx.font='12px "Work Sans", "Noto Sans TC", "Microsoft JhengHei UI", sans-serif';
+  ctx.textBaseline="middle";
+  ctx.textAlign="right";
+  for (let i=0;i<=ticks;i++) {
+    const n=low+step*i;
+    ctx.strokeStyle=i===0?"#d4d4d4":"#e5e5e5";
+    ctx.beginPath();ctx.moveTo(pad.left,py(n));ctx.lineTo(w-pad.right,py(n));ctx.stroke();
+    ctx.fillStyle="#525252";ctx.fillText(number(n,0),pad.left-6,py(n));
+  }
+  ctx.textAlign="center";
+  if (state.mode==="line") {
+    const x=px(state.quarter);
+    ctx.fillStyle="#e5e5e5";
+    ctx.fillRect(x-9,pad.top,18,innerH);
+    evidence.quarters.forEach(({label},q)=>{
+      ctx.fillStyle=q===state.quarter?"#0a0a0a":"#525252";
+      ctx.fillText(label,px(q),base+15);
+    });
+    for (const c of evidence.series) {
+      ctx.strokeStyle=c.color;ctx.lineWidth=2.5;ctx.beginPath();
+      let prev=false;
+      c[state.metric].forEach((value,q)=>{
+        if (!Number.isFinite(value)) { prev=false;return; }
+        const y=py(value/m.scale);
+        if (prev) ctx.lineTo(px(q),y); else ctx.moveTo(px(q),y);
+        prev=true;
+      });
+      ctx.stroke();
+      c[state.metric].forEach((value,q)=>{
+        if (!Number.isFinite(value)) return;
+        ctx.fillStyle=c.color;
+        ctx.beginPath();ctx.arc(px(q),py(value/m.scale),q===state.quarter?4.7:3,0,Math.PI*2);ctx.fill();
+      });
+    }
+  } else {
+    evidence.series.forEach((c,i)=>{
+      const x=pad.left+innerW*(i+.5)/2;
+      const value=readMetric(c);
+      if (Number.isFinite(value)) {
+        ctx.fillStyle=c.color;
+        const y=py(value/m.scale);
+        const bar=Math.min(65,innerW*.25);
+        ctx.fillRect(x-bar/2,y,bar,base-y);
+        ctx.fillStyle="#0a0a0a";ctx.fillText(number(value/m.scale),x,Math.max(pad.top-7,y-9));
+      }
+      ctx.fillStyle="#525252";ctx.fillText(seriesName(c),x,base+15);
+    });
+  }
+}
+
+for (const mode of ["line","bars"]) ui("mode-"+mode).addEventListener("click",()=>{
+  state.mode=mode; renderFinance();
+});
+ui("metric").addEventListener("change", e=>{state.metric=e.target.value;renderFinance();});
+ui("quarter").addEventListener("change", e=>{state.quarter=Number(e.target.value);renderFinance();});
+if ("ResizeObserver" in window) new ResizeObserver(drawChart).observe(ui("finance-chart"));
+else addEventListener("resize",drawChart);
+ui("finance-chart").addEventListener("click",e=>{
+  if (state.mode!=="line") return;
+  const canvas=e.currentTarget;
+  const rect=canvas.getBoundingClientRect();
+  const left=chartPadding.left;
+  const plot=rect.width-left-chartPadding.right;
+  state.quarter=Math.min(3,Math.max(0,Math.round((e.clientX-rect.left-left)*3.7/plot-.35)));
+  ui("quarter").value=String(state.quarter);
+  renderFinance();
+});
+
+const bmcButtons = evidence.bmc.map((item,i)=>{
+  const b=element("button"); b.type="button";
+  b.addEventListener("click",()=>{state.bmc=i;renderBmc();});
+  ui("bmc-tabs").append(b);
+  return b;
+});
+function renderBmc(){
+  bmcButtons.forEach((button,i)=>{
+    setText(button,loc(evidence.bmc[i].title));
+    button.setAttribute("aria-pressed",String(i===state.bmc));
+  });
+  const item=evidence.bmc[state.bmc];
+  setText(ui("bmc-title"),loc(item.title));
+  setText(ui("bmc-text"),loc(item.text));
+  const a=ui("bmc-source");
+  a.href=item.source;
+  setText(a,loc(item.sourceLabel)+" ↗");
+}
+
+const reportSelector = ui("agent-period");
+for (const [index,{label}] of evidence.quarters.entries()) {
+  if (index < 2) continue;
+  reportSelector.add(new Option("2025 "+label,String(index)));
+}
+reportSelector.value = String(state.agentQuarter);
+
+function renderAgentReport() {
+  const index = state.agentQuarter;
+  const period = evidence.quarters[index];
+  const recent = evidence.series[0];
+  const previous = evidence.series[1];
+  const change = (recent.revenue[index] / previous.revenue[index] - 1) * 100;
+  const revenue = number(recent.revenue[index],0);
+  const margin = number(recent.gross_margin[index],1)+"%";
+  const quarter = "2025 "+period.label;
+  setText(ui("agent-report-title"),tr("台積電｜"+quarter,"TSMC · "+quarter));
+  setText(ui("agent-report-time"),tr("示範執行日 "+period.runDate+" · 涵蓋 "+quarter,"Example run "+period.runDate+" · Covers "+quarter));
+  setText(ui("agent-report-text"),tr(
+    "本期合併營收 "+revenue+" 百萬元，毛利率 "+margin+"。",
+    "Consolidated revenue was NT$"+revenue+" million and gross margin was "+margin+"."
+  ));
+  const source = ui("agent-report-source");
+  source.href = period.source;
+  setText(source,tr("查看台積電原始新聞稿 ↗","View TSMC’s earnings release ↗"));
+  ui("agent-response-box").hidden = state.agentQuery === "";
+  const answer = state.agentQuery === "margin"
+    ? tr(quarter+" 毛利率為 "+margin+"，去年同季為 "+number(previous.gross_margin[index],1)+"%。",quarter+" gross margin was "+margin+" versus "+number(previous.gross_margin[index],1)+"% a year earlier.")
+    : tr(quarter+" 營收較去年同季增加 "+number(change,1)+"%。",quarter+" revenue increased "+number(change,1)+"% year over year.");
+  setText(ui("agent-response"),state.agentQuery ? answer : "");
+}
+
+reportSelector.addEventListener("change",event => {
+  state.agentQuarter = Number(event.target.value);
+  state.agentQuery = "";
+  renderAgentReport();
+});
+for (const button of all("[data-agent-query]")) {
+  button.addEventListener("click",() => {
+    state.agentQuery = button.dataset.agentQuery;
+    renderAgentReport();
+  });
+}
+
+function updateInteractiveLabels() {
+  state.lang = document.documentElement.lang === "en" ? "en" : "zh";
+  ui("disclosure-tools").setAttribute("aria-label",tr("展開或收合全站面板","Expand or collapse panels across the site"));
+  ui("company").placeholder = tr("例如：台積電","e.g. TSMC");
+  ui("title-preview").placeholder = tr("填寫組別與公司名稱","Enter your group and company name");
+  ui("title-preview").setAttribute("aria-label",tr("完整 Moodle 貼文標題","Complete Moodle post title"));
+  updateTitle();
+  updateOptions();
+  renderFinance();
+  renderBmc();
+  renderAgentReport();
+}
+
+for (const [button,panels] of [[ui("toggle-self-checks"),checkPanels],[ui("toggle-worked-examples"),workedExamples]]) {
+  const expand = button.querySelector("[data-expand]");
+  const collapse = button.querySelector("[data-collapse]");
+  const sync = () => {
+    const expanded = panels.every(panel => panel.open);
+    button.setAttribute("aria-expanded",String(expanded));
+    expand.hidden = expanded;
+    collapse.hidden = !expanded;
+  };
+  for (const [index,panel] of panels.entries()) {
+    panel.id ||= button.id + "-panel-" + (index + 1);
+    panel.addEventListener("toggle",sync);
+  }
+  button.setAttribute("aria-controls",panels.map(panel => panel.id).join(" "));
+  button.addEventListener("click",() => {
+    const open = !panels.every(panel => panel.open);
+    for (const panel of panels) panel.open = open;
+    sync();
+  });
+  sync();
+}
+
+for (const panel of workedExamples) {
+  panel.addEventListener("toggle",() => {
+    if (panel.open && panel.contains(ui("finance-chart"))) requestAnimationFrame(drawChart);
+  });
+}
+
+const pages = [...document.querySelectorAll(".chapter")];
+const navLinks = [...document.querySelectorAll("[data-chapter]")];
+const language = document.getElementById("language");
+const cover = document.getElementById("cover");
+const nav = document.getElementById("page-nav");
+
+function updatePageLink(id, index, previous) {
+  const link = document.getElementById(id);
+  const page = pages[index];
+  link.hidden = !page;
+  if (!page) return;
+  const label = navLinks[index].querySelector("[lang='" + document.documentElement.lang + "']").textContent;
+  link.href = "#" + page.id;
+  link.textContent = previous ? "← " + label : label + " →";
+}
+
+const exportForm = ui("review-export-form");
+const exportStatus = ui("review-export-status");
+let exportFocus = null;
+
+function openReviewExport() {
+  const {group,company} = groupIdentity();
+  if (!group || !company) {
+    review.open = false;
+    ui("moodle-title").querySelector(".tool-note").open = true;
+    ui("export-identity-notice").hidden = false;
+    ui("export-return").hidden = false;
+    exportFocus = ui(group ? "company" : "group");
+    if (location.hash === "#moodle-title") renderChapter(true);
+    else location.hash = "moodle-title";
+    return;
+  }
+  ui("export-identity-notice").hidden = true;
+  ui("export-return").hidden = true;
+  review.open = true;
+  exportForm.hidden = false;
+  ui("review-export").setAttribute("aria-expanded","true");
+  ui("review-url").focus();
+}
+
+const svgChecklist = {
+  "live-url":["正式 GitHub Pages 網址可開啟","Live GitHub Pages URL opens"],
+  "post-title":["Moodle 標題已核對","Moodle title checked"],
+  "member-intros":["全組成員與一分鐘自介影片","All members and one-minute introductions"],
+  "summary-bmc":["完整的執行摘要及商業模式圖","Executive summary and BMC included"],
+  "tp-da":["TP-DA 新聞分析和季度趨勢","TP-DA news analysis and quarterly trends"],
+  "tp-bi":["TP-BI 財務 KPI、收益流（收入來源）、成本結構","TP-BI KPIs, revenue streams and cost structure"],
+  "insights-conclusion":["商業洞察、結論與附錄","Business insights, conclusion and appendices"],
+  "video-playback":["正式網站能播放動畫影片","Animated video plays at the live URL"],
+  "video-duration":["含片頭片尾為 1:55–2:05","Runtime including credits is 1:55–2:05"],
+  "video-language":["英文旁白、中英字幕","English narration with Chinese and English subtitles"],
+  "interface-features":["雙語、明暗、語音、互動與名詞解釋","Languages, themes, audio, interaction and glossary"],
+  "mobile-navigation":["選單、回首頁與手機操作正常","Menu, home navigation and mobile site work"],
+  "footer":["頁尾依語言顯示指導教授","Footer shows the instructor in the site language"],
+  "voice-presets":["英文和繁體中文的預設語音正確","English and Mandarin voice presets are correct"],
+  "media-errors":["圖片與影片可正常使用","Images and videos work"],
+  "agent-live":["可自行執行 AI Agent 並查看回覆","Users can trigger the AI Agent and see a response"],
+  "agent-schedule":["已說明 Agent 執行頻率","Agent run frequency is documented"],
+  "agent-archive":["過往報告有執行日期及涵蓋期間","Archived reports show run dates and periods"],
+  "collaboration":["作品已說明組員如何協作與整合","Team collaboration and integration explained"],
+  "citations-and-disclosure":["AI 使用、引用與版權來源可追溯","AI use, citations and copyright are traceable"],
+  "free-keys":["已核對 API 金鑰為免費方案","Free API keys verified"],
+  "public-files":["已檢查 AI 揭露與金鑰公開範圍","AI disclosure and API key exposure checked"]
+};
+
+function svgCheckLabel(item) {
+  return loc(svgChecklist[item.id]);
+}
+
+function buildReviewSvg(identity,url,groups,now) {
+  const svg = ui("review-svg-template").content.firstElementChild.cloneNode(true);
+  const byId = id => svg.querySelector("#" + id);
+  const ns = "http://www.w3.org/2000/svg";
+  const cleanText = value => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,"");
+  function make(tag,attrs,text) {
+    const node = document.createElementNS(ns,tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if (text !== undefined) node.textContent = cleanText(text);
+    return node;
+  }
+  const context = document.createElement("canvas").getContext("2d");
+  function wrap(text,width,font,maxLines=Infinity) {
+    context.font = font;
+    const lines = [];
+    let line = "";
+    for (const char of cleanText(text)) {
+      if (line && context.measureText(line+char).width > width) {
+        lines.push(line);
+        line = "";
+      }
+      if (line || char !== " ") line += char;
+    }
+    if (line) lines.push(line);
+    if (lines.length <= maxLines) return lines;
+    const last = lines[maxLines-1];
+    lines[maxLines-1] = last.slice(0,-2) + "…";
+    return lines.slice(0,maxLines);
+  }
+  const sans = '"Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", sans-serif';
+  const font = size => size + "px " + sans;
+  const addLines = (target,lines,x,y,leading) => {
+    for (const [i,line] of lines.entries()) target.append(make("tspan",{x,y:y+i*leading},line));
+  };
+  const {total,remaining} = reviewCounts(groups);
+  const done = total - remaining;
+  const displayedUrl = url.href;
+  const identityLine = identity.group + "　" + identity.company;
+  const identityRows = wrap(identityLine,442,"900 "+font(25),4);
+  const urlRows = wrap(displayedUrl,442,'15px Consolas, monospace',3);
+  const identityExtra = Math.max(0,identityRows.length-1)*25;
+  const extra = identityExtra + Math.max(0,urlRows.length-1)*19;
+  const dateText = new Intl.DateTimeFormat(document.documentElement.lang,{
+    timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+  }).format(now);
+  svg.setAttribute("xml:lang",document.documentElement.lang);
+  const labels = {
+    "svg-title":tr("BNA 期末專題自我檢核紀錄","BNA TP Final Self-check Record"),
+    "svg-desc":identityLine + " | " + displayedUrl + " | " + done + " / " + total,
+    "svg-tag":tr("檢核紀錄","SELF-CHECK"),
+    "svg-kicker":tr("期末專題 · TP FINAL","TERM PROJECT · TP FINAL"),
+    "svg-headline":tr("自我檢核紀錄","Self-check Record"),
+    "svg-byline":tr("小組自行填報","Reported by the project group"),
+    "svg-identity-label":tr("組別／公司名稱","GROUP / COMPANY NAME"),
+    "svg-url-label":tr("正式作品網址","LIVE PROJECT URL"),
+    "svg-timestamp":tr("匯出時間　","Exported ") + dateText + tr("（台灣時間）"," (Taiwan time)"),
+    "svg-total-label":tr("檢核完成","CHECKS COMPLETE"),
+    "svg-total":"/ " + total,
+    "svg-done":String(done),
+    "svg-status":remaining
+      ? tr("還有 "+remaining+" 項未完成",remaining+" remaining")
+      : tr("適用項目全數完成","All applicable items checked"),
+    "svg-details":tr("檢核明細","Checklist details"),
+    "svg-footnote":tr("本紀錄反映匯出時的小組自我檢核狀態。","This records the group’s self-check selections at the time of export.")
+  };
+  for (const [id,value] of Object.entries(labels)) byId(id).textContent = cleanText(value);
+  byId("svg-card").setAttribute("height",151+extra);
+  byId("svg-card-right").setAttribute("height",151+extra);
+  byId("svg-card-rule").setAttribute("d","M534 268V"+(419+extra));
+  addLines(byId("svg-identity"),identityRows,70,324,25);
+  byId("svg-url-label").setAttribute("y",354+identityExtra);
+  byId("svg-url-link").setAttribute("href",displayedUrl);
+  addLines(byId("svg-url"),urlRows,70,379+identityExtra,19);
+  byId("svg-timestamp").setAttribute("y",402+extra);
+  byId("svg-bar").setAttribute("width",total ? 214*done/total : 0);
+  byId("svg-details").setAttribute("y",474+extra);
+  byId("svg-column-rule").setAttribute("d","M420 "+(499+extra)+"V1050");
+
+  const columns = [groups.slice(0,4),groups.slice(4)];
+  for (const [column,colGroups] of columns.entries()) {
+    const prepared = colGroups.map(group => ({
+      title:group.id === "moodle-title" ? tr("交件","Submission") : group.title,
+      entries:group.items.map(item => ({...item,lines:wrap(svgCheckLabel(item),315,font(14))}))
+    }));
+    const space = prepared.reduce((sum,group) => sum+56+
+      group.entries.reduce((height,item) => height+28+Math.max(0,item.lines.length-1)*15,0),0);
+    const scale = Math.min(1, (1050 - 500 - extra)/Math.max(1,space));
+    const holder = byId(column ? "svg-right" : "svg-left");
+    holder.setAttribute("transform","translate("+(column ? 444 : 52)+","+(500+extra)+") scale(1,"+scale+")");
+    let y=0;
+    let groupIndex = column ? 3 : 0;
+    for (const group of prepared) {
+      groupIndex += 1;
+      const section=make("g",{transform:"translate(0,"+y+")"});
+      section.append(
+        make("path",{d:"M0 0H344",stroke:"#0A0A0A","stroke-width":"3",fill:"none"}),
+        make("rect",{x:0,y:8,width:28,height:22,fill:"#0A0A0A"}),
+        make("text",{x:14,y:23,"text-anchor":"middle",class:"mono white","font-size":"12","font-weight":"700"},String(groupIndex).padStart(2,"0")),
+        make("text",{x:36,y:25,class:"section-title"},group.title)
+      );
+      let rowY=42;
+      for (const item of group.entries) {
+        const row=make("g",{transform:"translate(0,"+rowY+")"});
+        const text=make("text",{class:"item"});
+        addLines(text,item.lines,25,13,15);
+        row.append(make("use",{href:item.done?"#checked":"#unchecked"}),text);
+        section.append(row);
+        rowY+=28+Math.max(0,item.lines.length-1)*15;
+      }
+      holder.append(section);
+      y+=rowY+14;
+    }
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+}
+
+ui("review-export").addEventListener("click",openReviewExport);
+ui("export-return").addEventListener("click",openReviewExport);
+ui("review-url").addEventListener("input",() => {
+  ui("review-url").removeAttribute("aria-invalid");
+  exportStatus.textContent = "";
+});
+exportForm.addEventListener("submit",event => {
+  event.preventDefault();
+  const identity = groupIdentity();
+  if (!identity.group || !identity.company) {
+    openReviewExport();
+    return;
+  }
+  const field = ui("review-url");
+  let projectUrl;
+  try { projectUrl = new URL(field.value.trim()); } catch {}
+  if (!projectUrl || !["http:","https:"].includes(projectUrl.protocol) || projectUrl.username || projectUrl.password) {
+    field.setAttribute("aria-invalid","true");
+    exportStatus.textContent = tr("請輸入完整的作品網址，例如 https://小組.github.io/專題/。","Enter the full project URL, including https://.");
+    field.focus();
+    return;
+  }
+  const content = buildReviewSvg(identity,projectUrl,collectReview(),new Date());
+  const objectUrl = URL.createObjectURL(new Blob([content],{type:"image/svg+xml;charset=utf-8"}));
+  const download = document.createElement("a");
+  download.href = objectUrl;
+  download.download = "NCNU_1151_BNA-EMI_"+identity.group+tr("_自我檢核紀錄.svg","_Self-check.svg");
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
+  exportStatus.textContent = tr("已產生 SVG。可留存為小組自我檢核紀錄。","SVG generated. Keep it as your group’s self-check record.");
+});
+
+function renderChapter(moveFocus = false) {
+  const target = document.getElementById(location.hash.slice(1));
+  const current = target?.closest(".chapter") || pages[0];
+  const index = pages.indexOf(current);
+  for (const page of pages) page.hidden = page !== current;
+  for (const link of navLinks) {
+    if (link.dataset.chapter === current.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  cover.hidden = index !== 0;
+  document.getElementById("page-counter").textContent = (index + 1) + " / " + pages.length;
+  updatePageLink("prev", index - 1, true);
+  updatePageLink("next", index + 1, false);
+  const destination = (target && target !== current ? target : current).querySelector("h2, h3");
+  const requestedField = target?.id === "moodle-title" ? exportFocus : null;
+  exportFocus = null;
+  if (moveFocus) (requestedField || destination)?.focus({preventScroll:true});
+  if (moveFocus || (target && target !== current)) {
+    requestAnimationFrame(() => {
+      if (target && target !== current) target.scrollIntoView({block:"start"});
+      else window.scrollTo(0, 0);
+    });
+  }
+}
+
+language.addEventListener("click", () => {
+  const english = document.documentElement.lang !== "en";
+  document.documentElement.lang = english ? "en" : "zh-Hant";
+  language.textContent = english ? "繁中" : "EN";
+  language.setAttribute("aria-label", english ? "切換成繁體中文" : "Switch to English");
+  document.querySelector(".chapter-nav").setAttribute("aria-label", english ? "Chapters" : "章節目錄");
+  nav.setAttribute("aria-label", english ? "Previous and next chapters" : "翻章節");
+  updateInteractiveLabels();
+  renderReviewProgress();
+  renderChapter();
+});
+window.addEventListener("hashchange", () => renderChapter(true));
+updateInteractiveLabels();
+language.hidden = false;
+nav.hidden = false;
+ui("disclosure-tools").hidden = false;
+renderChapter();
+</script>
+</body>
+</html>
