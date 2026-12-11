@@ -397,6 +397,13 @@ body { background: var(--raised); }
 .interactive table { width: 100%; border-collapse: collapse; text-align: start; font-size: 14px; }
 .interactive td, .interactive th { text-align: start; border-block-end: 1px solid var(--raised); padding: 6px 5px; }
 .interactive .fold { border: 1px solid var(--medium); padding: 0 8px 4px; }
+#deployment .rule-copy > h4 { margin: 16px 0 6px; }
+#deployment .rule-copy > p, .agent-track-notes { margin-top: 14px; }
+.agent-step { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--medium); min-width: 0; }
+.agent-archive > summary { cursor: pointer; font-weight: 700; }
+.agent-archive-body { display: grid; gap: 8px; margin-top: 8px; }
+.agent-report-dates { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 2px 10px; margin: 8px 0; font-size: 13px; }
+.agent-report-dates dd { margin: 0; overflow-wrap: anywhere; }
 .storage-note { margin: 8px 0; font-size: 14px; }
 @media (max-width: 480px) {
   .interactive { gap: 8px; padding: 6px; }
@@ -614,32 +621,56 @@ body { background: var(--raised); }
 <li><span lang="zh-Hant">依資料來源及專題需求說明排程頻率。保存並顯示<strong>每次排程產生的報告</strong>，標明執行日期與涵蓋期間。新報告不得覆蓋舊報告。</span><span lang="en">State how often your AI Agent runs. Choose a schedule that fits your data sources and project. Keep and display <strong>every scheduled report</strong> with its run date and reporting period. Preserve earlier reports when new reports are generated.</span></li>
 <li><span lang="zh-Hant">使用者自行執行 Agent 時，應顯示本次回覆。這類回覆無須保存為共用報告。</span><span lang="en">Show the response when a user triggers the Agent. Saving these on-demand interactions as shared reports is optional.</span></li>
 </ul>
+<p><span lang="zh-Hant">依小組在 PRD 設定的商業問題，讓<strong>公司分析 Agent</strong>使用所選公司的新聞、財報或其他已核對的資料，回傳有根據的分析。例如比較某季的營收和毛利率，並解釋這些變化對公司的商業模式有什麼意義。</span><span lang="en">The <strong>company analysis Agent</strong> uses verified data such as news and financial statements to answer the business questions your group defined in its PRD. For example, compare revenue and gross margin for a quarter and explain what the changes mean for the company’s business model.</span></p>
+<h4><span lang="zh-Hant">在自己的正式網站驗收</span><span lang="en">Test your live project</span></h4>
+<ol class="rule-list">
+<li><span lang="zh-Hant"><strong>觸發 Agent。</strong> 用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en"><strong>Run the Agent.</strong> Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></li>
+<li><span lang="zh-Hant"><strong>查看本次回覆。</strong> 確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en"><strong>Read the response.</strong> Check that it uses your group’s data and answers the question you selected.</span></li>
+<li><span lang="zh-Hant"><strong>回查排程報告。</strong> 打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en"><strong>Review earlier scheduled reports.</strong> Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></li>
+</ol>
 </div>
 <div class="rule-tools">
-<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">排程報告與 Agent 問答</span><span lang="en">Scheduled reports and on-demand responses</span></summary>
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">操作 Agent 驗收流程</span><span lang="en">Try the Agent verification flow</span></summary>
 <div class="interactive stage-main" id="demo-agent">
-<h4><span lang="zh-Hant">台積電季報觀察｜Agent 示意</span><span lang="en">TSMC quarterly watch · Agent example</span></h4>
-<p class="small muted"><span lang="zh-Hant">示範排程為每季財報公告後執行。下方以公開財報資料呈現預先準備的報告與回應。</span><span lang="en">This demo illustrates a schedule that runs after each quarterly earnings release. It uses prepared reports and responses based on published financial results.</span></p>
-<label class="control" for="agent-period"><span lang="zh-Hant">過往報告</span><span lang="en">Report archive</span><select id="agent-period"></select></label>
-<div class="source-card">
-  <span class="evidence-label"><span lang="zh-Hant">排程報告</span><span lang="en">Scheduled report</span></span>
-  <h4 id="agent-report-title"></h4>
-  <p class="small" id="agent-report-time"></p>
-  <p id="agent-report-text"></p>
-  <a id="agent-report-source" target="_blank" rel="noopener noreferrer"></a>
-</div>
-<p class="demo-question"><span lang="zh-Hant">向 Agent 提問</span><span lang="en">Ask the Agent</span></p>
+<p class="small muted"><span lang="zh-Hant">台積電季報示範使用預先準備的公開財報資料。示範排程設為每季財報公告後執行。</span><span lang="en">This TSMC walkthrough uses prepared data from public earnings releases. The example schedule runs after each quarterly earnings release.</span></p>
+
+<div class="agent-step">
+<h4><span lang="zh-Hant">1. 觸發 Agent</span><span lang="en">1. Run the Agent</span></h4>
+<label for="agent-request-period"><span lang="zh-Hant">選擇分析季度</span><span lang="en">Quarter to analyze</span><select id="agent-request-period"></select></label>
 <div class="segment">
-  <button type="button" data-agent-query="revenue"><span lang="zh-Hant">問營收變化</span><span lang="en">Ask about revenue</span></button>
-  <button type="button" data-agent-query="margin"><span lang="zh-Hant">問毛利率</span><span lang="en">Ask about margin</span></button>
+<button type="button" data-agent-query="revenue" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">分析營收變化</span><span lang="en">Analyze revenue changes</span></button><button type="button" data-agent-query="margin" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">分析毛利率</span><span lang="en">Analyze gross margin</span></button>
 </div>
-<div class="label-box" id="agent-response-box" hidden><p class="small"><span lang="zh-Hant">本次回覆</span><span lang="en">On-demand response</span></p><p id="agent-response" role="status"></p></div>
-<p class="small muted"><span lang="zh-Hant">切換期間可以查看之前的報告。向 Agent 提問後，回覆會顯示在下方，過往報告仍可分開查閱。</span><span lang="en">Switch periods to revisit earlier reports. On-demand answers appear separately from the report archive.</span></p>
-</div></details>
+
+</div>
+<div class="agent-step">
+<h4><span lang="zh-Hant">2. 查看本次回覆</span><span lang="en">2. Read the response</span></h4>
+<div class="label-box">
+<p id="agent-response" role="status"></p>
+<a id="agent-response-source" target="_blank" rel="noopener noreferrer" hidden></a>
+</div>
+</div>
+<details class="agent-step agent-archive">
+<summary><span lang="zh-Hant">3. 回查歷次排程報告</span><span lang="en">3. Review scheduled reports</span></summary>
+<div class="agent-archive-body">
+<p class="small muted"><span lang="zh-Hant">選一份較早的報告，找出執行日期與分析涵蓋期間，再切回較新的報告。</span><span lang="en">Select an earlier report, find its run date and reporting period, then switch back to a newer report.</span></p>
+<label for="agent-period"><span lang="zh-Hant">排程報告期間</span><span lang="en">Scheduled report period</span><select id="agent-period"></select></label>
+<div class="source-card" aria-live="polite">
+<h4 id="agent-report-title"></h4>
+<dl class="agent-report-dates">
+<dt><span lang="zh-Hant">執行日期（示範）</span><span lang="en">Run date (example)</span></dt><dd><time id="agent-run-date"></time></dd>
+<dt><span lang="zh-Hant">涵蓋期間</span><span lang="en">Reporting period</span></dt><dd id="agent-coverage"></dd>
+</dl>
+<p id="agent-report-text"></p>
+<a id="agent-report-source" target="_blank" rel="noopener noreferrer"></a>
+</div>
+</div>
+</details>
+</div>
+</details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
-<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">從正式 GitHub Pages 網址可以觸發 AI Agent，並看到它的回應。</span><span lang="en">Users can trigger the AI Agent and see its response from the live GitHub Pages site.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認回覆能用本組資料回答選定的專題問題。</span><span lang="en">I ran the Agent on the live site and checked that its response used our data to answer the selected project question.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
-<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">可以查看每期排程報告，並標明執行日期與涵蓋期間。</span><span lang="en">Every scheduled report remains accessible and shows its run date and reporting period.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">我已回查舊報告，確認新舊報告都能開啟，並標明執行日期與涵蓋期間。</span><span lang="en">I opened an earlier report and confirmed that both earlier and newer reports are available with run dates and reporting periods.</span></span></label></li>
 </ul></div></details>
 </div>
 </section>
@@ -776,7 +807,7 @@ body { background: var(--raised); }
 "use strict";
 const ui = id => document.getElementById(id);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const state = {lang:"zh",metric:"revenue",quarter:3,mode:"line",bmc:0,agentQuarter:3,agentQuery:"",copy:""};
+const state = {lang:"zh",metric:"revenue",quarter:3,mode:"line",bmc:0,agentQuarter:3,agentRequestPeriod:3,agentQuery:"",copy:""};
 const storageKey = "bna-1151-voicebox-checks-v1";
 const checkboxes = all("[data-check]");
 const checksById = new Map(checkboxes.map(input => [input.dataset.check,input]));
@@ -1161,47 +1192,65 @@ function renderBmc(){
   setText(a,loc(item.sourceLabel)+" ↗");
 }
 
-const reportSelector = ui("agent-period");
-for (const [index,{label}] of evidence.quarters.entries()) {
-  if (index < 2) continue;
-  reportSelector.add(new Option("2025 "+label,String(index)));
+for (const id of ["agent-request-period","agent-period"]) {
+  for (const [index,period] of evidence.quarters.entries()) {
+    ui(id).add(new Option("2025 " + period.label,String(index)),0);
+  }
+  ui(id).value = "3";
 }
-reportSelector.value = String(state.agentQuarter);
 
 function renderAgentReport() {
   const index = state.agentQuarter;
   const period = evidence.quarters[index];
   const recent = evidence.series[0];
-  const previous = evidence.series[1];
-  const change = (recent.revenue[index] / previous.revenue[index] - 1) * 100;
+  const quarter = "2025 " + period.label;
   const revenue = number(recent.revenue[index],0);
-  const margin = number(recent.gross_margin[index],1)+"%";
-  const quarter = "2025 "+period.label;
-  setText(ui("agent-report-title"),tr("台積電｜"+quarter,"TSMC · "+quarter));
-  setText(ui("agent-report-time"),tr("示範執行日 "+period.runDate+" · 涵蓋 "+quarter,"Example run "+period.runDate+" · Covers "+quarter));
-  setText(ui("agent-report-text"),tr(
-    "本期合併營收 "+revenue+" 百萬元，毛利率 "+margin+"。",
-    "Consolidated revenue was NT$"+revenue+" million and gross margin was "+margin+"."
-  ));
-  const source = ui("agent-report-source");
-  source.href = period.source;
-  setText(source,tr("查看台積電原始新聞稿 ↗","View TSMC’s earnings release ↗"));
-  ui("agent-response-box").hidden = state.agentQuery === "";
-  const answer = state.agentQuery === "margin"
-    ? tr(quarter+" 毛利率為 "+margin+"，去年同季為 "+number(previous.gross_margin[index],1)+"%。",quarter+" gross margin was "+margin+" versus "+number(previous.gross_margin[index],1)+"% a year earlier.")
-    : tr(quarter+" 營收較去年同季增加 "+number(change,1)+"%。",quarter+" revenue increased "+number(change,1)+"% year over year.");
-  setText(ui("agent-response"),state.agentQuery ? answer : "");
+  const margin = number(recent.gross_margin[index],1) + "%";
+  setText(ui("agent-report-title"),tr("台積電季報｜" + quarter,"TSMC quarterly report · " + quarter));
+  ui("agent-run-date").dateTime = period.runDate;
+  setText(ui("agent-run-date"),period.runDate);
+  setText(ui("agent-coverage"),quarter);
+  setText(ui("agent-report-text"),tr("本期合併營收 " + revenue + " 百萬元，毛利率 " + margin + "。",
+    "Consolidated revenue was NT$" + revenue + " million and gross margin was " + margin + "."));
+  ui("agent-report-source").href = period.source;
+  setText(ui("agent-report-source"),tr("查看當期財報新聞稿 ↗","View this quarter’s earnings release ↗"));
 }
 
-reportSelector.addEventListener("change",event => {
-  state.agentQuarter = Number(event.target.value);
+function renderAgentResponse() {
+  const index = state.agentRequestPeriod;
+  const period = evidence.quarters[index];
+  const recent = evidence.series[0];
+  const previous = evidence.series[1];
+  const quarter = "2025 " + period.label;
+  const revenue = number(recent.revenue[index],0);
+  const margin = number(recent.gross_margin[index],1) + "%";
+  const change = number((recent.revenue[index] / previous.revenue[index] - 1) * 100,1);
+  const reply = state.agentQuery === "margin"
+    ? tr(quarter + " 毛利率為 " + margin + "，去年同季為 " + number(previous.gross_margin[index],1) + "%。可再核對產品組合或成本資料，解釋毛利率變化。",quarter + " gross margin was " + margin + " versus " + number(previous.gross_margin[index],1) + "% a year earlier. Check product mix or cost data to explain the change.")
+    : tr(quarter + " 營收為 " + revenue + " 百萬元，年增 " + change + "%。可搭配同季的毛利率，分別觀察收入成長與獲利表現。",quarter + " revenue was NT$" + revenue + " million, up " + change + "% year over year. Compare it with gross margin in the same quarter to assess revenue growth and profitability.");
+  setText(ui("agent-response"),state.agentQuery ? reply : tr("先選季度，再按上方的分析按鈕。","Select a quarter and run one of the analyses above."));
+  const link = ui("agent-response-source");
+  link.hidden = !state.agentQuery;
+  link.href = period.source;
+  setText(link,tr("核對本次使用的財報 ↗","Check the earnings release used for this response ↗"));
+  for (const button of all("[data-agent-query]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.agentQuery === state.agentQuery));
+  }
+}
+
+ui("agent-request-period").addEventListener("change",event => {
+  state.agentRequestPeriod = Number(event.target.value);
   state.agentQuery = "";
+  renderAgentResponse();
+});
+ui("agent-period").addEventListener("change",event => {
+  state.agentQuarter = Number(event.target.value);
   renderAgentReport();
 });
 for (const button of all("[data-agent-query]")) {
   button.addEventListener("click",() => {
     state.agentQuery = button.dataset.agentQuery;
-    renderAgentReport();
+    renderAgentResponse();
   });
 }
 
@@ -1216,6 +1265,7 @@ function updateInteractiveLabels() {
   renderFinance();
   renderBmc();
   renderAgentReport();
+  renderAgentResponse();
 }
 
 for (const [button,panels] of [[ui("toggle-self-checks"),checkPanels],[ui("toggle-worked-examples"),workedExamples]]) {
@@ -1302,9 +1352,9 @@ const svgChecklist = {
   "footer":"Footer shows the instructor in the site language",
   "voice-presets":"English and Mandarin voice presets are correct",
   "media-errors":"Images and videos work",
-  "agent-live":"Users can trigger the AI Agent and see a response",
+  "agent-live":"Live Agent answers a project question using group data",
   "agent-schedule":"Agent run frequency is documented",
-  "agent-archive":"Archived reports show run dates and periods",
+  "agent-archive":"Earlier and newer reports show run dates and periods",
   "collaboration":"Team collaboration and integration explained",
   "citations-and-disclosure":"AI use, citations and copyright are traceable",
   "free-keys":"Free API keys verified",

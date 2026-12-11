@@ -405,6 +405,13 @@ body { background: var(--raised); }
 .store-symbol.center { background: var(--black); border-color: var(--black); border-radius: 0; }
 .store-legend { display: flex; gap: 4px 14px; flex-wrap: wrap; color: var(--secondary); font-size: 12px; margin-bottom: 8px; }
 .store-legend > span { display: inline-flex; gap: 6px; align-items: center; }
+#deployment .rule-copy > h4 { margin: 16px 0 6px; }
+#deployment .rule-copy > p, .agent-track-notes { margin-top: 14px; }
+.agent-step { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--medium); min-width: 0; }
+.agent-archive > summary { cursor: pointer; font-weight: 700; }
+.agent-archive-body { display: grid; gap: 8px; margin-top: 8px; }
+.agent-report-dates { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 2px 10px; margin: 8px 0; font-size: 13px; }
+.agent-report-dates dd { margin: 0; overflow-wrap: anywhere; }
 .storage-note { margin: 8px 0; font-size: 14px; }
 @media (max-width: 480px) {
   .interactive { gap: 8px; padding: 6px; }
@@ -651,31 +658,62 @@ body { background: var(--raised); }
 <li><span lang="zh-Hant">正式網站上的 <strong>AI Agent 須可運作</strong>。依資料來源與專題需求設定排程，並說明執行頻率。</span><span lang="en">The <strong>AI Agent must work on the deployed site</strong>. Choose a schedule that fits your data and project, and state how often it runs.</span></li>
 <li><span lang="zh-Hant">保存並顯示<strong>每次排程的報告</strong>，標明執行日期與涵蓋期間，新增報告時保留舊報告。使用者也須能自行執行 Agent 並看到回覆。這類回覆可在當下顯示，無須保存為共用報告。</span><span lang="en">Keep and display <strong>every scheduled report</strong> with its run date and reporting period. Preserve earlier reports as new ones are added. Users must also be able to run the Agent and see its response. Saving these responses as shared reports is optional.</span></li>
 </ul>
+<ul class="rule-list agent-track-notes">
+<li><span lang="zh-Hant"><strong>Track 1｜連鎖門市</strong>。選一間門市或商圈，讓 Agent 用門市資料分析周邊競品分布或展店變化，說明對競爭的影響。</span><span lang="en"><strong>Track 1 · Store chains.</strong> Choose a store or area. Use store data to analyze nearby rivals or store openings and explain what the findings mean for competition.</span></li>
+<li><span lang="zh-Hant"><strong>Track 2｜平台策略</strong>。選一個平台或期間，讓 Agent 整理業者的競爭行動和對手回應，並用新聞、公告或平台指標支持策略解讀。</span><span lang="en"><strong>Track 2 · Platform strategy.</strong> Choose a platform or period. Analyze competitive moves and rival responses, using news, announcements or platform metrics to support the interpretation.</span></li>
+</ul>
+<h4><span lang="zh-Hant">在自己的正式網站驗收</span><span lang="en">Test your live project</span></h4>
+<ol class="rule-list">
+<li><span lang="zh-Hant"><strong>觸發 Agent。</strong> 用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en"><strong>Run the Agent.</strong> Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></li>
+<li><span lang="zh-Hant"><strong>查看本次回覆。</strong> 確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en"><strong>Read the response.</strong> Check that it uses your group’s data and answers the question you selected.</span></li>
+<li><span lang="zh-Hant"><strong>回查排程報告。</strong> 打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en"><strong>Review earlier scheduled reports.</strong> Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></li>
+</ol>
 </div>
 <div class="rule-tools">
-<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">排程報告與 Agent 問答</span><span lang="en">Scheduled reports and on-demand responses</span></summary>
+<details class="margin-note demo-note" data-demo><summary><span class="note-type"><span lang="zh-Hant">示範</span><span lang="en">Worked example</span></span><span lang="zh-Hant">操作 Agent 驗收流程</span><span lang="en">Try the Agent verification flow</span></summary>
 <div class="interactive stage-main" id="demo-agent">
-<h4><span lang="zh-Hant">門市競爭觀察（示意）</span><span lang="en">Store competition watch (example)</span></h4>
-<p class="small muted"><span lang="zh-Hant">這組示範用模擬門市資料做每月報告。切換月份可以查看舊報告，也可以用下方按鈕查目前選到的月份。</span><span lang="en">This demo uses simulated store data for monthly reports. Switch months to review the archive, then use the buttons to query the selected month.</span></p>
-<label class="control" for="agent-period"><span lang="zh-Hant">過往報告</span><span lang="en">Report archive</span><select id="agent-period"><option value="1">2026-11</option><option value="0">2026-10</option></select></label>
+<p class="small muted"><span lang="zh-Hant">這是用模擬資料做的每月報告示範。請選你們組別的 Track 練習。</span><span lang="en">This walkthrough uses simulated data with a monthly reporting schedule. Choose the track assigned to your group.</span></p>
+<div class="segment" role="group" aria-label="Track">
+<button type="button" data-agent-track="stores" aria-pressed="true">Track 1</button>
+<button type="button" data-agent-track="platforms" aria-pressed="false">Track 2</button>
+</div>
+<div class="agent-step">
+<h4><span lang="zh-Hant">1. 觸發 Agent</span><span lang="en">1. Run the Agent</span></h4>
+<label for="agent-request-period"><span lang="zh-Hant">選擇分析月份</span><span lang="en">Month to analyze</span><select id="agent-request-period"><option value="1">2026-11</option><option value="0">2026-10</option></select></label>
+<div class="segment" id="agent-store-questions">
+<button type="button" data-agent-query="count" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">分析周邊競品</span><span lang="en">Analyze nearby rivals</span></button><button type="button" data-agent-query="change" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">比較上月</span><span lang="en">Compare with last month</span></button>
+</div>
+<div class="segment" id="agent-platform-questions" hidden><button type="button" data-agent-query="action" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">分析平台行動</span><span lang="en">Analyze platform moves</span></button><button type="button" data-agent-query="response" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">分析對手回應</span><span lang="en">Analyze rival responses</span></button></div>
+</div>
+<div class="agent-step">
+<h4><span lang="zh-Hant">2. 查看本次回覆</span><span lang="en">2. Read the response</span></h4>
+<div class="label-box">
+<p id="agent-response" role="status"></p>
+
+</div>
+</div>
+<details class="agent-step agent-archive">
+<summary><span lang="zh-Hant">3. 回查歷次排程報告</span><span lang="en">3. Review scheduled reports</span></summary>
+<div class="agent-archive-body">
+<p class="small muted"><span lang="zh-Hant">選一份較早的報告，找出執行日期與分析涵蓋期間，再切回較新的報告。</span><span lang="en">Select an earlier report, find its run date and reporting period, then switch back to a newer report.</span></p>
+<label for="agent-period"><span lang="zh-Hant">排程報告期間</span><span lang="en">Scheduled report period</span><select id="agent-period"><option value="1">2026-11</option><option value="0">2026-10</option></select></label>
 <div class="source-card" aria-live="polite">
-<span class="evidence-label"><span lang="zh-Hant">排程報告</span><span lang="en">Scheduled report</span></span>
 <h4 id="agent-report-title"></h4>
-<p class="small" id="agent-report-time"></p>
+<dl class="agent-report-dates">
+<dt><span lang="zh-Hant">執行日期（示範）</span><span lang="en">Run date (example)</span></dt><dd><time id="agent-run-date"></time></dd>
+<dt><span lang="zh-Hant">涵蓋期間</span><span lang="en">Reporting period</span></dt><dd id="agent-coverage"></dd>
+</dl>
 <p id="agent-report-text"></p>
+
 </div>
-<p class="demo-question"><span lang="zh-Hant">向 Agent 提問</span><span lang="en">Ask the Agent</span></p>
-<div class="segment" role="group" aria-label="Agent questions">
-<button type="button" data-agent-query="count" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">問競品店數</span><span lang="en">Ask about rival store counts</span></button>
-<button type="button" data-agent-query="change" aria-controls="agent-response-box" aria-pressed="false"><span lang="zh-Hant">問與上月差多少</span><span lang="en">Ask about the monthly change</span></button>
 </div>
-<div class="label-box" id="agent-response-box" hidden><p class="small"><span lang="zh-Hant">本次回覆</span><span lang="en">On-demand response</span></p><p id="agent-response" role="status"></p></div>
+</details>
 </div>
 </details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
-<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">從正式網站可以自行執行 AI Agent，並查看回覆。</span><span lang="en">Users can run the AI Agent and view its response on the live site.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認回覆能用本組資料回答選定的專題問題。</span><span lang="en">I ran the Agent on the live site and checked that its response used our data to answer the selected project question.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
-<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">可以查看每期排程報告。各份報告標明執行日期與涵蓋期間。</span><span lang="en">Every scheduled report remains accessible and shows its run date and reporting period.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">我已回查舊報告，確認新舊報告都能開啟，並標明執行日期與涵蓋期間。</span><span lang="en">I opened an earlier report and confirmed that both earlier and newer reports are available with run dates and reporting periods.</span></span></label></li>
 </ul></div></details>
 </div>
 </section>
@@ -827,7 +865,7 @@ body { background: var(--raised); }
 "use strict";
 const ui = id => document.getElementById(id);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const state = {lang:"zh",track:"stores",radius:50,event:0,evidence:0,report:1,agentQuery:"",copy:""};
+const state = {lang:"zh",track:"stores",radius:50,event:0,evidence:0,report:1,agentRequestPeriod:1,agentTrack:"stores",agentQuery:"",copy:""};
 const storageKey = "cdps-1151-voicebox-checks-v1";
 const checkboxes = all("[data-check]");
 const checksById = new Map(checkboxes.map(input => [input.dataset.check,input]));
@@ -1128,31 +1166,72 @@ for (const button of all("[data-evidence-example]")) {
   });
 }
 
+const platformReports = [
+  {
+    action:["平台 A 於 10/05 推出會員免運，10/20 新增店家廣告版位。兩者分別面向消費者和合作店家。","Platform A launched free delivery for members on Oct. 5 and introduced merchant ads on Oct. 20. The moves target consumers and merchants, respectively."],
+    response:["平台 B 在 10/12 調降免運門檻，與平台 A 的會員免運公告相隔七天。可比對兩家的資格和適用範圍，再判斷兩起事件的關聯。","Platform B lowered its free-delivery threshold on Oct. 12, seven days after A’s announcement. Compare the eligibility and scope of both offers before assessing their relationship."],
+    summary:["本月記錄會員免運、免運門檻調整及店家廣告版位三起事件。可分開觀察平台吸引消費者與合作店家的做法。","The report records free delivery for members, a lower free-delivery threshold and a new merchant ad option. Compare how the moves target consumers and merchants."]
+  },
+  {
+    action:["平台 A 在 11/03 將會員免運擴大到兩個地區。以服務區域切分資料，可以追蹤擴張後的優惠覆蓋範圍。","Platform A expanded member free delivery to two more areas on Nov. 3. Break the data down by service area to track the expanded coverage."],
+    response:["平台 B 在 11/10 發放新客券，距平台 A 擴大免運相隔七天。可查新客券適用地區，核對兩家活動是否觸及相同市場。","Platform B issued new-customer vouchers on Nov. 10, seven days after A expanded free delivery. Check the eligible areas to see whether the offers targeted the same markets."],
+    summary:["本月記錄會員免運的區域擴大及新客券兩起事件，可比較兩家各自著重既有會員或吸引新客的做法。","The report covers the geographic expansion of member free delivery and the launch of new-customer vouchers. Compare how the platforms targeted existing members and new customers."]
+  }
+];
+
 function renderAgentReport() {
-  const {period,runDate,rivals,priorRivals} = storeReports[state.report];
-  setText(ui("agent-report-title"),tr(period + " 門市競爭報告",period + " store competition report"));
-  setText(ui("agent-report-time"),tr("示範執行日 " + runDate + " · 涵蓋期間 " + period,
-    "Example run " + runDate + " · Reporting period " + period));
-  setText(ui("agent-report-text"),tr("以分析門市為中心，500 公尺內有 " + rivals + " 間競品門市。",
-    "There are " + rivals + " rival stores within 500 meters of the focal store."));
-  const response = state.agentQuery === "change"
-    ? tr("上月 " + priorRivals + " 間，本月 " + rivals + " 間，增加 " + (rivals - priorRivals) + " 間。",
-      "Rival stores increased from " + priorRivals + " last month to " + rivals + " this month.")
-    : tr(period + " 的競品門市數為 " + rivals + " 間。",period + " has " + rivals + " rival stores.");
-  ui("agent-response-box").hidden = !state.agentQuery;
-  setText(ui("agent-response"),state.agentQuery ? response : "");
+  const {period,runDate,rivals} = storeReports[state.report];
+  const platforms = state.agentTrack === "platforms";
+  const title = platforms ? tr("平台競爭報告","Platform competition report") : tr("門市競爭報告","Store competition report");
+  setText(ui("agent-report-title"),period + " " + title);
+  ui("agent-run-date").dateTime = runDate;
+  setText(ui("agent-run-date"),runDate);
+  setText(ui("agent-coverage"),period);
+  setText(ui("agent-report-text"),platforms ? loc(platformReports[state.report].summary) :
+    tr("以分析門市為中心，500 公尺內有 " + rivals + " 間競品門市。可用相同範圍比較不同月份。",
+      "There are " + rivals + " rival stores within 500 meters of the focal store. Use the same area to compare months."));
+}
+
+function renderAgentResponse() {
+  const {period,rivals,priorRivals} = storeReports[state.agentRequestPeriod];
+  let reply = tr("先選月份，再按上方的分析按鈕。","Select a month and run one of the analyses above.");
+  if (state.agentQuery && state.agentTrack === "platforms") {
+    reply = period + " · " + loc(platformReports[state.agentRequestPeriod][state.agentQuery]);
+  } else if (state.agentQuery === "change") {
+    reply = tr("在同一個 500 公尺範圍，競品由上月的 " + priorRivals + " 間增至本月的 " + rivals + " 間。可再看新店位置，判斷競爭集中在哪裡。",
+      "Within the same 500-meter radius, rival stores increased from " + priorRivals + " last month to " + rivals + ". Check the locations of the new stores to see where competition is concentrated.");
+  } else if (state.agentQuery === "count") {
+    reply = tr(period + " 的示意門市周邊 500 公尺內有 " + rivals + " 間競品門市。可用相同半徑比較其他門市的競爭密度。",
+      "In " + period + ", there were " + rivals + " rival stores within 500 meters. Use the same radius to compare competition around other stores.");
+  }
+  setText(ui("agent-response"),reply);
   setExampleSelection("[data-agent-query]","agentQuery",state.agentQuery);
 }
 
+for (const button of all("[data-agent-track]")) {
+  button.addEventListener("click",() => {
+    state.agentTrack = button.dataset.agentTrack;
+    state.agentQuery = "";
+    ui("agent-store-questions").hidden = state.agentTrack !== "stores";
+    ui("agent-platform-questions").hidden = state.agentTrack !== "platforms";
+    setExampleSelection("[data-agent-track]","agentTrack",state.agentTrack);
+    renderAgentResponse();
+    renderAgentReport();
+  });
+}
+ui("agent-request-period").addEventListener("change",event => {
+  state.agentRequestPeriod = Number(event.target.value);
+  state.agentQuery = "";
+  renderAgentResponse();
+});
 ui("agent-period").addEventListener("change",event => {
   state.report = Number(event.target.value);
-  state.agentQuery = "";
   renderAgentReport();
 });
 for (const button of all("[data-agent-query]")) {
   button.addEventListener("click",() => {
     state.agentQuery = button.dataset.agentQuery;
-    renderAgentReport();
+    renderAgentResponse();
   });
 }
 
@@ -1166,6 +1245,7 @@ function updateInteractiveLabels() {
   renderTrackExample();
   renderEvidenceExample();
   renderAgentReport();
+  renderAgentResponse();
 }
 
 for (const [button,panels] of [[ui("toggle-self-checks"),checkPanels],[ui("toggle-worked-examples"),workedExamples]]) {
@@ -1247,9 +1327,9 @@ const svgChecklist = {
   "footer":"Both instructors named in the site language",
   "voice-presets":"English and Mandarin voice presets are correct",
   "media-errors":"Images and videos work",
-  "agent-live":"Users can run the AI Agent and see a response",
+  "agent-live":"Live Agent answers a project question using group data",
   "agent-schedule":"Agent run frequency is documented",
-  "agent-archive":"Archived reports show run dates and periods",
+  "agent-archive":"Earlier and newer reports show run dates and periods",
   "collaboration":"Team collaboration and integration explained",
   "citations-and-disclosure":"AI use, citations and copyright are traceable",
   "free-keys":"Free API keys verified where applicable",
