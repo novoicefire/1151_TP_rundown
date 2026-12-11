@@ -70,6 +70,21 @@ code { font: 400 14px/1.6 var(--mono); overflow-wrap: anywhere; }
 .chapter-nav a:hover { background: var(--surface); color: var(--black); }
 .chapter-nav a[aria-current=page] { background: var(--black); color: var(--white); border-bottom-color: var(--red); }
 .chapter-nav a[aria-current=page] .folio { color: var(--tertiary); }
+.disclosure-tools {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-inline: var(--gutter); border-bottom: 1px solid var(--raised); background: var(--white);
+}
+.disclosure-tools button {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: baseline;
+  justify-content: space-between; gap: 2px 12px; min-height: 44px; min-width: 0;
+  padding: 7px 12px; border: 0; background: transparent; color: var(--black);
+  text-align: start; font-size: 13px; font-weight: 700; line-height: 1.35;
+}
+.disclosure-tools button + button { border-inline-start: 1px solid var(--raised); }
+.disclosure-tools .disclosure-action { color: var(--secondary); font-size: 12px; font-weight: 500; }
+@media (hover: hover) {
+  .disclosure-tools button:hover { background: var(--surface); }
+}
 .folio { font: 700 12px/1.5 var(--mono); letter-spacing: .04em; }
 main { padding-block: 48px 40px; }
 #cover { padding: 8px 0 40px; margin-bottom: 48px; border-bottom: 6px solid var(--black); }
@@ -112,7 +127,7 @@ main { padding-block: 48px 40px; }
 .muted { color: var(--secondary); font-size: 14px; }
 .timeline { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--black); }
 .timeline li {
-  display: grid; grid-template-columns: 96px 20px minmax(0, 1fr);
+  display: grid; grid-template-columns: 112px 20px minmax(0, 1fr);
   border-bottom: 1px solid var(--black);
 }
 .timeline li:last-child { border-bottom: 3px solid var(--black); }
@@ -123,6 +138,7 @@ main { padding-block: 48px 40px; }
   letter-spacing: -.03em; color: var(--black);
 }
 .timeline li:first-child .big-date { color: var(--red); }
+.timeline .range-end { display: block; margin-block-start: 8px; }
 .timeline .sub-time {
   display: block; margin-top: 6px;
   font: 700 11px/1.4 var(--mono); color: var(--secondary); overflow-wrap: anywhere;
@@ -178,12 +194,20 @@ blockquote {
 .margin-note summary:hover { background: var(--raised); }
 .margin-note[open] > summary { background: var(--black); color: var(--white); }
 .margin-note[open] > summary .note-type { color: var(--tertiary); }
+.margin-note[data-complete] > summary { background: #fef2f2; color: var(--black); }
+.margin-note[data-complete="true"] > summary { background: #ecfdf5; }
+.completion-label {
+  margin-inline-start: auto; font-size: 12px; font-weight: 700;
+  color: #991b1b; white-space: nowrap;
+}
+.margin-note[data-complete="true"] .completion-label { color: #166534; }
 summary::-webkit-details-marker { display: none; }
 .margin-note summary::after {
   content: ""; width: 8px; height: 8px; border-top: 2px solid; border-right: 2px solid;
   transform: rotate(45deg); margin-inline-start: auto; margin-inline-end: 4px;
 }
 .margin-note[open] summary::after { transform: rotate(135deg); }
+.margin-note[data-complete] summary::after { flex: none; margin-inline-start: 3px; }
 .note-type { flex-basis: 100%; text-transform: uppercase; color: var(--secondary); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; }
 .note-body { padding: 8px; border-top: 1px solid var(--raised); font-size: 14px; overflow-wrap: anywhere; }
 .checklist { list-style: none; margin: 0; padding: 0; }
@@ -287,6 +311,7 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
   .head-inner { min-height: 56px; }
   .chapter-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .chapter-nav a { min-height: 56px; padding: 8px 10px; gap: 2px; align-items: flex-start; justify-content: center; flex-direction: column; line-height: 1.25; font-size: 12px; }
+  .disclosure-tools button { flex-direction: column; align-items: flex-start; justify-content: center; padding-inline: 8px; }
   main { padding: 32px 0; }
   #cover { padding-bottom: 24px; margin-bottom: 32px; }
   h1 { font-size: 38px; }
@@ -301,7 +326,7 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
   #requirements .article { padding-block: 24px; row-gap: 8px; }
   #requirements .article h3 { margin-bottom: 0; }
   .rule-tools { grid-column: 1; padding-top: 4px; }
-  .timeline li { grid-template-columns: 78px 18px minmax(0, 1fr); }
+  .timeline li { grid-template-columns: 96px 18px minmax(0, 1fr); }
   .timeline .big-date { font-size: 24px; }
   .timeline .event-col { padding-inline-start: 8px; }
   #moodle-title { margin-top: 8px; }
@@ -312,7 +337,7 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
   .running-head { color: black; background: white; }
   .running-head .meta { color: #525252; }
   .running-head .head-inner, main, .doc-footer { width: 100%; }
-  .lang, .chapter-nav, .page-nav { display: none !important; }
+  .lang, .chapter-nav, .disclosure-tools, .page-nav { display: none !important; }
   .chapter[hidden], #cover[hidden] { display: block !important; }
   .chapter:not(:first-of-type) { break-before: page; }
   h2, h3 { break-after: avoid; }
@@ -325,15 +350,8 @@ body { background: var(--raised); }
 @media (max-width: 700px) { .doc { --gutter: 16px; } }
 .submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
 #requirements .article { column-gap: 24px; }
-#requirements .article:has(:is([data-demo],[data-team-form])[open]) :is(.rule-copy,.rule-tools) { grid-column: 1/-1; }
-#requirements .article:has(:is([data-demo],[data-team-form])[open]) .rule-tools { margin-top: 12px; }
-.team-rows { display: grid; gap: 8px; }
-.team-row { min-inline-size: 0; margin: 0; padding: 8px; border: 1px solid var(--medium); display: grid; gap: 8px; }
-.team-row legend { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding-inline: 4px; }
-.team-row .names { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.team-row .remove-member { width: fit-content; justify-self: end; }
-.team-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 480px) { .team-row .names { grid-template-columns: minmax(0,1fr); } }
+#requirements .article:has([data-demo][open]) :is(.rule-copy,.rule-tools) { grid-column: 1/-1; }
+#requirements .article:has([data-demo][open]) .rule-tools { margin-top: 12px; }
 @media(max-width:700px) { .submission-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } }
 
 .interactive { display: grid; gap: 12px; padding: 8px; min-width: 0; }
@@ -419,7 +437,7 @@ body { background: var(--raised); }
   body, .doc { background: #fff; }
   .doc { width: 100%; border-inline: 0; }
   main { padding-block: 0 12px; }
-  .interactive, .storage-note, .review-bar, [data-demo], [data-team-form], .tool-note { display: none !important; }
+  .interactive, .storage-note, .review-bar, [data-demo], .tool-note { display: none !important; }
   .chapter-header { break-after: avoid; }
   body { font-size: 11pt; line-height: 1.55; }
   #requirements .article, .submission-grid { display: block; }
@@ -439,10 +457,22 @@ body { background: var(--raised); }
 <button type="button" class="lang" id="language" hidden aria-label="Switch to English">EN</button>
 </div></header>
 <nav class="chapter-nav" aria-label="章節目錄">
-<a href="#submission" data-chapter="submission"><span class="folio">01</span><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and timeline</span></a>
+<a href="#submission" data-chapter="submission"><span class="folio">01</span><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></a>
 <a href="#requirements" data-chapter="requirements"><span class="folio">02</span><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></a>
 <a href="#grading" data-chapter="grading"><span class="folio">03</span><span lang="zh-Hant">評分規準</span><span lang="en">Grading criteria</span></a>
 </nav>
+<div class="disclosure-tools" id="disclosure-tools" role="group" aria-label="展開或收合全站面板" hidden>
+<button type="button" id="toggle-self-checks" aria-expanded="false">
+  <span><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+<button type="button" id="toggle-worked-examples" aria-expanded="false">
+  <span><span lang="zh-Hant">參考示範</span><span lang="en">Worked examples</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+</div>
 <details id="review-progress" class="review-bar" hidden>
 <summary><span id="review-title"><span lang="zh-Hant">自我檢核進度</span><span lang="en">Checklist progress</span></span><progress id="review-meter" value="0" max="1" aria-labelledby="review-title"></progress><span class="review-count" id="review-count" role="status"></span></summary>
 <div class="review-panel">
@@ -466,11 +496,11 @@ body { background: var(--raised); }
 <h1><span lang="zh-Hant">期末專題競賽規則</span><span lang="en">TP Final Competition Rules</span></h1>
 <p class="cover-meta"><span lang="zh-Hant">互動學習網頁競賽 · 指導教授 駱世民 · 助教 ET Wang、Alex Yang</span><span lang="en">Interactive Learning Webpage Competition · Prof. Shihmin Lo · TAs ET Wang and Alex Yang</span></p>
 </div>
-<section class="chapter" id="submission" aria-labelledby="page-1"><header class="chapter-header"><span class="folio" aria-hidden="true">01</span><h2 id="page-1" tabindex="-1"><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and timeline</span></h2></header>
+<section class="chapter" id="submission" aria-labelledby="page-1"><header class="chapter-header"><span class="folio" aria-hidden="true">01</span><h2 id="page-1" tabindex="-1"><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></h2></header>
 
 <div class="submission-lead">
-<p><span lang="zh-Hant"><strong>12/16（三）23:59 前</strong>，請將正式部署的 <strong>GitHub Pages 網址</strong>及<strong>小組 PRD</strong>繳交至 <strong>Moodle 指定討論區</strong>。</span><span lang="en">By <strong>23:59 on Wednesday, Dec. 16</strong>, submit your live <strong>GitHub Pages URL</strong> and <strong>group PRD</strong> in the designated <strong>Moodle discussion forum</strong>.</span></p>
-<p class="muted"><span lang="zh-Hant">也可以從頁首的「自我檢核進度」匯出<strong>自我檢核紀錄（SVG）</strong>，附在同一篇 Moodle 貼文，跟正式作品網址與小組 PRD 一起交。</span><span lang="en">You can also export your <strong>self-check record (SVG)</strong> from the checklist progress panel at the top of the page and attach it to the same Moodle post as your live project URL and group PRD.</span></p>
+<p><span lang="zh-Hant">每組派一位代表，在 <strong>12/16（三）23:59 前</strong>到 </span><span lang="en">One representative per group must start a discussion by <strong>23:59 on Wednesday, Dec. 16</strong> in the </span><a href="https://moodle.ncnu.edu.tw/mod/forum/view.php?id=106520"><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span></a><span lang="zh-Hant">發一篇貼文。</span><span lang="en">.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>小組 PRD</strong>和<strong>自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出 SVG。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Both the <strong>group PRD</strong> and the <strong>self-check record (SVG)</strong> are required attachments to the same post. Export the SVG from the checklist progress panel at the top of this page.</span></p>
 </div>
 <div class="submission-grid">
 <section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="D A.a">
@@ -481,17 +511,20 @@ body { background: var(--raised); }
 <li>
   <div class="date-col"><time datetime="2026-12-16T23:59:00+08:00"><span class="big-date">12/16</span><span class="sub-time"><span lang="zh-Hant">週三 23:59</span><span lang="en">WED 23:59</span></span></time></div>
   <div class="axis" aria-hidden="true"><span class="node"></span></div>
-  <div class="event-col"><strong><span lang="zh-Hant">W15 繳交網址與小組 PRD</span><span lang="en">W15 · Website URL and PRD submission</span></strong></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W15 繳交期末專題</span><span lang="en">W15 · Final Project Submission</span></strong></div>
 </li>
 <li>
-  <div class="date-col"><span class="big-date"><time datetime="2026-12-18T09:00:00+08:00">12/18</time></span><span class="sub-time"><span lang="zh-Hant">09:00 至<br><time datetime="2026-12-20T23:59:00+08:00">12/20 23:59</time></span><span lang="en">09:00 TO<br><time datetime="2026-12-20T23:59:00+08:00">12/20 23:59</time></span></span></div>
+  <div class="date-col">
+    <time datetime="2026-12-18T09:00:00+08:00"><span class="big-date">12/18</span><span class="sub-time"><span lang="zh-Hant">週五 09:00</span><span lang="en">FRI 09:00</span></span></time>
+    <time class="range-end" datetime="2026-12-20T23:59:00+08:00"><span class="big-date">–12/20</span><span class="sub-time"><span lang="zh-Hant">週日 23:59</span><span lang="en">SUN 23:59</span></span></time>
+  </div>
   <div class="axis" aria-hidden="true"><span class="node"></span></div>
-  <div class="event-col"><strong><span lang="zh-Hant">作品互評</span><span lang="en">Project peer grading</span></strong><p><span lang="zh-Hant">期限內可以修改自己的回覆。</span><span lang="en">Responses can be revised during the grading window.</span></p></div>
+  <div class="event-col"><strong><span lang="zh-Hant">作品互評</span><span lang="en">Project peer grading</span></strong><p><span lang="zh-Hant">期限內可以修改自己的回覆。</span><span lang="en">Responses can be revised during the grading window.</span></p><p><a href="#grading"><span lang="zh-Hant">查看互評評分規準</span><span lang="en">View peer grading criteria</span></a></p></div>
 </li>
 <li>
   <div class="date-col"><time datetime="2026-12-23T15:30:00+08:00"><span class="big-date">12/23</span><span class="sub-time"><span lang="zh-Hant">週三 15:30–16:20</span><span lang="en">WED 15:30–16:20</span></span></time></div>
   <div class="axis" aria-hidden="true"><span class="node"></span></div>
-  <div class="event-col"><strong><span lang="zh-Hant">W16 現場驗收與頒獎</span><span lang="en">W16 · Live acceptance and awards</span></strong></div>
+  <div class="event-col"><strong><span lang="zh-Hant">W16 現場驗收與頒獎</span><span lang="en">W16 · In-class Project Review and Awards</span></strong></div>
 </li>
 <li>
   <div class="date-col"><time datetime="2026-12-25T23:59:00+08:00"><span class="big-date">12/25</span><span class="sub-time"><span lang="zh-Hant">週五 23:59</span><span lang="en">FRI 23:59</span></span></time></div>
@@ -605,34 +638,9 @@ body { background: var(--raised); }
 <section class="article" id="team" aria-labelledby="team-heading" data-source="C.e">
 <h3 id="team-heading" tabindex="-1"><span lang="zh-Hant">團隊協作</span><span lang="en">Team collaboration</span></h3>
 <div class="rule-copy">
-<p><span lang="zh-Hant">全組共同負責作品的品質和一致性。請簡述組員協作與整合成果的實際過程。</span><span lang="en">All group members are responsible for the project’s quality and coherence. Briefly describe how team members collaborated and integrated their contributions.</span></p>
+<p><span lang="zh-Hant">全組共同負責作品的品質和一致性。請簡述組員協作與整合成果的實際過程，並在小組 PRD 列出每位組員的中文姓名、英文姓名、系所年級和具體貢獻。可用 AI 協助整理，並由組員核對內容。</span><span lang="en">All group members are responsible for the project’s quality and coherence. Briefly describe how the team collaborated and integrated its work. In the group PRD, list each member’s Chinese name, English name, department, year of study and specific contributions. You may use AI to organize the information and have group members verify it.</span></p>
 </div>
 <div class="rule-tools">
-<details class="margin-note" id="team-members-note" data-team-form>
-<summary><span lang="zh-Hant">成員與貢獻表</span><span lang="en">Group members and contributions</span></summary>
-<form class="interactive" id="team-form" novalidate>
-<p class="small"><span lang="zh-Hant">每位成員填一列。資料只留在當前頁面，請在重新整理前先複製到小組 PRD。</span><span lang="en">Add one entry per member. Details are kept on this page. Copy them to your group PRD before refreshing.</span></p>
-<div class="team-rows" id="team-rows"></div>
-<div class="team-actions">
-<button type="button" id="add-member"><span lang="zh-Hant">新增成員</span><span lang="en">Add member</span></button>
-<button type="submit" class="action"><span lang="zh-Hant">複製 PRD 表格</span><span lang="en">Copy PRD table</span></button>
-</div>
-<p class="status" role="status" id="team-status"></p>
-<label id="team-copy-fallback" hidden><span lang="zh-Hant">PRD 表格文字</span><span lang="en">PRD table text</span><textarea id="team-copy-output" readonly rows="5"></textarea></label>
-</form>
-<template id="team-record-template">
-<fieldset class="team-row">
-<legend></legend>
-<div class="names">
-<label><span lang="zh-Hant">中文姓名</span><span lang="en">Chinese name</span><input type="text" data-member-field="zh-name" maxlength="100" autocomplete="off" required></label>
-<label><span lang="zh-Hant">英文名稱</span><span lang="en">English name</span><input type="text" data-member-field="en-name" maxlength="100" autocomplete="off" required></label>
-</div>
-<label><span lang="zh-Hant">系所年級</span><span lang="en">Department and year</span><input type="text" data-member-field="department" maxlength="160" autocomplete="off" required></label>
-<label><span lang="zh-Hant">具體貢獻</span><span lang="en">Specific contributions</span><textarea data-member-field="contribution" rows="2" required></textarea></label>
-<button type="button" class="remove-member"><span lang="zh-Hant">移除此成員</span><span lang="en">Remove member</span></button>
-</fieldset>
-</template>
-</details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
 <li><label><input type="checkbox" data-check="collaboration" disabled><span><span lang="zh-Hant">我能找到一段說明，指出組員如何把各部分整合為同一份作品。</span><span lang="en">I can find a statement explaining how the group integrated its contributions into one project.</span></span></label></li>
 <li><label><input type="checkbox" data-check="team-members" disabled><span><span lang="zh-Hant">已確認全組成員與貢獻。</span><span lang="en">We have confirmed all group members and their contributions.</span></span></label></li>
@@ -775,6 +783,19 @@ const paidCheck = ui("api-paid-check");
 const billingCheck = paidCheck.querySelector("input");
 const review = ui("review-progress");
 const reviewSections = all(".article:has([data-check])");
+const checkPanels = all(".check-note");
+const workedExamples = all("[data-demo]");
+
+for (const panel of checkPanels) {
+  const label = document.createElement("span");
+  label.className = "completion-label";
+  panel.querySelector("summary").append(label);
+}
+
+function renderPanelCompletion(panel,complete,label) {
+  panel.dataset.complete = String(complete);
+  panel.querySelector(".completion-label").textContent = label;
+}
 
 function collectReview() {
   const lang = document.documentElement.lang;
@@ -806,6 +827,9 @@ function renderReviewProgress() {
   const pending = [];
   for (const group of groups) {
     const unchecked = group.items.filter(item => !item.done).length;
+    const panel = ui(group.id).querySelector(".check-note");
+    const status = english ? (unchecked ? "Pending" : "Complete") : (unchecked ? "未完成" : "已完成");
+    renderPanelCompletion(panel,unchecked === 0,status);
     if (!unchecked) continue;
     const item = document.createElement("li");
     const link = document.createElement("a");
@@ -888,11 +912,6 @@ function saveChecks(update) {
 for (const [id,input] of checksById) {
   if (input !== billingCheck) input.disabled = false;
   input.addEventListener("change",() => {
-    if (id === "team-members" && input.checked && !validateTeamRows()) {
-      input.checked = false;
-      renderReviewProgress();
-      return;
-    }
     saveChecks(({checked}) => {
       if (input.checked) checked.add(id);
       else checked.delete(id);
@@ -929,7 +948,7 @@ const evidence = {
       gross_margin:[38.19,39.06,42.42,40.89], revenue_yoy:[-9.68,-14.66,9.59,26.03] }
   ],
   dataset:"https://novoicefire.github.io/pmcs-agent/data/metrics.json",
-  method:"https://finmind.github.io/tutor/TaiwanMarket/FinancialStatements/",
+  method:"https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockfinancialstatements",
   annual:"https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2454&filename=2025_2454_20260529F04.pdf",
   bmc: [
     {title:["價值主張","Value propositions"],page:65, text:["價值主張是高整合度系統單晶片，涵蓋連網與多媒體，並可延伸做客製化 ASIC，提供從主流到旗艦的晶片方案。","The value proposition is highly integrated SoCs covering connectivity and multimedia, extendable into custom ASICs, from mainstream to flagship chips."]},
@@ -1224,106 +1243,9 @@ for (const b of all("[data-step]")) {
 
 
 
-const teamRows = ui("team-rows");
-const teamStatus = ui("team-status");
-const teamCheck = checksById.get("team-members");
-
-function labelTeamRows() {
-  const rows = all(".team-row",teamRows);
-  for (const [index,row] of rows.entries()) {
-    row.querySelector("legend").textContent = tr("成員 ","Member ") + (index + 1);
-    row.querySelector(".remove-member").disabled = rows.length === 1;
-  }
-}
-
-function addTeamRow(focus = false) {
-  const row = ui("team-record-template").content.firstElementChild.cloneNode(true);
-  teamRows.append(row);
-  labelTeamRows();
-  if (focus) row.querySelector("input").focus();
-}
-
-function validateTeamRows() {
-  const missing = all("[data-member-field]",teamRows).find(field => !field.value.trim());
-  if (!missing) return true;
-  ui("team-members-note").open = true;
-  missing.setAttribute("aria-invalid","true");
-  teamStatus.textContent = tr("請把每位成員的四個欄位填完整。","Complete all four fields for each group member.");
-  missing.focus();
-  return false;
-}
-
-function teamChanged() {
-  ui("team-copy-fallback").hidden = true;
-  ui("team-copy-output").value = "";
-  if (!teamCheck.checked) {
-    teamStatus.textContent = "";
-    return;
-  }
-  teamCheck.checked = false;
-  saveChecks(({checked}) => checked.delete(teamCheck.dataset.check));
-  teamStatus.textContent = tr("成員資料已修改，請核對後重新勾選確認。","Member details changed. Review them and check the confirmation again.");
-}
-
-ui("add-member").addEventListener("click",() => {
-  addTeamRow(true);
-  teamChanged();
-});
-teamRows.addEventListener("input",event => {
-  event.target.removeAttribute("aria-invalid");
-  teamChanged();
-});
-teamRows.addEventListener("click",event => {
-  const button = event.target.closest(".remove-member");
-  if (!button || button.disabled) return;
-  const row = button.closest(".team-row");
-  const next = row.nextElementSibling || row.previousElementSibling;
-  row.remove();
-  labelTeamRows();
-  teamChanged();
-  (next?.querySelector(".remove-member:not(:disabled)") || ui("add-member")).focus();
-});
-
-function markdownCell(value) {
-  return value.trim()
-    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
-    .replaceAll("\\","\\\\").replaceAll("|","\\|").replace(/\r?\n/g,"<br>");
-}
-
-ui("team-form").addEventListener("submit",async event => {
-  event.preventDefault();
-  if (!validateTeamRows()) return;
-  const headings = state.lang === "en"
-    ? ["Chinese name","English name","Department and year","Specific contributions"]
-    : ["中文姓名","英文名稱","系所年級","具體貢獻"];
-  const output = ui("team-copy-output");
-  const line = cells => "| " + cells.join(" | ") + " |";
-  const rows = all(".team-row",teamRows).map(row =>
-    line(all("[data-member-field]",row).map(field => markdownCell(field.value))));
-  output.value = [line(headings),line(headings.map(() => "---")),...rows].join("\n");
-  const opened = ui("team-copy-fallback");
-  try {
-    await navigator.clipboard.writeText(output.value);
-    opened.hidden = true;
-    teamStatus.textContent = tr("已複製，可貼到小組 PRD。","Copied. Paste the table into your group PRD.");
-  } catch {
-    opened.hidden = false;
-    output.focus();
-    output.select();
-    let copied = false;
-    try { copied = document.execCommand("copy"); } catch {}
-    if (copied) {
-      teamStatus.textContent = tr("已複製，可貼到小組 PRD。","Copied. Paste the table into your group PRD.");
-    } else {
-      teamStatus.textContent = tr("已選取表格，可用 Ctrl+C 或 ⌘C 手動複製。","The table is selected. Press Ctrl+C or ⌘C to copy it.");
-    }
-  }
-});
-addTeamRow();
-
 function updateInteractiveLabels() {
-  labelTeamRows();
   state.lang = document.documentElement.lang === "en" ? "en" : "zh";
+  ui("disclosure-tools").setAttribute("aria-label",tr("展開或收合全站面板","Expand or collapse panels across the site"));
   ui("company").placeholder = tr("例如：聯發科","e.g. MediaTek");
   ui("title-preview").placeholder = tr("填寫組別與公司名稱","Enter your group and company name");
   ui("title-preview").setAttribute("aria-label",tr("完整 Moodle 貼文標題","Complete Moodle post title"));
@@ -1335,7 +1257,29 @@ function updateInteractiveLabels() {
   renderPipeline();
 }
 
-for (const panel of all("[data-demo]")) {
+for (const [button,panels] of [[ui("toggle-self-checks"),checkPanels],[ui("toggle-worked-examples"),workedExamples]]) {
+  const expand = button.querySelector("[data-expand]");
+  const collapse = button.querySelector("[data-collapse]");
+  const sync = () => {
+    const expanded = panels.every(panel => panel.open);
+    button.setAttribute("aria-expanded",String(expanded));
+    expand.hidden = expanded;
+    collapse.hidden = !expanded;
+  };
+  for (const [index,panel] of panels.entries()) {
+    panel.id ||= button.id + "-panel-" + (index + 1);
+    panel.addEventListener("toggle",sync);
+  }
+  button.setAttribute("aria-controls",panels.map(panel => panel.id).join(" "));
+  button.addEventListener("click",() => {
+    const open = !panels.every(panel => panel.open);
+    for (const panel of panels) panel.open = open;
+    sync();
+  });
+  sync();
+}
+
+for (const panel of workedExamples) {
   panel.addEventListener("toggle",() => {
     if (panel.open && panel.contains(ui("finance-chart"))) requestAnimationFrame(drawChart);
   });
@@ -1561,7 +1505,7 @@ exportForm.addEventListener("submit",event => {
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
-  exportStatus.textContent = tr("已產生 SVG，可隨 TP 一起繳交。","SVG generated. Attach it to your TP submission.");
+  exportStatus.textContent = tr("已產生 SVG。請與小組 PRD 一起附在同一篇 Moodle 貼文。","SVG generated. Attach it with your group PRD in the same Moodle post.");
 });
 
 function renderChapter(moveFocus = false) {
@@ -1604,6 +1548,7 @@ window.addEventListener("hashchange", () => renderChapter(true));
 updateInteractiveLabels();
 language.hidden = false;
 nav.hidden = false;
+ui("disclosure-tools").hidden = false;
 renderChapter();
 </script>
 </body>
