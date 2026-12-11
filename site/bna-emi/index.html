@@ -137,7 +137,7 @@ main { padding-block: 48px 40px; }
   display: block; font: 400 28px/1 var(--display); font-synthesis-weight: none;
   letter-spacing: -.03em; color: var(--black);
 }
-.timeline li:first-child .big-date { color: var(--accent); }
+.timeline li:first-child .big-date { color: var(--red); }
 .timeline .range-end { display: block; margin-block-start: 8px; }
 .timeline .clock-range { display: inline-block; white-space: nowrap; }
 .timeline .sub-time {
@@ -156,7 +156,7 @@ main { padding-block: 48px 40px; }
   width: 12px; height: 12px; background: var(--black);
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.timeline li:first-child .node { background: var(--accent); width: 14px; height: 14px; }
+.timeline li:first-child .node { background: var(--red); width: 14px; height: 14px; }
 .timeline .event-col { padding: 16px 0 16px 12px; min-width: 0; }
 .timeline strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
 .timeline p { margin-top: 4px; color: var(--secondary); font-size: 14px; }
@@ -450,7 +450,7 @@ body { background: var(--raised); }
 <button type="button" class="action" id="review-export" aria-controls="review-export-form" aria-expanded="false"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
 <form class="interactive" id="review-export-form" novalidate hidden>
 <label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
-<button class="action" type="submit"><span lang="zh-Hant">下載 A4 SVG</span><span lang="en">Download A4 SVG</span></button>
+<button class="action" type="submit"><span lang="zh-Hant">下載英文 A4 SVG</span><span lang="en">Download English A4 SVG</span></button>
 <p id="review-export-status" class="status" role="status"></p>
 </form>
 </div>
@@ -470,7 +470,7 @@ body { background: var(--raised); }
 
 <div class="submission-lead">
 <p><span lang="zh-Hant">每組派一位代表，在 <strong>12/16（三）23:59 前</strong>到 </span><span lang="en">One representative from each group must create one post in the </span><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span><span lang="zh-Hant">發一篇貼文。</span><span lang="en"> by <strong>23:59 on Wednesday, Dec. 16</strong>.</span></p>
-<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。如需留存小組的自我檢核紀錄，可從頁首的「自我檢核進度」匯出 SVG。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Embed the <strong>two-minute animated video</strong> in your project website and make sure it plays at the live URL. To keep a copy of your group’s self-check record, export the SVG from the checklist progress panel at the top of this page.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出英文 SVG。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Attach the <strong>self-check record (SVG)</strong> to the same post. Export the English SVG from the checklist progress panel at the top of this page. Embed the <strong>two-minute animated video</strong> in your project website and make sure it plays at the live URL.</span></p>
 </div>
 <div class="submission-grid">
 <section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="E A.a">
@@ -691,7 +691,7 @@ body { background: var(--raised); }
 <div><strong>50%</strong><span><span lang="zh-Hant">同學互評</span><span lang="en">Peer grading</span></span></div>
 <div><strong>50%</strong><span><span lang="zh-Hant">教授評分 · 駱世民教授</span><span lang="en">Professor grading · Prof. Shihmin Lo</span></span></div>
 </div>
-<p class="muted"><span lang="zh-Hant">依課綱，TP Final 與網頁競賽合計占學期總成績 18%。</span><span lang="en">The syllabus allocates 18% of the course grade to the TP Final and Web Contest.</span></p>
+<p class="muted"><span lang="zh-Hant">依課綱，TP Final 與網頁競賽合計占學期總成績 <strong>18%</strong>。</span><span lang="en">The syllabus allocates <strong>18%</strong> of the course grade to the TP Final and Web Contest.</span></p>
 <h3><span lang="zh-Hant">同學互評的五項評分標準</span><span lang="en">Five peer grading criteria</span></h3>
 <p class="muted"><span lang="zh-Hant">互評時，可以參考各項標準下方的檢查重點。</span><span lang="en">The descriptions below suggest what to look for when reviewing a project.</span></p>
 <ul class="rubric">
@@ -710,7 +710,7 @@ body { background: var(--raised); }
 <footer class="doc-footer"><span lang="zh-Hant">期末規則依 2026/12/08 版 BNA-EMI 競賽文件，課程資訊依 2026/09/27 版課綱。</span><span lang="en">Final project rules follow the December 8, 2026 BNA-EMI competition brief. Course information follows the September 27, 2026 syllabus.</span></footer>
 </div>
 <template id="review-svg-template">
-<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="zh-Hant">
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="en">
   <title id="svg-title"></title>
   <desc id="svg-desc"></desc>
   <defs>
@@ -742,9 +742,9 @@ body { background: var(--raised); }
   <rect x="656" y="44" width="132" height="36" fill="#176247"/>
   <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2"></text>
 
-  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">期末專題 · TP FINAL</text>
-  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">自我檢核紀錄</text>
-  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">小組自行填報</text>
+  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">TERM PROJECT · TP FINAL</text>
+  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">Self-check Record</text>
+  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">Reported by the project group</text>
   <path d="M52 250H788" stroke="#0A0A0A" stroke-width="6"/>
 
   <rect id="svg-card" x="52" y="268" width="736" height="151" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
@@ -763,7 +763,7 @@ body { background: var(--raised); }
   <rect x="554" y="370" width="214" height="8" fill="#525252"/><rect id="svg-bar" x="554" y="370" width="0" height="8" fill="#FAFAFA"/>
   <text id="svg-status" x="554" y="402" class="muted-inv" font-size="12"></text>
 
-  <text id="svg-details" x="52" y="474" class="display" font-size="24">檢核明細</text>
+  <text id="svg-details" x="52" y="474" class="display" font-size="24">Checklist details</text>
   <path id="svg-column-rule" d="M420 499V1050" class="rule"/>
 <g id="svg-left"></g><g id="svg-right"></g>
   <path d="M52 1073H788" class="rule"/>
@@ -796,8 +796,7 @@ function renderPanelCompletion(panel,complete,label) {
   panel.querySelector(".completion-label").textContent = label;
 }
 
-function collectReview() {
-  const lang = document.documentElement.lang;
+function collectReview(lang = document.documentElement.lang) {
   return reviewSections.map(section => {
     const items = all(".checklist input[data-check]:not(:disabled)",section)
       .map(input => ({id:input.dataset.check,done:input.checked}));
@@ -1288,32 +1287,32 @@ function openReviewExport() {
 }
 
 const svgChecklist = {
-  "live-url":["正式 GitHub Pages 網址可開啟","Live GitHub Pages URL opens"],
-  "post-title":["Moodle 標題已核對","Moodle title checked"],
-  "member-intros":["全組成員與一分鐘自介影片","All members and one-minute introductions"],
-  "summary-bmc":["完整的執行摘要及商業模式圖","Executive summary and BMC included"],
-  "tp-da":["TP-DA 新聞分析和季度趨勢","TP-DA news analysis and quarterly trends"],
-  "tp-bi":["TP-BI 財務 KPI、收益流（收入來源）、成本結構","TP-BI KPIs, revenue streams and cost structure"],
-  "insights-conclusion":["商業洞察、結論與附錄","Business insights, conclusion and appendices"],
-  "video-playback":["正式網站能播放動畫影片","Animated video plays at the live URL"],
-  "video-duration":["含片頭片尾為 1:55–2:05","Runtime including credits is 1:55–2:05"],
-  "video-language":["英文旁白、中英字幕","English narration with Chinese and English subtitles"],
-  "interface-features":["雙語、明暗、語音、互動與名詞解釋","Languages, themes, audio, interaction and glossary"],
-  "mobile-navigation":["選單、回首頁與手機操作正常","Menu, home navigation and mobile site work"],
-  "footer":["頁尾依語言顯示指導教授","Footer shows the instructor in the site language"],
-  "voice-presets":["英文和繁體中文的預設語音正確","English and Mandarin voice presets are correct"],
-  "media-errors":["圖片與影片可正常使用","Images and videos work"],
-  "agent-live":["可自行執行 AI Agent 並查看回覆","Users can trigger the AI Agent and see a response"],
-  "agent-schedule":["已說明 Agent 執行頻率","Agent run frequency is documented"],
-  "agent-archive":["過往報告有執行日期及涵蓋期間","Archived reports show run dates and periods"],
-  "collaboration":["作品已說明組員如何協作與整合","Team collaboration and integration explained"],
-  "citations-and-disclosure":["AI 使用、引用與版權來源可追溯","AI use, citations and copyright are traceable"],
-  "free-keys":["已核對 API 金鑰為免費方案","Free API keys verified"],
-  "public-files":["已檢查 AI 揭露與金鑰公開範圍","AI disclosure and API key exposure checked"]
+  "live-url":"Live GitHub Pages URL opens",
+  "post-title":"Moodle title checked",
+  "member-intros":"All members and one-minute introductions",
+  "summary-bmc":"Executive summary and BMC included",
+  "tp-da":"TP-DA news analysis and quarterly trends",
+  "tp-bi":"TP-BI KPIs, revenue streams and cost structure",
+  "insights-conclusion":"Business insights, conclusion and appendices",
+  "video-playback":"Animated video plays at the live URL",
+  "video-duration":"Runtime including credits is 1:55–2:05",
+  "video-language":"English narration with Chinese and English subtitles",
+  "interface-features":"Languages, themes, audio, interaction and glossary",
+  "mobile-navigation":"Menu, home navigation and mobile site work",
+  "footer":"Footer shows the instructor in the site language",
+  "voice-presets":"English and Mandarin voice presets are correct",
+  "media-errors":"Images and videos work",
+  "agent-live":"Users can trigger the AI Agent and see a response",
+  "agent-schedule":"Agent run frequency is documented",
+  "agent-archive":"Archived reports show run dates and periods",
+  "collaboration":"Team collaboration and integration explained",
+  "citations-and-disclosure":"AI use, citations and copyright are traceable",
+  "free-keys":"Free API keys verified",
+  "public-files":"AI disclosure and API key exposure checked"
 };
 
 function svgCheckLabel(item) {
-  return loc(svgChecklist[item.id]);
+  return svgChecklist[item.id];
 }
 
 function buildReviewSvg(identity,url,groups,now) {
@@ -1358,29 +1357,26 @@ function buildReviewSvg(identity,url,groups,now) {
   const urlRows = wrap(displayedUrl,442,'15px Consolas, monospace',3);
   const identityExtra = Math.max(0,identityRows.length-1)*25;
   const extra = identityExtra + Math.max(0,urlRows.length-1)*19;
-  const dateText = new Intl.DateTimeFormat(document.documentElement.lang,{
-    timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",
+  const dateText = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Taipei",year:"numeric",month:"short",day:"numeric",
     hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
   }).format(now);
-  svg.setAttribute("xml:lang",document.documentElement.lang);
   const labels = {
-    "svg-title":tr("BNA 期末專題自我檢核紀錄","BNA TP Final Self-check Record"),
+    "svg-title":"BNA TP Final Self-check Record",
     "svg-desc":identityLine + " | " + displayedUrl + " | " + done + " / " + total,
-    "svg-tag":tr("檢核紀錄","SELF-CHECK"),
-    "svg-kicker":tr("期末專題 · TP FINAL","TERM PROJECT · TP FINAL"),
-    "svg-headline":tr("自我檢核紀錄","Self-check Record"),
-    "svg-byline":tr("小組自行填報","Reported by the project group"),
-    "svg-identity-label":tr("組別／公司名稱","GROUP / COMPANY NAME"),
-    "svg-url-label":tr("正式作品網址","LIVE PROJECT URL"),
-    "svg-timestamp":tr("匯出時間　","Exported ") + dateText + tr("（台灣時間）"," (Taiwan time)"),
-    "svg-total-label":tr("檢核完成","CHECKS COMPLETE"),
+    "svg-tag":"SELF-CHECK",
+    "svg-kicker":"TERM PROJECT · TP FINAL",
+    "svg-headline":"Self-check Record",
+    "svg-byline":"Reported by the project group",
+    "svg-identity-label":"GROUP / COMPANY NAME",
+    "svg-url-label":"LIVE PROJECT URL",
+    "svg-timestamp":"Exported " + dateText + " (Taiwan time)",
+    "svg-total-label":"CHECKS COMPLETE",
     "svg-total":"/ " + total,
     "svg-done":String(done),
-    "svg-status":remaining
-      ? tr("還有 "+remaining+" 項未完成",remaining+" remaining")
-      : tr("適用項目全數完成","All applicable items checked"),
-    "svg-details":tr("檢核明細","Checklist details"),
-    "svg-footnote":tr("本紀錄反映匯出時的小組自我檢核狀態。","This records the group’s self-check selections at the time of export.")
+    "svg-status":remaining ? remaining + " remaining" : "All applicable items checked",
+    "svg-details":"Checklist details",
+    "svg-footnote":"This records the group’s self-check selections at the time of export."
   };
   for (const [id,value] of Object.entries(labels)) byId(id).textContent = cleanText(value);
   byId("svg-card").setAttribute("height",151+extra);
@@ -1398,7 +1394,7 @@ function buildReviewSvg(identity,url,groups,now) {
   const columns = [groups.slice(0,4),groups.slice(4)];
   for (const [column,colGroups] of columns.entries()) {
     const prepared = colGroups.map(group => ({
-      title:group.id === "moodle-title" ? tr("交件","Submission") : group.title,
+      title:group.id === "moodle-title" ? "Submission" : group.title,
       entries:group.items.map(item => ({...item,lines:wrap(svgCheckLabel(item),315,font(14))}))
     }));
     const space = prepared.reduce((sum,group) => sum+56+
@@ -1407,7 +1403,7 @@ function buildReviewSvg(identity,url,groups,now) {
     const holder = byId(column ? "svg-right" : "svg-left");
     holder.setAttribute("transform","translate("+(column ? 444 : 52)+","+(500+extra)+") scale(1,"+scale+")");
     let y=0;
-    let groupIndex = column ? 3 : 0;
+    let groupIndex = column ? columns[0].length : 0;
     for (const group of prepared) {
       groupIndex += 1;
       const section=make("g",{transform:"translate(0,"+y+")"});
@@ -1455,16 +1451,16 @@ exportForm.addEventListener("submit",event => {
     field.focus();
     return;
   }
-  const content = buildReviewSvg(identity,projectUrl,collectReview(),new Date());
+  const content = buildReviewSvg(identity,projectUrl,collectReview("en"),new Date());
   const objectUrl = URL.createObjectURL(new Blob([content],{type:"image/svg+xml;charset=utf-8"}));
   const download = document.createElement("a");
   download.href = objectUrl;
-  download.download = "NCNU_1151_BNA-EMI_"+identity.group+tr("_自我檢核紀錄.svg","_Self-check.svg");
+  download.download = "NCNU_1151_BNA-EMI_"+identity.group+"_Self-check.svg";
   document.body.append(download);
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
-  exportStatus.textContent = tr("已產生 SVG。可留存為小組自我檢核紀錄。","SVG generated. Keep it as your group’s self-check record.");
+  exportStatus.textContent = tr("已產生英文 SVG。請附在繳交正式作品網址的同一篇 Moodle 貼文。","English SVG generated. Attach it to the same Moodle post as your live project URL.");
 });
 
 function renderChapter(moveFocus = false) {

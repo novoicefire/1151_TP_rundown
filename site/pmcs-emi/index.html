@@ -480,7 +480,7 @@ body { background: var(--raised); }
 <button type="button" class="action" id="review-export" aria-controls="review-export-form" aria-expanded="false"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
 <form class="interactive" id="review-export-form" novalidate hidden>
 <label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
-<button class="action" type="submit"><span lang="zh-Hant">下載 A4 SVG</span><span lang="en">Download A4 SVG</span></button>
+<button class="action" type="submit"><span lang="zh-Hant">下載英文 A4 SVG</span><span lang="en">Download English A4 SVG</span></button>
 <p id="review-export-status" class="status" role="status"></p>
 </form>
 </div>
@@ -500,7 +500,7 @@ body { background: var(--raised); }
 
 <div class="submission-lead">
 <p><span lang="zh-Hant">每組派一位代表，在 <strong>12/16（三）23:59 前</strong>到 </span><span lang="en">One representative from each group must create one post in the </span><a href="https://moodle.ncnu.edu.tw/mod/forum/view.php?id=106520"><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span></a><span lang="zh-Hant">發一篇貼文。</span><span lang="en"> by <strong>23:59 on Wednesday, Dec. 16</strong>.</span></p>
-<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>小組 PRD</strong>和<strong>自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出 SVG。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Both the <strong>group PRD</strong> and the <strong>self-check record (SVG)</strong> are required attachments to the same post. Export the SVG from the checklist progress panel at the top of this page.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>小組 PRD</strong>和<strong>自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出英文 SVG。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Both the <strong>group PRD</strong> and the <strong>self-check record (SVG)</strong> are required attachments to the same post. Export the English SVG from the checklist progress panel at the top of this page.</span></p>
 </div>
 <div class="submission-grid">
 <section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="D A.a">
@@ -707,7 +707,7 @@ body { background: var(--raised); }
 <footer class="doc-footer"><span lang="zh-Hant">課程規則依駱世民教授 2026/12/09 版 PMCS 期末競賽文件。</span><span lang="en">Course rules follow Prof. Shihmin Lo’s PMCS TP Final competition brief, dated December 9, 2026.</span></footer>
 </div>
 <template id="review-svg-template">
-<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="zh-Hant">
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="en">
   <title id="svg-title"></title>
   <desc id="svg-desc"></desc>
   <defs>
@@ -739,9 +739,9 @@ body { background: var(--raised); }
   <rect x="656" y="44" width="132" height="36" fill="#EF4444"/>
   <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2"></text>
 
-  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">期末專題 · TP FINAL</text>
-  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">自我檢核紀錄</text>
-  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">小組自行填報</text>
+  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">TERM PROJECT · TP FINAL</text>
+  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">Self-check Record</text>
+  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">Reported by the project group</text>
   <path d="M52 250H788" stroke="#0A0A0A" stroke-width="6"/>
 
   <rect id="svg-card" x="52" y="268" width="736" height="151" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
@@ -760,7 +760,7 @@ body { background: var(--raised); }
   <rect x="554" y="370" width="214" height="8" fill="#525252"/><rect id="svg-bar" x="554" y="370" width="0" height="8" fill="#FAFAFA"/>
   <text id="svg-status" x="554" y="402" class="muted-inv" font-size="12"></text>
 
-  <text id="svg-details" x="52" y="474" class="display" font-size="24">檢核明細</text>
+  <text id="svg-details" x="52" y="474" class="display" font-size="24">Checklist details</text>
   <path id="svg-column-rule" d="M420 499V1050" class="rule"/>
 <g id="svg-left"></g><g id="svg-right"></g>
   <path d="M52 1073H788" class="rule"/>
@@ -797,8 +797,7 @@ function renderPanelCompletion(panel,complete,label) {
   panel.querySelector(".completion-label").textContent = label;
 }
 
-function collectReview() {
-  const lang = document.documentElement.lang;
+function collectReview(lang = document.documentElement.lang) {
   const apiPlan = planChoices.find(input => input.checked);
   return reviewSections.map(section => {
     const items = all(".checklist input[data-check]:not(:disabled)",section)
@@ -1326,35 +1325,35 @@ function openReviewExport() {
 }
 
 const svgChecklist = {
-  "live-url":["正式 GitHub Pages 網址可開啟","Live GitHub Pages URL opens"],
-  "prd-delivery":["小組 PRD 已準備好","Group PRD is ready"],
-  "post-title":["Moodle 標題已核對","Moodle title checked"],
-  "project-team":["介紹專案、使用者、教授及組員中英文姓名與角色","Project, users, instructor, and members’ Chinese and English names and roles"],
-  "comparison-companies":["列出所選公司與 同一市場區隔的 1–3 家對手","Focal company and 1–3 peers identified"],
-  "public-data":["公開資料比較標示來源、期間、單位與限制","Comparisons show source, period, units and limits"],
-  "review-and-conclusion":["組員已核對 AI 產出、結論與附錄","AI output, conclusion and appendices reviewed"],
-  "interface-features":["雙語、明暗、語音、互動與名詞解釋","Languages, themes, audio, interaction and glossary"],
-  "mobile-navigation":["選單、回首頁與手機操作正常","Menu, home navigation and mobile site work"],
-  "footer":["頁尾資訊與學習用途聲明完整","Footer and educational-use statement complete"],
-  "voice-presets":["英文和繁體中文的預設語音正確","English and Mandarin voice presets are correct"],
-  "optional-media":["如有圖片或影片，已確認能正常顯示或播放","Images and videos checked where applicable"],
-  "static-workflow":["本機分析已產出靜態資料檔","Local analysis produced static data files"],
-  "published-date":["正式網站已標示資料抓取或更新日","Live site shows data fetch or update date"],
-  "collaboration":["作品已說明組員如何協作與整合","Team collaboration and integration explained"],
-  "team-members":["全組成員與貢獻已確認","All group members and contributions confirmed"],
-  "citations-and-disclosure":["AI 使用、引用與版權來源可追溯","AI use, citations and copyright are traceable"],
-  "free-keys":["已確認付費 API 計費及支出控管","Paid API billing and spending controls checked"],
-  "public-files":["已檢查公開儲存庫與前端","Public repository and front end checked"]
+  "live-url":"Live GitHub Pages URL opens",
+  "prd-delivery":"Group PRD is ready",
+  "post-title":"Moodle title checked",
+  "project-team":"Project, users, instructor, and members’ Chinese and English names and roles",
+  "comparison-companies":"Focal company and 1–3 peers identified",
+  "public-data":"Comparisons show source, period, units and limits",
+  "review-and-conclusion":"AI output, conclusion and appendices reviewed",
+  "interface-features":"Languages, themes, audio, interaction and glossary",
+  "mobile-navigation":"Menu, home navigation and mobile site work",
+  "footer":"Footer and educational-use statement complete",
+  "voice-presets":"English and Mandarin voice presets are correct",
+  "optional-media":"Images and videos checked where applicable",
+  "static-workflow":"Local analysis produced static data files",
+  "published-date":"Live site shows data fetch or update date",
+  "collaboration":"Team collaboration and integration explained",
+  "team-members":"All group members and contributions confirmed",
+  "citations-and-disclosure":"AI use, citations and copyright are traceable",
+  "free-keys":"Paid API billing and spending controls checked",
+  "public-files":"Public repository and front end checked"
 };
 
 function svgCheckLabel(item) {
   if (item.id === "api-plan") {
-    return tr("API 方案｜","API plan: ") + (item.planLabel || tr("未選擇","Not selected"));
+    return "API plan: " + (item.planLabel || "Not selected");
   }
-  const labels = svgChecklist[item.id];
-  if (labels) return loc(labels);
+  const label = svgChecklist[item.id];
+  if (label) return label;
   const row = checksById.get(item.id).closest("label");
-  return row.querySelector("[lang='" + document.documentElement.lang + "']").textContent;
+  return row.querySelector("[lang='en']").textContent;
 }
 
 function buildReviewSvg(identity,url,groups,now) {
@@ -1399,29 +1398,26 @@ function buildReviewSvg(identity,url,groups,now) {
   const urlRows = wrap(displayedUrl,442,'15px Consolas, monospace',3);
   const identityExtra = Math.max(0,identityRows.length-1)*25;
   const extra = identityExtra + Math.max(0,urlRows.length-1)*19;
-  const dateText = new Intl.DateTimeFormat(document.documentElement.lang,{
-    timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",
+  const dateText = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Taipei",year:"numeric",month:"short",day:"numeric",
     hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
   }).format(now);
-  svg.setAttribute("xml:lang",document.documentElement.lang);
   const labels = {
-    "svg-title":tr("PMCS 期末專題自我檢核紀錄","PMCS TP Final Self-check Record"),
+    "svg-title":"PMCS TP Final Self-check Record",
     "svg-desc":identityLine + " | " + displayedUrl + " | " + done + " / " + total,
-    "svg-tag":tr("檢核紀錄","SELF-CHECK"),
-    "svg-kicker":tr("期末專題 · TP FINAL","TERM PROJECT · TP FINAL"),
-    "svg-headline":tr("自我檢核紀錄","Self-check Record"),
-    "svg-byline":tr("小組自行填報","Reported by the project group"),
-    "svg-identity-label":tr("組別／公司名稱","GROUP / COMPANY NAME"),
-    "svg-url-label":tr("正式作品網址","LIVE PROJECT URL"),
-    "svg-timestamp":tr("匯出時間　","Exported ") + dateText + tr("（台灣時間）"," (Taiwan time)"),
-    "svg-total-label":tr("檢核完成","CHECKS COMPLETE"),
+    "svg-tag":"SELF-CHECK",
+    "svg-kicker":"TERM PROJECT · TP FINAL",
+    "svg-headline":"Self-check Record",
+    "svg-byline":"Reported by the project group",
+    "svg-identity-label":"GROUP / COMPANY NAME",
+    "svg-url-label":"LIVE PROJECT URL",
+    "svg-timestamp":"Exported " + dateText + " (Taiwan time)",
+    "svg-total-label":"CHECKS COMPLETE",
     "svg-total":"/ " + total,
     "svg-done":String(done),
-    "svg-status":remaining
-      ? tr("還有 "+remaining+" 項未完成",remaining+" remaining")
-      : tr("適用項目全數完成","All applicable items checked"),
-    "svg-details":tr("檢核明細","Checklist details"),
-    "svg-footnote":tr("本紀錄反映匯出時的小組自我檢核狀態。","This records the group’s self-check selections at the time of export.")
+    "svg-status":remaining ? remaining + " remaining" : "All applicable items checked",
+    "svg-details":"Checklist details",
+    "svg-footnote":"This records the group’s self-check selections at the time of export."
   };
   for (const [id,value] of Object.entries(labels)) byId(id).textContent = cleanText(value);
   byId("svg-card").setAttribute("height",151+extra);
@@ -1439,7 +1435,7 @@ function buildReviewSvg(identity,url,groups,now) {
   const columns = [groups.slice(0,3),groups.slice(3)];
   for (const [column,colGroups] of columns.entries()) {
     const prepared = colGroups.map(group => ({
-      title:group.id === "moodle-title" ? tr("交件","Submission") : group.title,
+      title:group.id === "moodle-title" ? "Submission" : group.title,
       entries:group.items.map(item => ({...item,lines:wrap(svgCheckLabel(item),315,font(14))}))
     }));
     const space = prepared.reduce((sum,group) => sum+56+
@@ -1496,16 +1492,16 @@ exportForm.addEventListener("submit",event => {
     field.focus();
     return;
   }
-  const content = buildReviewSvg(identity,projectUrl,collectReview(),new Date());
+  const content = buildReviewSvg(identity,projectUrl,collectReview("en"),new Date());
   const objectUrl = URL.createObjectURL(new Blob([content],{type:"image/svg+xml;charset=utf-8"}));
   const download = document.createElement("a");
   download.href = objectUrl;
-  download.download = "NCNU_1151_PMCS-EMI_"+identity.group+tr("_自我檢核紀錄.svg","_Self-check.svg");
+  download.download = "NCNU_1151_PMCS-EMI_"+identity.group+"_Self-check.svg";
   document.body.append(download);
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
-  exportStatus.textContent = tr("已產生 SVG。請與小組 PRD 一起附在同一篇 Moodle 貼文。","SVG generated. Attach it with your group PRD in the same Moodle post.");
+  exportStatus.textContent = tr("已產生英文 SVG。請與小組 PRD 一起附在同一篇 Moodle 貼文。","English SVG generated. Attach it with your group PRD in the same Moodle post.");
 });
 
 function renderChapter(moveFocus = false) {
