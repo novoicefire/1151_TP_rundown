@@ -668,7 +668,7 @@ body { background: var(--page-background); }
 <p class="deployment-lead"><span lang="zh-Hant">作品須<strong>在 GitHub Pages 正式上線</strong>，並繳交可開啟的正式網址。<strong>AI Agent 也須在正式網址上運作。</strong></span><span lang="en"><strong>Publish the project on GitHub Pages</strong> and submit its live URL. The <strong>AI Agent must also work on the deployed site.</strong></span></p>
 <div class="deployment-modes">
 <div>
-<h4><span lang="zh-Hant">訪客即時分析</span><span lang="en">On-demand analysis</span></h4>
+<h4><span lang="zh-Hant">訪客即時操作</span><span lang="en">On-demand interaction</span></h4>
 <p><span lang="zh-Hant">訪客須能在正式網站<strong>自行觸發 Agent 並看到本次回覆</strong>。這類回覆可在當下顯示，無須存成共用報告。</span><span lang="en">Visitors must be able to <strong>run the Agent and see its response</strong> on the live site. Saving these responses as shared reports is optional.</span></p>
 </div>
 <div>
@@ -677,14 +677,15 @@ body { background: var(--page-background); }
 </div>
 </div>
 <div class="deployment-examples">
-<h4><span lang="zh-Hant">公司分析 Agent</span><span lang="en">Company analysis Agent</span></h4>
-<p><span lang="zh-Hant">依小組在 PRD 設定的商業問題，讓 Agent 使用所選公司的新聞、財報或其他已核對的資料，回傳有根據的分析。例如比較某季的營收和毛利率，並解釋這些變化對公司的商業模式有什麼意義。</span><span lang="en">Use verified data such as news and financial statements to answer the business questions your group defined in its PRD. For example, compare revenue and gross margin for a quarter and explain what the changes mean for the company’s business model.</span></p>
+<h4><span lang="zh-Hant">公司分析 Agent 範例</span><span lang="en">Company analysis Agent example</span></h4>
+<p><span lang="zh-Hant">下列案例與互動示範僅供參考。請從自己小組的研究問題出發，設計 Agent 的功能與互動方式。</span><span lang="en">The cases below and the interactive walkthrough are examples. Start with your group’s research question and design your own Agent features and interactions.</span></p>
+<p><span lang="zh-Hant">例如，若小組在 PRD 設定的問題是「營收成長是否伴隨獲利改善」，可以設計 Agent 用財報比較營收與毛利率，再說明這些變化對公司的商業模式有什麼意義。</span><span lang="en">For example, if your PRD asks whether revenue growth came with improved profitability, your Agent could compare revenue and gross margin using financial statements and explain what the changes mean for the company’s business model.</span></p>
 </div>
 <div class="deployment-verification">
 <h4><span lang="zh-Hant">在自己的正式網站驗收</span><span lang="en">Test your live project</span></h4>
 <ol role="list">
-<li><div><span class="deployment-step-number" aria-hidden="true">01</span><strong><span lang="zh-Hant">觸發 Agent</span><span lang="en">Run the Agent</span></strong></div><p><span lang="zh-Hant">用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en">Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></p></li>
-<li><div><span class="deployment-step-number" aria-hidden="true">02</span><strong><span lang="zh-Hant">查看本次回覆</span><span lang="en">Read the response</span></strong></div><p><span lang="zh-Hant">確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en">Check that it uses your group’s data and answers the question you selected.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">01</span><strong><span lang="zh-Hant">觸發 Agent</span><span lang="en">Run the Agent</span></strong></div><p><span lang="zh-Hant">用訪客身分開啟正式網址，依小組設計的互動方式觸發 Agent。</span><span lang="en">Open the live site as a visitor and trigger the Agent using the interaction your group designed.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">02</span><strong><span lang="zh-Hant">查看本次回覆</span><span lang="en">Read the response</span></strong></div><p><span lang="zh-Hant">確認網站顯示本次執行的結果，且結果與剛才觸發的任務相符。</span><span lang="en">Check that the site displays the result of this run and that it matches the task you triggered.</span></p></li>
 <li><div><span class="deployment-step-number" aria-hidden="true">03</span><strong><span lang="zh-Hant">回查排程報告</span><span lang="en">Review scheduled reports</span></strong></div><p><span lang="zh-Hant">打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en">Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></p></li>
 </ol>
 </div>
@@ -727,7 +728,7 @@ body { background: var(--page-background); }
 </div>
 </details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
-<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認回覆能用本組資料回答選定的專題問題。</span><span lang="en">I ran the Agent on the live site and checked that its response used our data to answer the selected project question.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認顯示的結果與本次操作相符。</span><span lang="en">I triggered the Agent on the live site and confirmed that the result matched the task I started.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">我已回查舊報告，確認新舊報告都能開啟，並標明執行日期與涵蓋期間。</span><span lang="en">I opened an earlier report and confirmed that both earlier and newer reports are available with run dates and reporting periods.</span></span></label></li>
 </ul></div></details>
@@ -1411,7 +1412,7 @@ const svgChecklist = {
   "footer":"Footer shows the instructor in the site language",
   "voice-presets":"English and Mandarin voice presets are correct",
   "media-errors":"Images and videos work",
-  "agent-live":"Live Agent answers a project question using group data",
+  "agent-live":"Live Agent shows the result of the task triggered",
   "agent-schedule":"Agent run frequency is documented",
   "agent-archive":"Earlier and newer reports show run dates and periods",
   "collaboration":"Team collaboration and integration explained",

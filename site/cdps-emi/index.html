@@ -599,7 +599,7 @@ body { background: var(--page-background); }
 <ul class="rule-list">
 <li><span lang="zh-Hant">介紹全組成員，包含<strong>每位組員的個人 D-ID 第二版影片</strong>。提供完整的執行摘要，交代所選題目和主要發現。</span><span lang="en">Introduce every team member and include <strong>each member’s revised D-ID self-introduction video (Version 2)</strong>. Provide a comprehensive executive summary of the topic and key findings.</span></li>
 <li><span lang="zh-Hant">完成<strong>自己組別分配到的 Track</strong>。依該路線的要求選用 PARTS、價值網（Value Net）、AMC 與平台策略等架構。</span><span lang="en">Complete the analysis for <strong>your group’s assigned track</strong>. Use PARTS, the Value Net, AMC and platform strategy as required for that track.</span></li>
-<li><span lang="zh-Hant"><strong>Track 1｜連鎖門市</strong>。分析連鎖門市的競合動態。可參考開放門市資料、競品距離及展店時間，比較不同地區或品牌的競爭情況。</span><span lang="en"><strong>Track 1 · Store chains</strong>. Analyze co-opetitive dynamics among store chains. You can use open store data, distances to rivals and opening dates to compare areas or brands.</span></li>
+<li><span lang="zh-Hant"><strong>Track 1｜競合動態</strong>。分析所選企業及其主要競爭對手。</span><span lang="en"><strong>Track 1 · Coopetitive Dynamics</strong>. Analyze the chosen focal firm and its main rivals.</span></li>
 <li><span lang="zh-Hant"><strong>Track 2｜平台策略</strong>。分析選定平台及其主要對手。可從新聞整理競爭行動與回應，並用平台指標或網路效應支持觀察。</span><span lang="en"><strong>Track 2 · Platform strategy</strong>. Analyze the chosen platform and its main rivals. You can use news timelines, platform metrics and network effects to support your findings.</span></li>
 <li><span lang="zh-Hant">呈現商業洞察、兩分鐘動畫影片與結論。附錄須包含 AI 使用揭露、資料來源與學習歷程。歡迎延伸創意。</span><span lang="en">Include business insights, a two-minute animated video and a conclusion. Include AI-use disclosure, data sources and the learning journey in the appendices. Creative extensions are welcome.</span></li>
 </ul>
@@ -609,7 +609,7 @@ body { background: var(--page-background); }
 <div class="interactive stage-main" id="demo-tracks">
 <p class="small muted"><span lang="zh-Hant">切換路線，看看同樣是競爭問題，資料可以怎麼呈現。圖中的門市和平台事件都是示意。</span><span lang="en">Switch tracks to see two ways to present evidence about competition. The stores and platform events are fictional.</span></p>
 <div class="segment" role="group" aria-label="Track examples">
-<button type="button" data-track-example="stores" aria-controls="track-stores" aria-pressed="true"><span lang="zh-Hant">Track 1 連鎖門市</span><span lang="en">Track 1 Store chains</span></button>
+<button type="button" data-track-example="stores" aria-controls="track-stores" aria-pressed="true"><span lang="zh-Hant">Track 1 競合動態</span><span lang="en">Track 1 Coopetitive Dynamics</span></button>
 <button type="button" data-track-example="platforms" aria-controls="track-platforms" aria-pressed="false"><span lang="zh-Hant">Track 2 平台策略</span><span lang="en">Track 2 Platform strategy</span></button>
 </div>
 <div class="track-demo-panel" id="track-stores">
@@ -709,7 +709,7 @@ body { background: var(--page-background); }
 <p class="deployment-lead"><span lang="zh-Hant">作品須<strong>正式部署上線</strong>，可使用 GitHub Pages 或其他代管平台。請繳交評分者可開啟的正式網址，並確認<strong>AI Agent 能在正式網站運作。</strong></span><span lang="en"><strong>Publish the project online</strong> using GitHub Pages or another hosting service. Submit a live URL that reviewers can open and make sure the <strong>AI Agent works on the deployed site.</strong></span></p>
 <div class="deployment-modes">
 <div>
-<h4><span lang="zh-Hant">訪客即時分析</span><span lang="en">On-demand analysis</span></h4>
+<h4><span lang="zh-Hant">訪客即時操作</span><span lang="en">On-demand interaction</span></h4>
 <p><span lang="zh-Hant">訪客須能在正式網站<strong>自行觸發 Agent 並看到本次回覆</strong>。這類回覆可在當下顯示，無須存成共用報告。</span><span lang="en">Visitors must be able to <strong>run the Agent and see its response</strong> on the live site. Saving these responses as shared reports is optional.</span></p>
 </div>
 <div>
@@ -719,16 +719,17 @@ body { background: var(--page-background); }
 </div>
 <div class="deployment-examples">
 <h4><span lang="zh-Hant">各 Track 的分析範例</span><span lang="en">Analysis examples by track</span></h4>
+<p><span lang="zh-Hant">下列案例與互動示範僅供參考。請從自己小組的研究問題出發，設計 Agent 的功能與互動方式。</span><span lang="en">The cases below and the interactive walkthrough are examples. Start with your group’s research question and design your own Agent features and interactions.</span></p>
 <ul class="deployment-tracks" role="list">
-<li><strong><span lang="zh-Hant">Track 1｜連鎖門市</span><span lang="en">Track 1 · Store chains</span></strong><span><span lang="zh-Hant">選一間門市或商圈，讓 Agent 用門市資料分析周邊競品分布或展店變化，說明對競爭的影響。</span><span lang="en">Choose a store or area. Use store data to analyze nearby rivals or store openings and explain what the findings mean for competition.</span></span></li>
+<li><strong><span lang="zh-Hant">Track 1｜競合動態</span><span lang="en">Track 1 · Coopetitive Dynamics</span></strong><span><span lang="zh-Hant">例如，若所選企業是連鎖品牌，Agent 可以比較該企業與主要競爭對手的門市分布或展店變化，說明對競爭的影響。</span><span lang="en">For example, if the focal firm is a chain, the Agent could compare store locations or openings for the firm and its main rivals and explain what the findings mean for competition.</span></span></li>
 <li><strong><span lang="zh-Hant">Track 2｜平台策略</span><span lang="en">Track 2 · Platform strategy</span></strong><span><span lang="zh-Hant">選一個平台或期間，讓 Agent 整理業者的競爭行動和對手回應，並用新聞、公告或平台指標支持策略解讀。</span><span lang="en">Choose a platform or period. Analyze competitive moves and rival responses, using news, announcements or platform metrics to support the interpretation.</span></span></li>
 </ul>
 </div>
 <div class="deployment-verification">
 <h4><span lang="zh-Hant">在自己的正式網站驗收</span><span lang="en">Test your live project</span></h4>
 <ol role="list">
-<li><div><span class="deployment-step-number" aria-hidden="true">01</span><strong><span lang="zh-Hant">觸發 Agent</span><span lang="en">Run the Agent</span></strong></div><p><span lang="zh-Hant">用訪客身分開啟正式網址，選擇與專題相關的對象、期間或問題，執行一次分析。</span><span lang="en">Open the live site as a visitor and run an analysis for a relevant subject, period or question.</span></p></li>
-<li><div><span class="deployment-step-number" aria-hidden="true">02</span><strong><span lang="zh-Hant">查看本次回覆</span><span lang="en">Read the response</span></strong></div><p><span lang="zh-Hant">確認回覆使用小組的資料，能回答剛才選的專題問題。</span><span lang="en">Check that it uses your group’s data and answers the question you selected.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">01</span><strong><span lang="zh-Hant">觸發 Agent</span><span lang="en">Run the Agent</span></strong></div><p><span lang="zh-Hant">用訪客身分開啟正式網址，依小組設計的互動方式觸發 Agent。</span><span lang="en">Open the live site as a visitor and trigger the Agent using the interaction your group designed.</span></p></li>
+<li><div><span class="deployment-step-number" aria-hidden="true">02</span><strong><span lang="zh-Hant">查看本次回覆</span><span lang="en">Read the response</span></strong></div><p><span lang="zh-Hant">確認網站顯示本次執行的結果，且結果與剛才觸發的任務相符。</span><span lang="en">Check that the site displays the result of this run and that it matches the task you triggered.</span></p></li>
 <li><div><span class="deployment-step-number" aria-hidden="true">03</span><strong><span lang="zh-Hant">回查排程報告</span><span lang="en">Review scheduled reports</span></strong></div><p><span lang="zh-Hant">打開一份較早的報告，核對執行日期與分析涵蓋期間，再確認新舊報告都能查閱。</span><span lang="en">Open an older report and check its run date and reporting period. Verify that both earlier and newer reports are available.</span></p></li>
 </ol>
 </div>
@@ -773,7 +774,7 @@ body { background: var(--page-background); }
 </div>
 </details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist">
-<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認回覆能用本組資料回答選定的專題問題。</span><span lang="en">I ran the Agent on the live site and checked that its response used our data to answer the selected project question.</span></span></label></li>
+<li><label><input type="checkbox" data-check="agent-live" disabled><span><span lang="zh-Hant">我已在正式網站觸發 Agent，並確認顯示的結果與本次操作相符。</span><span lang="en">I triggered the Agent on the live site and confirmed that the result matched the task I started.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-schedule" disabled><span><span lang="zh-Hant">網站有說明 Agent 的執行頻率。</span><span lang="en">The site states how often the Agent runs.</span></span></label></li>
 <li><label><input type="checkbox" data-check="agent-archive" disabled><span><span lang="zh-Hant">我已回查舊報告，確認新舊報告都能開啟，並標明執行日期與涵蓋期間。</span><span lang="en">I opened an earlier report and confirmed that both earlier and newer reports are available with run dates and reporting periods.</span></span></label></li>
 </ul></div></details>
@@ -1389,7 +1390,7 @@ const svgChecklist = {
   "footer":"Both instructors named in the site language",
   "voice-presets":"English and Mandarin voice presets are correct",
   "media-errors":"Images and videos work",
-  "agent-live":"Live Agent answers a project question using group data",
+  "agent-live":"Live Agent shows the result of the task triggered",
   "agent-schedule":"Agent run frequency is documented",
   "agent-archive":"Earlier and newer reports show run dates and periods",
   "collaboration":"Team collaboration and integration explained",
