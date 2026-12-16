@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BNA-EMI 期末專題競賽規則</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,21 +71,6 @@ code { font: 400 14px/1.6 var(--mono); overflow-wrap: anywhere; }
 .chapter-nav a:hover { background: var(--surface); color: var(--black); }
 .chapter-nav a[aria-current=page] { background: var(--black); color: var(--white); border-bottom-color: var(--accent); }
 .chapter-nav a[aria-current=page] .folio { color: var(--tertiary); }
-.disclosure-tools {
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
-  padding-inline: var(--gutter); border-bottom: 1px solid var(--raised); background: var(--white);
-}
-.disclosure-tools button {
-  display: flex; flex-wrap: wrap; align-content: center; align-items: baseline;
-  justify-content: space-between; gap: 2px 12px; min-height: 44px; min-width: 0;
-  padding: 7px 12px; border: 0; background: transparent; color: var(--black);
-  text-align: start; font-size: 13px; font-weight: 700; line-height: 1.35;
-}
-.disclosure-tools button + button { border-inline-start: 1px solid var(--raised); }
-.disclosure-tools .disclosure-action { color: var(--secondary); font-size: 12px; font-weight: 500; }
-@media (hover: hover) {
-  .disclosure-tools button:hover { background: var(--surface); }
-}
 .folio { font: 700 12px/1.5 var(--mono); letter-spacing: .04em; }
 main { padding-block: 48px 40px; }
 #cover { padding: 8px 0 40px; margin-bottom: 48px; border-bottom: 6px solid var(--black); }
@@ -101,9 +86,9 @@ main { padding-block: 48px 40px; }
 }
 .chapter-header {
   display: flex; align-items: center; gap: 20px;
-  border-top: 6px solid var(--black); padding-top: 24px; margin-bottom: 36px;
+  margin-bottom: 36px;
 }
-#submission .chapter-header { border-top: 0; padding-top: 0; }
+
 .chapter-header .folio {
   display: inline-flex; align-items: center; justify-content: center;
   font: 400 48px/1 var(--display); font-synthesis-weight: none;
@@ -118,12 +103,9 @@ main { padding-block: 48px 40px; }
 .submission-lead strong { font-weight: 700; color: var(--black); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .submission-lead .muted { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--black); color: var(--secondary); }
 .submission-lead .muted strong { text-decoration: none; }
-.submission-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 32px; align-items: start; }
 .article h3 { margin-bottom: 12px; }
 .article p { max-width: 74ch; }
-#schedule, #moodle-title { min-width: 0; }
-#moodle-title { border: 2px solid var(--black); background: var(--white); padding: 24px; }
-.format { background: var(--black); color: var(--white); margin: 14px 0 12px; padding: 14px 16px; }
+.article .format { max-width: none; background: var(--black); color: var(--white); margin: 14px 0 12px; padding: 14px 16px; }
 .format code { color: var(--white); }
 .muted { color: var(--secondary); font-size: 14px; }
 .timeline { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--black); }
@@ -165,21 +147,19 @@ main { padding-block: 48px 40px; }
 #requirements { counter-reset: rule; }
 #requirements .article {
   counter-increment: rule;
-  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 32px;
-  border-top: 2px solid var(--black); padding-block: 36px; align-items: start;
+  border-top: 2px solid var(--black); padding-block: 36px;
 }
 #requirements .article:first-of-type { padding-top: 28px; }
 #requirements .article:last-of-type { border-bottom: 4px solid var(--black); }
-#requirements .article > h3 { grid-column: 1/-1; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+#requirements .article > h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 #requirements .article > h3::before {
   content: "0" counter(rule);
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   background: var(--black); color: var(--white);
   font: 700 14px/1 var(--mono); padding: 7px 10px;
 }
-#requirements .article:has(.rule-tools) .rule-copy { grid-column: 1; }
-.rule-copy { grid-column: 1/-1; min-width: 0; }
-.rule-tools { grid-column: 2; min-width: 0; padding-top: 2px; }
+.rule-tools { margin-top: 16px; }
+.rule-tools > .margin-note:last-child, #moodle-title > .margin-note:last-child { margin-bottom: 0; }
 .rule-list { padding-inline-start: 1.24em; margin: 0; }
 .rule-list li + li { margin-top: 10px; }
 blockquote {
@@ -225,38 +205,7 @@ summary::-webkit-details-marker { display: none; }
   border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
 }
 .checklist input:disabled { opacity: .35; cursor: not-allowed; }
-.review-bar {
-  position: sticky; z-index: 2; top: 0; padding-inline: var(--gutter);
-  background: var(--white); border-bottom: 2px solid var(--black);
-}
-.review-bar > summary {
-  display: grid; grid-template-columns: auto minmax(48px, 120px) auto 8px;
-  align-items: center; justify-content: start; gap: 12px; min-height: 44px;
-  padding: 4px 0; list-style: none; cursor: pointer;
-  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
-}
-.review-bar > summary:hover { background: var(--surface); }
-.review-bar > summary::after {
-  content: ""; width: 7px; height: 7px; border-right: 1.5px solid; border-bottom: 1.5px solid;
-  transform: rotate(45deg) translateY(-2px);
-}
-.review-bar[open] > summary::after { transform: rotate(225deg) translateX(-2px); }
-.review-bar progress { width: 100%; height: 5px; appearance: none; border: 0; background: var(--raised); color: var(--black); }
-.review-bar progress::-webkit-progress-bar { background: var(--raised); }
-.review-bar progress::-webkit-progress-value { background: var(--black); }
-.review-bar progress::-moz-progress-bar { background: var(--black); }
-.review-count { color: var(--secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.review-panel { max-height: min(44vh, 320px); overflow: auto; border-top: 1px solid var(--raised); padding: 4px 0 8px; }
-.review-panel ul { list-style: none; margin: 0; padding: 0; }
-.review-panel a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px; text-decoration: none; }
-.review-panel a:hover { background: var(--surface); text-decoration: underline; }
-.review-panel a span:last-child { color: var(--secondary); font-size: 12px; white-space: nowrap; }
-.review-panel p { padding: 4px 8px; color: var(--secondary); font-size: 12px; }
-.review-export { border-bottom: 1px solid var(--raised); padding: 8px; }
-.review-export form { padding: 8px 0 0; }
-.review-export button, #export-return { width: fit-content; }
-#export-identity-notice { font-size: 12px; font-weight: 700; color: var(--red); }
-html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
+
 .grade-share { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); margin: 0 0 48px; border: 2px solid var(--black); }
 .grade-share > div { padding: 32px 28px; background: var(--white); color: var(--black); }
 .grade-share > div:first-child { background: var(--black); color: var(--white); }
@@ -297,33 +246,28 @@ html:has(.review-bar:not([hidden])) { scroll-padding-top: 56px; }
 .doc-footer { padding: 8px 0 24px; border-top: 1px solid var(--raised); color: var(--secondary); font-size: 12px; }
 @media(max-width:860px) {
   :root { --gutter: 24px; }
-  .submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
-  #requirements .article { column-gap: 24px; }
 }
 @media(max-width:700px) {
   :root { --gutter: 16px; }
   .head-inner { min-height: 56px; }
   .chapter-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .chapter-nav a { min-height: 56px; padding: 8px 10px; gap: 2px; align-items: flex-start; justify-content: center; flex-direction: column; line-height: 1.25; font-size: 12px; }
-  .disclosure-tools button { flex-direction: column; align-items: flex-start; justify-content: center; padding-inline: 8px; }
+
   main { padding: 32px 0; }
   #cover { padding-bottom: 24px; margin-bottom: 32px; }
   h1 { font-size: 38px; }
   h2 { font-size: 30px; }
   h3 { font-size: 22px; }
   .cover-meta { margin-top: 14px; }
-  .chapter-header { margin-bottom: 24px; padding-top: 16px; gap: 14px; }
+  .chapter-header { margin-bottom: 24px; gap: 14px; }
   .chapter-header .folio { font-size: 32px; padding-inline-end: 14px; }
   .submission-lead { margin-bottom: 32px; padding: 20px; font-size: 16px; }
   .grade-share strong { font-size: 40px; }
-  .submission-grid, #requirements .article { grid-template-columns: minmax(0,1fr); gap: 16px 0; }
-  #requirements .article { padding-block: 24px; row-gap: 8px; }
-  #requirements .article h3 { margin-bottom: 0; }
-  .rule-tools { grid-column: 1; padding-top: 4px; }
+  #requirements .article { padding-block: 24px; }
+  #requirements .article h3 { margin-bottom: 12px; }
   .timeline li { grid-template-columns: 96px 18px minmax(0, 1fr); }
   .timeline .big-date { font-size: 24px; }
   .timeline .event-col { padding-inline-start: 8px; }
-  #moodle-title { margin-top: 8px; }
   .page-nav a { padding: 6px 16px; font-size: 12px; }
 }
 @media print {
@@ -342,11 +286,6 @@ body { background: var(--page-background); }
 .doc { width: min(100%, 210mm); margin-inline: auto; background: var(--white); border-inline: 2px solid var(--black); --gutter: 32px; }
 @media (max-width: 820px) { .doc { border-inline: 0; } }
 @media (max-width: 700px) { .doc { --gutter: 16px; } }
-.submission-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; }
-#requirements .article { column-gap: 24px; }
-#requirements .article:has([data-demo][open]) :is(.rule-copy,.rule-tools) { grid-column: 1/-1; }
-#requirements .article:has([data-demo][open]) .rule-tools { margin-top: 12px; }
-@media(max-width:700px) { .submission-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } }
 
 .interactive { display: grid; gap: 12px; padding: 8px; min-width: 0; }
 .interactive h4 { margin: 0; font: 800 16px/1.35 var(--body); }
@@ -402,8 +341,6 @@ body { background: var(--page-background); }
 .interactive table { width: 100%; border-collapse: collapse; text-align: start; font-size: 14px; }
 .interactive td, .interactive th { text-align: start; border-block-end: 1px solid var(--raised); padding: 6px 5px; }
 .interactive .fold { border: 1px solid var(--medium); padding: 0 8px 4px; }
-#requirements #deployment { grid-template-columns: minmax(0,1fr); row-gap: 0; }
-#requirements #deployment > h3 { margin-bottom: 18px; }
 .deployment-guide { min-width: 0; }
 .deployment-lead { max-width: 72ch; }
 .deployment-modes {
@@ -466,15 +403,14 @@ body { background: var(--page-background); }
   .interactive, .storage-note, .review-bar, [data-demo], .tool-note { display: none !important; }
   .chapter-header { break-after: avoid; }
   body { font-size: 11pt; line-height: 1.55; }
-  #requirements .article, .submission-grid { display: block; }
   #requirements .article { padding-block: 9px; }
   #requirements .rule-tools { margin-top: 6px; }
   .check-note:not([open]) { display: none !important; }
   .timeline li, .rubric li { break-inside: avoid; }
   .submission-lead { background: transparent; }
-  #moodle-title { margin-top: 16px; }
 }
 </style>
+<link rel="stylesheet" href="../review.css">
 </head>
 <body>
 <div class="doc">
@@ -487,34 +423,6 @@ body { background: var(--page-background); }
 <a href="#requirements" data-chapter="requirements"><span class="folio">02</span><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></a>
 <a href="#grading" data-chapter="grading"><span class="folio">03</span><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></a>
 </nav>
-<div class="disclosure-tools" id="disclosure-tools" role="group" aria-label="展開或收合全站面板" hidden>
-<button type="button" id="toggle-self-checks" aria-expanded="false">
-  <span><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
-  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
-  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
-</button>
-<button type="button" id="toggle-worked-examples" aria-expanded="false">
-  <span><span lang="zh-Hant">示範</span><span lang="en">Worked examples</span></span>
-  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
-  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
-</button>
-</div>
-<details id="review-progress" class="review-bar" hidden>
-<summary><span id="review-title"><span lang="zh-Hant">自我檢核進度</span><span lang="en">Checklist progress</span></span><progress id="review-meter" value="0" max="1" aria-labelledby="review-title"></progress><span class="review-count" id="review-count" role="status"></span></summary>
-<div class="review-panel">
-<div class="review-export interactive">
-<button type="button" class="action" id="review-export" aria-controls="review-export-form" aria-expanded="false"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
-<form class="interactive" id="review-export-form" novalidate hidden>
-<label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
-<button class="action" type="submit"><span lang="zh-Hant">下載英文 A4 SVG</span><span lang="en">Download English A4 SVG</span></button>
-<p id="review-export-status" class="status" role="status"></p>
-</form>
-</div>
-<p id="review-pending"><span lang="zh-Hant">還沒檢查完的段落</span><span lang="en">Sections with remaining checks</span></p>
-<ul id="review-links" aria-labelledby="review-pending"></ul>
-<p id="review-complete" hidden><span lang="zh-Hant">適用的項目都已檢查。</span><span lang="en">All applicable items have been checked.</span></p>
-</div>
-</details>
 <main id="main">
 <p class="storage-note" id="storage-note" role="status" hidden><span lang="zh-Hant">瀏覽器目前無法保存勾選，重新開啟後會清空。</span><span lang="en">This browser can’t save your checklist progress. Your selections will be lost if you close or reload this page.</span></p>
 <div id="cover">
@@ -526,9 +434,8 @@ body { background: var(--page-background); }
 
 <div class="submission-lead">
 <p><span lang="zh-Hant">每組派一位代表，在 <strong>12/16（三）23:59 前</strong>到 </span><span lang="en">One representative from each group must create one post in the </span><a href="https://moodle.ncnu.edu.tw/mod/forum/view.php?id=79428"><span lang="zh-Hant">W15 期末專題繳交討論區</span><span lang="en">W15 Moodle submission forum</span></a><span lang="zh-Hant">發一篇貼文。</span><span lang="en"> by <strong>23:59 on Wednesday, Dec. 16</strong>.</span></p>
-<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>小組 PRD</strong>和<strong>英文自我檢核紀錄（SVG）</strong>。請從頁首的「自我檢核進度」匯出英文 SVG。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Attach both your <strong>group PRD</strong> and the <strong>English self-check record (SVG)</strong> to the same post. Export the English SVG from the checklist progress panel at the top of this page. Embed the <strong>two-minute animated video</strong> in your project website and make sure it plays at the live URL.</span></p>
+<p class="muted"><span lang="zh-Hant">正文貼上正式部署的 <strong>GitHub Pages 網址</strong>。同一篇貼文必須附上<strong>小組 PRD</strong>和<strong>英文自我檢核紀錄（SVG）</strong>。請點選「匯出自我檢核紀錄」下載英文 SVG。<strong>兩分鐘動畫影片</strong>須嵌入作品網站，並確認能從正式網址播放。</span><span lang="en">Paste your live <strong>GitHub Pages URL</strong> in the post. Attach both your <strong>group PRD</strong> and the <strong>English self-check record (SVG)</strong> to the same post. Select “Export self-check record” to download the English SVG. Embed the <strong>two-minute animated video</strong> in your project website and make sure it plays at the live URL.</span></p>
 </div>
-<div class="submission-grid">
 <section class="article" id="schedule" aria-labelledby="schedule-heading" data-source="E A.a">
 <h3 id="schedule-heading" tabindex="-1"><span lang="zh-Hant">期末時程</span><span lang="en">Final project timeline</span></h3>
 
@@ -559,6 +466,9 @@ body { background: var(--page-background); }
 </li>
 </ol>
 </section>
+
+</section>
+<section class="chapter" id="requirements" aria-labelledby="page-2"><header class="chapter-header"><span class="folio" aria-hidden="true">02</span><h2 id="page-2" tabindex="-1"><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></h2></header>
 <section class="article" id="moodle-title" aria-labelledby="moodle-title-heading" data-source="B.a">
 <h3 id="moodle-title-heading" tabindex="-1"><span lang="zh-Hant">討論區貼文標題</span><span lang="en">Discussion forum post title</span></h3>
 
@@ -572,15 +482,9 @@ body { background: var(--page-background); }
 </div>
 <div class="copyline"><label for="title-preview"><span lang="zh-Hant">Moodle 標題預覽</span><span lang="en">Moodle title preview</span><textarea id="title-preview" readonly aria-label="完整 Moodle 貼文標題" placeholder="填寫組別與公司名稱" rows="2"></textarea></label><button class="action" id="copy-title" type="button" disabled><span lang="zh-Hant">複製標題</span><span lang="en">Copy title</span></button></div>
 <p class="status" id="title-status" role="status"><span lang="zh-Hant">請填組別與公司名，產生可貼到 Moodle 的標題。</span><span lang="en">Enter your group number and company name to generate the title.</span></p>
-<p id="export-identity-notice" role="status" hidden><span lang="zh-Hant">請先在這裡填好組別和公司名稱，才能匯出自我檢核紀錄。</span><span lang="en">Enter your group number and company name here before exporting the self-check record.</span></p>
-<button id="export-return" type="button" hidden><span lang="zh-Hant">繼續匯出檢核紀錄</span><span lang="en">Continue to export</span></button>
 </form></details>
 <details class="margin-note check-note"><summary><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></summary><div class="note-body"><ul class="checklist"><li><label><input type="checkbox" data-check="live-url" disabled><span><span lang="zh-Hant">正式 GitHub Pages 網址可以開啟。</span><span lang="en">The live GitHub Pages URL opens.</span></span></label></li><li><label><input type="checkbox" data-check="prd-delivery" disabled><span><span lang="zh-Hant">小組 PRD 已準備好，會與英文自我檢核紀錄（SVG）一起附在同一篇 Moodle 貼文。</span><span lang="en">The group PRD is ready to attach with the English self-check record (SVG) in the same Moodle post.</span></span></label></li><li><label><input type="checkbox" data-check="post-title" disabled><span><span lang="zh-Hant">貼文標題中的組別與公司名稱正確。</span><span lang="en">The group number and company name in the forum title are correct.</span></span></label></li></ul></div></details>
 </section>
-</div>
-
-</section>
-<section class="chapter" id="requirements" aria-labelledby="page-2"><header class="chapter-header"><span class="folio" aria-hidden="true">02</span><h2 id="page-2" tabindex="-1"><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></h2></header>
 <section class="article" id="content" aria-labelledby="content-heading" data-source="D.a">
 <h3 id="content-heading" tabindex="-1"><span lang="zh-Hant">內容與分析</span><span lang="en">Content and analysis</span></h3>
 <div class="rule-copy">
@@ -800,6 +704,47 @@ body { background: var(--page-background); }
 </nav>
 <footer class="doc-footer"><span lang="zh-Hant">期末規則依 2026/12/08 版 BNA-EMI 競賽文件，課程資訊依 2026/09/27 版課綱。</span><span lang="en">Final project rules follow the December 8, 2026 BNA-EMI competition brief. Course information follows the September 27, 2026 syllabus.</span></footer>
 </div>
+<aside class="review-bar" id="review-progress" aria-labelledby="review-title" hidden>
+<div class="review-actions">
+<div class="review-heading">
+<span id="review-title"><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
+<span id="review-count" role="status"></span>
+<button type="button" id="review-toggle" aria-labelledby="review-title review-count" aria-controls="review-panel" aria-expanded="false"></button>
+</div>
+<progress id="review-meter" value="0" max="1" aria-labelledby="review-title"></progress>
+<button type="button" id="review-export" aria-haspopup="dialog"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></button>
+</div>
+<div id="review-panel">
+<div class="disclosure-tools" id="disclosure-tools" role="group" aria-label="展開或收合全站面板" hidden>
+<button type="button" id="toggle-self-checks" aria-expanded="false">
+  <span><span lang="zh-Hant">自我檢核</span><span lang="en">Self-check</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+<button type="button" id="toggle-worked-examples" aria-expanded="false">
+  <span><span lang="zh-Hant">示範</span><span lang="en">Worked examples</span></span>
+  <span class="disclosure-action" data-expand><span lang="zh-Hant">全部展開</span><span lang="en">Expand all</span></span>
+  <span class="disclosure-action" data-collapse hidden><span lang="zh-Hant">全部收合</span><span lang="en">Collapse all</span></span>
+</button>
+</div>
+<p id="review-pending"><span lang="zh-Hant">待檢核段落</span><span lang="en">Remaining sections</span></p>
+<ul id="review-links" aria-labelledby="review-pending"></ul>
+<p id="review-complete" hidden><span lang="zh-Hant">適用的項目都已檢查。</span><span lang="en">All applicable items have been checked.</span></p>
+</div>
+</aside>
+<dialog id="review-dialog" aria-labelledby="export-title">
+<header><h2 id="export-title"><span lang="zh-Hant">匯出自我檢核紀錄</span><span lang="en">Export self-check record</span></h2>
+<button type="button" id="export-close"><span aria-hidden="true">×</span></button></header>
+<p id="export-progress"></p>
+<progress id="export-meter" aria-labelledby="export-progress"></progress>
+<form class="interactive" id="review-export-form" novalidate>
+<label><span lang="zh-Hant">組別</span><span lang="en">Group</span><input id="export-group" aria-describedby="review-export-status" maxlength="16" autocomplete="off" placeholder="G1"></label>
+<label><span lang="zh-Hant">公司名稱</span><span lang="en">Company name</span><input id="export-company" aria-describedby="review-export-status" maxlength="120" autocomplete="off"></label>
+<label for="review-url"><span lang="zh-Hant">正式作品網址</span><span lang="en">Live project URL</span><input type="url" id="review-url" aria-describedby="review-export-status" autocomplete="url" placeholder="https://…"></label>
+<button class="action" type="submit"><span lang="zh-Hant">下載英文 A4 SVG</span><span lang="en">Download English A4 SVG</span></button>
+<p id="review-export-status" class="status" role="status"></p>
+</form>
+</dialog>
 <template id="review-svg-template">
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="en">
   <title id="svg-title"></title>
@@ -926,7 +871,7 @@ function renderReviewProgress() {
     pending.push(item);
   }
   ui("review-links").replaceChildren(...pending);
-  ui("review-count").textContent = english ? (total - remaining) + " / " + total : "完成 " + (total - remaining) + " / " + total;
+  ui("review-count").textContent = (total - remaining) + " / " + total;
   const meter = ui("review-meter");
   meter.max = total || 1;
   meter.value = total - remaining;
@@ -943,7 +888,7 @@ ui("review-links").addEventListener("click", event => {
     event.preventDefault();
     renderChapter(true);
   }
-  review.open = false;
+  ui("review-toggle").setAttribute("aria-expanded","false");
 });
 
 function readChecks() {
@@ -1025,9 +970,9 @@ function figure(value) {
   return number(value / metrics[state.metric].scale) + (state.metric==="revenue" ? " " + loc(metrics.revenue.unit) : "%");
 }
 
-function groupIdentity() {
-  const groupValue = ui("group").value.trim();
-  const company = ui("company").value.trim();
+function groupIdentity(prefix = "") {
+  const groupValue = ui(prefix+"group").value.trim();
+  const company = ui(prefix+"company").value.trim();
   const parsed = /^g?([0-9]+)$/i.exec(groupValue);
   const digits = parsed && parsed[1].replace(/^0+/,"");
   return {group:digits ? "G"+digits : "",company,invalid:Boolean(groupValue && !digits)};
@@ -1371,30 +1316,6 @@ function updatePageLink(id, index, previous) {
   link.textContent = previous ? "← " + label : label + " →";
 }
 
-const exportForm = ui("review-export-form");
-const exportStatus = ui("review-export-status");
-let exportFocus = null;
-
-function openReviewExport() {
-  const {group,company} = groupIdentity();
-  if (!group || !company) {
-    review.open = false;
-    ui("moodle-title").querySelector(".tool-note").open = true;
-    ui("export-identity-notice").hidden = false;
-    ui("export-return").hidden = false;
-    exportFocus = ui(group ? "company" : "group");
-    if (location.hash === "#moodle-title") renderChapter(true);
-    else location.hash = "moodle-title";
-    return;
-  }
-  ui("export-identity-notice").hidden = true;
-  ui("export-return").hidden = true;
-  review.open = true;
-  exportForm.hidden = false;
-  ui("review-export").setAttribute("aria-expanded","true");
-  ui("review-url").focus();
-}
-
 const svgChecklist = {
   "live-url":"Live GitHub Pages URL opens",
   "prd-delivery":"Group PRD ready to attach with the English SVG",
@@ -1586,28 +1507,7 @@ function buildReviewSvg(identity,url,groups,now) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
 }
 
-ui("review-export").addEventListener("click",openReviewExport);
-ui("export-return").addEventListener("click",openReviewExport);
-ui("review-url").addEventListener("input",() => {
-  ui("review-url").removeAttribute("aria-invalid");
-  exportStatus.textContent = "";
-});
-exportForm.addEventListener("submit",event => {
-  event.preventDefault();
-  const identity = groupIdentity();
-  if (!identity.group || !identity.company) {
-    openReviewExport();
-    return;
-  }
-  const field = ui("review-url");
-  let projectUrl;
-  try { projectUrl = new URL(field.value.trim()); } catch {}
-  if (!projectUrl || !["http:","https:"].includes(projectUrl.protocol) || projectUrl.username || projectUrl.password) {
-    field.setAttribute("aria-invalid","true");
-    exportStatus.textContent = tr("請輸入完整的作品網址，例如 https://小組.github.io/專題/。","Enter the full project URL, including https://.");
-    field.focus();
-    return;
-  }
+function downloadReview(identity, projectUrl) {
   const content = buildReviewSvg(identity,projectUrl,collectReview("en"),new Date());
   const objectUrl = URL.createObjectURL(new Blob([content],{type:"image/svg+xml;charset=utf-8"}));
   const download = document.createElement("a");
@@ -1617,8 +1517,8 @@ exportForm.addEventListener("submit",event => {
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl),1000);
-  exportStatus.textContent = tr("已產生英文 SVG。請與小組 PRD 一起附在同一篇 Moodle 貼文。","English SVG generated. Attach it with your group PRD in the same Moodle post.");
-});
+  return tr("已產生英文 SVG。請與小組 PRD 一起附在同一篇 Moodle 貼文。","English SVG generated. Attach it with your group PRD in the same Moodle post.");
+}
 
 function renderChapter(moveFocus = false) {
   const target = document.getElementById(location.hash.slice(1));
@@ -1634,9 +1534,7 @@ function renderChapter(moveFocus = false) {
   updatePageLink("prev", index - 1, true);
   updatePageLink("next", index + 1, false);
   const destination = (target && target !== current ? target : current).querySelector("h2, h3");
-  const requestedField = target?.id === "moodle-title" ? exportFocus : null;
-  exportFocus = null;
-  if (moveFocus) (requestedField || destination)?.focus({preventScroll:true});
+  if (moveFocus) destination?.focus({preventScroll:true});
   if (moveFocus || (target && target !== current)) {
     requestAnimationFrame(() => {
       if (target && target !== current) target.scrollIntoView({block:"start"});
@@ -1663,5 +1561,6 @@ nav.hidden = false;
 ui("disclosure-tools").hidden = false;
 renderChapter();
 </script>
+<script src="../review.js"></script>
 </body>
 </html>
