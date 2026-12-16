@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -392,9 +392,9 @@ body { background: var(--raised); }
 <div class="doc">
 <header class="running-head"><div class="head-inner">
 <div class="masthead-brand"><span class="masthead-kicker">NCNU · EDITORIAL BRIEF</span><span class="course">1151 PMCS-EMI</span></div>
-<button type="button" class="lang" id="language" hidden aria-label="Switch to English">EN</button>
+<button type="button" class="lang" id="language" hidden aria-label="切換成繁體中文">繁中</button>
 </div></header>
-<nav class="chapter-nav" aria-label="章節目錄">
+<nav class="chapter-nav" aria-label="Chapters">
 <a href="#submission" data-chapter="submission"><span class="folio">01</span><span lang="zh-Hant">交件與時程</span><span lang="en">Submission and Timeline</span></a>
 <a href="#requirements" data-chapter="requirements"><span class="folio">02</span><span lang="zh-Hant">作品要求</span><span lang="en">Project requirements</span></a>
 <a href="#grading" data-chapter="grading"><span class="folio">03</span><span lang="zh-Hant">評分標準</span><span lang="en">Grading criteria</span></a>
@@ -610,7 +610,7 @@ body { background: var(--raised); }
 <p class="muted"><span lang="zh-Hant">填寫或修改作品互評回覆的時間，請查</span><span lang="en">See </span><a href="#schedule"><span lang="zh-Hant">第一章的期末時程</span><span lang="en">the timeline in Chapter 1</span></a><span lang="zh-Hant">。</span><span lang="en"> for when you can submit or revise your peer evaluation.</span></p>
 </section>
 </main>
-<nav class="page-nav" id="page-nav" aria-label="翻章節" hidden>
+<nav class="page-nav" id="page-nav" aria-label="Previous and next chapters" hidden>
 <a class="prev" id="prev"></a><p id="page-counter"></p><a class="next" id="next"></a>
 </nav>
 <footer class="doc-footer"><span lang="zh-Hant">課程規則依駱世民教授 2026/12/09 版 PMCS 期末競賽文件。</span><span lang="en">Course rules follow Prof. Shihmin Lo’s PMCS TP Final competition brief, dated December 9, 2026.</span></footer>
@@ -722,7 +722,7 @@ body { background: var(--raised); }
 "use strict";
 const ui = id => document.getElementById(id);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const state = {lang:"zh",metric:"revenue",quarter:3,mode:"line",bmc:0,step:0,copy:""};
+const state = {lang:"en",metric:"revenue",quarter:3,mode:"line",bmc:0,step:0,copy:""};
 const storageKey = "pmcs-1151-voicebox-checks-v1";
 const checkboxes = all("[data-check]");
 const checksById = new Map(checkboxes.map(input => [input.dataset.check,input]));
