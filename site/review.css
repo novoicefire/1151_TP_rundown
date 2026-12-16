@@ -4,18 +4,18 @@
 }
 
 /* PMCS uses a darker red for readable text on its light red tint. */
-.review-bar, #review-dialog, .margin-note[data-demo] {
+.review-bar, #review-dialog, .margin-note:is([data-demo], .tool-note) {
   --primary: var(--accent, #b91c1c);
   --theme-tint: var(--page-background, #fee2e2);
 }
-.margin-note[data-demo] > summary {
+.margin-note:is([data-demo], .tool-note) > summary {
   background: var(--theme-tint);
   color: var(--black);
 }
-.margin-note[data-demo] > summary .note-type,
-.margin-note[data-demo] > summary::after { color: var(--primary); }
+.margin-note:is([data-demo], .tool-note) > summary .note-type,
+.margin-note:is([data-demo], .tool-note) > summary::after { color: var(--primary); }
 @media (hover: hover) {
-  .margin-note[data-demo] > summary:hover > span[lang] { text-decoration: underline; text-underline-offset: .22em; }
+  .margin-note:is([data-demo], .tool-note) > summary:hover > span[lang] { text-decoration: underline; text-underline-offset: .22em; }
 }
 
 .review-bar, #review-dialog {
